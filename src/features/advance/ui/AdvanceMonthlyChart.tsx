@@ -13,8 +13,8 @@ import type { MonthlyAdvanceChartPoint } from "@/features/advance/utils/aggregat
 import { formatChartAxisMoney } from "@/shared/lib/currency";
 
 const CHART_COLORS = {
-  primary: "hsl(220, 90%, 55%)",
-  accent: "hsl(260, 70%, 55%)",
+  primary: "hsl(243, 52%, 14.7%)",
+  accent: "hsl(78, 80%, 42%)",
   barMuted: "hsl(220, 14%, 88%)",
   ghost: "hsl(220, 14%, 94%)",
 } as const;

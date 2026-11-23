@@ -296,9 +296,9 @@ export function AdvanceMonitoringTable() {
       {/* Cards informativas resumidas del periodo y búsqueda activa */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div className="glass-card glow-border relative overflow-hidden rounded-xl p-5">
-          <Receipt className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+          <Receipt className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 hidden" strokeWidth={1.25} aria-hidden />
           <div className="relative mb-3 flex items-center justify-between gap-2">
-            <p className="text-xs uppercase font-semibold tracking-wider text-muted-foreground">
+            <p className="text-[13px] font-medium text-muted-foreground">
               Total a descontar en nómina
             </p>
             <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -323,9 +323,9 @@ export function AdvanceMonitoringTable() {
         </div>
 
         <div className="glass-card glow-border relative overflow-hidden rounded-xl p-5">
-          <Wallet className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+          <Wallet className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 hidden" strokeWidth={1.25} aria-hidden />
           <div className="relative mb-3 flex items-center justify-between gap-2">
-            <p className="text-xs uppercase font-semibold tracking-wider text-muted-foreground">
+            <p className="text-[13px] font-medium text-muted-foreground">
               Total solicitado
             </p>
             <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
@@ -346,9 +346,9 @@ export function AdvanceMonitoringTable() {
         </div>
 
         <div className="sm:col-span-2 lg:col-span-1 glass-card glow-border relative overflow-hidden rounded-xl p-5">
-          <Users className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+          <Users className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 hidden" strokeWidth={1.25} aria-hidden />
           <div className="relative mb-3 flex items-center justify-between gap-2">
-            <p className="text-xs uppercase font-semibold tracking-wider text-muted-foreground">
+            <p className="text-[13px] font-medium text-muted-foreground">
               Adelantos auditados
             </p>
             <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500">

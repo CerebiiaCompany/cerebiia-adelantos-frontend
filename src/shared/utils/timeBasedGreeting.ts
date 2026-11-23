@@ -28,8 +28,8 @@ const GREETING_BY_PERIOD = {
     description: "Tu resumen financiero de hoy",
     icon: CloudSun,
     iconContainerClassName:
-      "rounded-full bg-[hsl(260_70%_55%_/_0.12)] ring-4 ring-[hsl(260_70%_55%_/_0.1)]",
-    iconClassName: "text-[hsl(260_70%_50%)]",
+      "rounded-full bg-[hsl(250_50%_32%_/_0.12)] ring-4 ring-[hsl(250_50%_32%_/_0.1)]",
+    iconClassName: "text-[hsl(250_50%_32%)]",
     iconAnimationClassName: "greeting-icon-sunset-hide",
   },
   night: {

@@ -1,4 +1,4 @@
-// ⚠️ AGNOSTIC — plantilla corporativa de importación de nómina (AdeCerebiia)
+// ⚠️ AGNOSTIC — plantilla corporativa de importación de nómina (ZÜPA)
 
 import ExcelJS from "exceljs";
 import {
@@ -535,7 +535,7 @@ function buildInstructionsWorksheet(
 
   sheet.mergeCells("A1:F1");
   const titleCell = sheet.getCell("A1");
-  titleCell.value = "AdeCerebiia — Plantilla de importación de nómina";
+  titleCell.value = "ZÜPA — Plantilla de importación de nómina";
   titleCell.font = {
     name: "Calibri",
     size: 16,
@@ -692,7 +692,7 @@ export async function buildEmpleadoImportTemplateBuffer(
   options?: EmpleadoImportTemplateOptions,
 ): Promise<ArrayBuffer> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "AdeCerebiia";
+  workbook.creator = "ZÜPA";
   workbook.created = new Date();
   workbook.modified = new Date();
   workbook.company = "Cerebiia";

@@ -155,8 +155,8 @@ export function EmployerNominaDescuentosPanel({
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <div className="relative overflow-hidden rounded-xl border border-border/60 bg-muted/20 p-4 sm:px-4 sm:py-3">
-              <Receipt className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Receipt className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 hidden" strokeWidth={1.25} aria-hidden />
+              <p className="text-[13px] font-medium text-muted-foreground">
                 Total a descontar
               </p>
               <AnimatedCurrency
@@ -170,8 +170,8 @@ export function EmployerNominaDescuentosPanel({
               </p>
             </div>
             <div className="relative overflow-hidden rounded-xl border border-border/60 bg-muted/20 p-4 sm:px-4 sm:py-3">
-              <Receipt className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Receipt className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 hidden" strokeWidth={1.25} aria-hidden />
+              <p className="text-[13px] font-medium text-muted-foreground">
                 Empleados con descuento
               </p>
               <p className="mt-1 font-display text-lg sm:text-xl font-bold tracking-tight text-foreground">
@@ -182,8 +182,8 @@ export function EmployerNominaDescuentosPanel({
               </p>
             </div>
             <div className="relative overflow-hidden rounded-xl border border-border/60 bg-muted/20 p-4 sm:px-4 sm:py-3">
-              <Receipt className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Receipt className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 hidden" strokeWidth={1.25} aria-hidden />
+              <p className="text-[13px] font-medium text-muted-foreground">
                 Cuotas del mes
               </p>
               <p className="mt-1 font-display text-lg sm:text-xl font-bold tracking-tight text-foreground">

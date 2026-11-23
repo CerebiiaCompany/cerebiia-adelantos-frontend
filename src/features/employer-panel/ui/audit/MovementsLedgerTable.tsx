@@ -186,7 +186,7 @@ export function MovementsLedgerTable() {
                 disabled={isLoading}
               />
             </div>
-            <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
               {/* Botón de Filtros en Móvil */}
               <button
                 type="button"
@@ -368,7 +368,7 @@ export function MovementsLedgerTable() {
                             "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium",
                             record.type === "adelanto"
                               ? "bg-primary/10 text-primary"
-                              : "bg-[hsl(260_70%_50%)]/10 text-[hsl(260_70%_50%)]",
+                              : "bg-[hsl(250_50%_32%)]/10 text-[hsl(250_50%_32%)]",
                           )}
                         >
                           {record.type === "adelanto" ? (

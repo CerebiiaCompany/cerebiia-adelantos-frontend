@@ -31,7 +31,7 @@ type EmployerMetricStatCardProps = {
 
 const TONE_BG: Record<Segment["tone"], string> = {
   primary: "bg-gradient-primary",
-  accent: "bg-[hsl(260_70%_55%)]",
+  accent: "bg-[hsl(250_50%_32%)]",
   warning: "bg-warning",
   muted: "bg-muted-foreground/25",
 };
@@ -63,14 +63,14 @@ export function EmployerMetricStatCard({
       )}
     >
       <Icon
-        className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 text-primary/[0.04] dark:text-primary/[0.06]"
+        className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 hidden"
         strokeWidth={1.25}
         aria-hidden
       />
 
       <div className="relative mb-3 flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/10 bg-primary/5">
+        <p className="text-[13px] font-medium text-muted-foreground">{label}</p>
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-lime/35">
           <Icon className="h-4 w-4 text-primary" strokeWidth={2.25} />
         </span>
       </div>

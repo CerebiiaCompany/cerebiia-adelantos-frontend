@@ -530,7 +530,7 @@ export function AdvanceHistoryTable({
 
             <div className="grid grid-cols-2 gap-3 rounded-xl border border-primary/10 bg-primary/[0.02] p-3">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   Monto solicitado
                 </p>
                 <AnimatedCurrency
@@ -540,7 +540,7 @@ export function AdvanceHistoryTable({
                 />
               </div>
               <div className="text-right">
-                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   Monto recibido
                 </p>
                 <AnimatedCurrency
@@ -568,7 +568,7 @@ export function AdvanceHistoryTable({
               return (
                 <div className="rounded-xl border border-primary/10 bg-primary/[0.02] p-3 text-xs space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="text-xs font-medium text-muted-foreground">
                       Descuentos por nómina
                     </p>
                     {isFullyPaid ? (

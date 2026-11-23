@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Building2, Calendar, ClipboardList, Percent, Users } from "lucide-react";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { Calendar, ClipboardList, Percent } from "lucide-react";
+import { AnimatedNumber } from "@/components/ui/animated-number";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
@@ -90,33 +90,78 @@ export default function EmployerPanelPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <PageHeader
-          icon={Building2}
-          title={greeting.title}
-          description="Gestiona adelantos, empleados y solicitudes de tu empresa"
-        />
-
-        <div className="w-full shrink-0 sm:w-60">
-          <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
-            <SelectTrigger className="h-11 rounded-xl border-border/80 bg-background/80 shadow-sm">
-              <div className="flex items-center gap-2 text-foreground">
-                <Calendar className="h-4 w-4 shrink-0 text-primary" />
-                <SelectValue placeholder="Seleccionar periodo" />
-              </div>
-            </SelectTrigger>
-            <SelectContent>
-              {periodOptions.map((period) => (
-                <SelectItem key={period} value={period}>
-                  {formatPeriodOptionLabel(period)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+      <section className="brand-hero" aria-labelledby="employer-greeting">
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <h1
+              id="employer-greeting"
+              className="font-display text-2xl font-extrabold leading-tight tracking-[-0.035em] sm:text-[32px]"
+            >
+              {greeting.title}
+            </h1>
+            <p className="mt-1.5 text-sm text-brand-lavender sm:text-base">
+              Gestiona adelantos, empleados y solicitudes de tu empresa
+            </p>
+          </div>
+          <div className="w-full shrink-0 space-y-1.5 sm:w-60">
+            <label htmlFor="employer-periodo" className="text-xs text-brand-lavender">
+              Periodo
+            </label>
+            <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
+              <SelectTrigger
+                id="employer-periodo"
+                className="h-11 rounded-xl border-white/15 bg-white/[0.08] text-white focus:ring-brand-lime [&>svg]:text-brand-lavender"
+              >
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4 shrink-0 text-brand-lime" />
+                  <SelectValue placeholder="Seleccionar periodo" />
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                {periodOptions.map((period) => (
+                  <SelectItem key={period} value={period}>
+                    {formatPeriodOptionLabel(period)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 xl:items-stretch">
+        <div className="relative mt-8 grid gap-7 min-[1360px]:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] min-[1360px]:items-end">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-brand-lavender">
+              Nómina habilitada para adelantos
+            </p>
+            <div className="brand-hero-figure mt-2 text-[44px] text-brand-lime sm:text-6xl">
+              {isLoadingMetricas ? (
+                <span className="text-brand-lavender/60">—</span>
+              ) : (
+                <>
+                  <AnimatedNumber value={activosPct} />%
+                </>
+              )}
+            </div>
+            <p className="mt-2 text-sm text-brand-lavender">
+              {total > 0
+                ? `${activos} de ${total} empleados ya pueden pedir adelantos`
+                : "Aún no tienes empleados en nómina"}
+            </p>
+          </div>
+
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-0">
+            <HeroStat label="Activos" value={activos} sub="Pueden operar hoy" />
+            <HeroStat
+              label="Por activar"
+              value={preRegistrados}
+              sub="Pre-registrados sin cuenta"
+            />
+            <HeroStat label="Inactivos" value={inactivos} sub="Sin acceso a adelantos" />
+          </dl>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 xl:items-stretch">
         <EmployerMetricStatCard
           label="Empleados en nómina"
           value={total}
@@ -136,31 +181,6 @@ export default function EmployerPanelPage() {
           ]}
         />
 
-        <EmployerMetricStatCard
-          label="Empleados activos"
-          value={activos}
-          icon={Users}
-          isLoading={isLoadingMetricas}
-          hasError={isMetricasError}
-          hint={
-            total > 0
-              ? `${activosPct}% de la nómina ya puede operar`
-              : "Sin empleados en nómina"
-          }
-          segments={[
-            { value: activos, tone: "primary" },
-            { value: Math.max(0, total - activos), tone: "muted" },
-          ]}
-          chips={[
-            {
-              label: "por activar",
-              value: preRegistrados,
-              tone: "warning",
-            },
-            { label: "inactivos", value: inactivos, tone: "muted" },
-          ]}
-        />
-
         <EmployerAdvanceAdoptionCard
           totalNomina={total}
           selectedPeriod={selectedPeriod}
@@ -170,16 +190,16 @@ export default function EmployerPanelPage() {
 
         <div className="glass-card glow-border relative overflow-hidden flex h-full flex-col rounded-xl p-5 md:p-6">
           <Percent
-            className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 text-primary/[0.04] dark:text-primary/[0.06]"
+            className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 hidden"
             strokeWidth={1.25}
             aria-hidden
           />
 
           <div className="relative mb-3 flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-[13px] font-medium text-muted-foreground">
               Reglas de adelanto
             </p>
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/10 bg-primary/5">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-lime/35">
               <Percent className="h-4 w-4 text-primary" strokeWidth={2.25} />
             </span>
           </div>
@@ -242,3 +262,22 @@ export default function EmployerPanelPage() {
   );
 }
 
+function HeroStat({
+  label,
+  value,
+  sub,
+}: {
+  label: string;
+  value: number;
+  sub: string;
+}) {
+  return (
+    <div className="brand-hero-stat">
+      <dt className="text-[13px] font-medium text-brand-lavender">{label}</dt>
+      <dd className="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.03em]">
+        <AnimatedNumber value={value} />
+      </dd>
+      <dd className="mt-1 text-xs text-brand-lavender/80">{sub}</dd>
+    </div>
+  );
+}

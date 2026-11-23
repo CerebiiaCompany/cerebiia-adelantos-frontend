@@ -45,19 +45,19 @@ export const EXCEL_BRANDING_STORAGE_KEY = "adecerebiia.excelBranding.v2";
 /** @deprecated Persistencia migrada a BD; se mantiene por compatibilidad de tests/legacy. */
 export const EXCEL_BRANDING_STORAGE_PREFIX_V3 = "adecerebiia.excelBranding.v3:";
 
-/** Paleta por defecto (AdeCerebiia / plantilla nómina actual). */
+/** Paleta por defecto (ZÜPA). El id "cerebiia" se conserva por compatibilidad con datos guardados. */
 export const DEFAULT_EXCEL_COLOR_PALETTE: ExcelColorPalette = {
   id: "cerebiia",
-  label: "Cerebiia (azul)",
-  description: "Estilo corporativo actual",
-  primaryDark: "FF2E4A9E",
-  accent: "FF7C3AED",
-  headerBg: "FF1E3A8A",
+  label: "ZÜPA (noche y lima)",
+  description: "Estilo corporativo ZÜPA",
+  primaryDark: "FF141239",
+  accent: "FFC4FB40",
+  headerBg: "FF141239",
   headerFg: "FFFFFFFF",
-  altRowBg: "FFF8FAFC",
-  border: "FFE2E8F0",
-  footerBg: "FFEFF6FF",
-  text: "FF1E293B",
+  altRowBg: "FFF7F7FB",
+  border: "FFE3E2EE",
+  footerBg: "FFF4FED9",
+  text: "FF1B1A33",
 };
 
 export const EXCEL_COLOR_PRESETS: ExcelColorPalette[] = [

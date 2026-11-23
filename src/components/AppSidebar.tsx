@@ -1,4 +1,5 @@
 import { PanelLeftClose } from "lucide-react";
+import { APP_NAME, APP_TAGLINE } from "@/shared/config/brand";
 import { useLocation } from "react-router-dom";
 import { useEffect, useMemo } from "react";
 import { useAuthAccess } from "@/features/auth";
@@ -11,7 +12,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -34,7 +34,7 @@ type AppSidebarProps = {
 };
 
 export function AppSidebar({
-  brandSubtitle = "Panel empleado",
+  brandSubtitle = "Empleado",
   navItems = EMPLOYEE_SIDEBAR_ITEMS,
   sectionLabel = "Principal",
 }: AppSidebarProps = {}) {
@@ -101,18 +101,14 @@ function AppSidebarContent({
           )}
         >
           <div className="flex min-w-0 items-center gap-3">
-            <div className="app-sidebar-brand-mark">
-              <span>A</span>
-            </div>
-            {(!collapsed || isDrawer) && (
-              <div className="min-w-0 animate-fade-in">
-                <p className="app-sidebar-brand-title text-gradient">
-                  AdeCerebiia
-                </p>
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/90">
-                  {brandSubtitle}
-                </p>
-              </div>
+            {collapsed && !isDrawer ? (
+              <img src="/favicon.png" alt={APP_NAME} className="h-10 w-10 rounded-xl" />
+            ) : (
+              <>
+                {/* El logo oficial comparte el azul noche del sidebar: solo se ve el wordmark lima. */}
+                <img src="/zupa-logo.png" alt={APP_NAME} className="-ml-2 h-14 w-auto" />
+                <span className="app-sidebar-role">{brandSubtitle}</span>
+              </>
             )}
           </div>
           {isDrawer && (
@@ -121,7 +117,7 @@ function AppSidebarContent({
               variant="ghost"
               size="icon"
               aria-label="Cerrar menú"
-              className="h-9 w-9 shrink-0 rounded-lg text-foreground/70 hover:bg-primary/5 hover:text-primary"
+              className="h-9 w-9 shrink-0 rounded-lg text-brand-lavender hover:bg-white/10 hover:text-white"
               onClick={() => setOpenMobile(false)}
             >
               <PanelLeftClose className="h-5 w-5" strokeWidth={2.25} />
@@ -138,11 +134,6 @@ function AppSidebarContent({
         )}
       >
         <SidebarGroup className="gap-2">
-          {!collapsed && (
-            <SidebarGroupLabel className="app-sidebar-section-label mb-1 h-auto p-0">
-              {sectionLabel}
-            </SidebarGroupLabel>
-          )}
           <SidebarGroupContent>
             <SidebarMenu className={cn("gap-1", collapsed && "items-center")}>
               {visibleNavItems.map((item) => {
@@ -226,6 +217,7 @@ function AppSidebarContent({
           "app-sidebar-footer sticky bottom-0 z-10 px-4 pb-5 pt-4",
         )}
       >
+        {!collapsed && <p className="app-sidebar-tagline">{APP_TAGLINE}</p>}
         <SidebarMenu className={cn("gap-1", collapsed && "items-center")}>
           <SidebarLogoutButton collapsed={collapsed} />
         </SidebarMenu>

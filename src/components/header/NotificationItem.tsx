@@ -13,7 +13,7 @@ const KIND_ICON_COLORS: Record<string, string> = {
   cupo_low: "text-warning",
   cupo_exhausted: "text-destructive",
   achievement_unlocked: "text-primary",
-  data_change_audit: "text-[hsl(260_70%_50%)]",
+  data_change_audit: "text-[hsl(250_50%_32%)]",
   support_replied: "text-primary",
   config_fee_updated: "text-primary",
   config_advance_percent_updated: "text-primary",

@@ -314,7 +314,7 @@ export function EmployeeUnifiedAuditTable({
                       colSpan={6}
                       className="px-4 py-12 text-center text-sm text-muted-foreground"
                     >
-                      No hay registros para los filtros seleccionados.
+                      <p>No hay registros para los filtros seleccionados.</p>
                     </td>
                   </tr>
                 ) : (
@@ -541,7 +541,7 @@ function AuditRowItem({
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {record.amount && (
                       <div>
-                        <p className="text-[11px] uppercase font-semibold text-muted-foreground">
+                        <p className="text-xs font-medium text-muted-foreground">
                           Monto
                         </p>
                         <p className="font-semibold text-foreground">
@@ -551,7 +551,7 @@ function AuditRowItem({
                     )}
                     {record.netAmount && (
                       <div>
-                        <p className="text-[11px] uppercase font-semibold text-muted-foreground">
+                        <p className="text-xs font-medium text-muted-foreground">
                           Neto transferido
                         </p>
                         <p className="font-semibold text-foreground">
@@ -561,7 +561,7 @@ function AuditRowItem({
                     )}
                     {record.installments && (
                       <div>
-                        <p className="text-[11px] uppercase font-semibold text-muted-foreground">
+                        <p className="text-xs font-medium text-muted-foreground">
                           Cuotas
                         </p>
                         <p className="font-semibold text-foreground">
@@ -570,7 +570,7 @@ function AuditRowItem({
                       </div>
                     )}
                     <div>
-                      <p className="text-[11px] uppercase font-semibold text-muted-foreground">
+                      <p className="text-xs font-medium text-muted-foreground">
                         Fecha y hora
                       </p>
                       <p className="text-foreground">

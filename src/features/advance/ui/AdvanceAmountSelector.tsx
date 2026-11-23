@@ -160,7 +160,7 @@ export function AdvanceAmountSelector({
           Monto del adelanto
         </label>
         <div className="justify-self-end text-right">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             Mínimo
           </p>
           <AnimatedCurrency

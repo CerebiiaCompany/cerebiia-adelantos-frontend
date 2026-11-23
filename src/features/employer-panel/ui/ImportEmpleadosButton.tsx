@@ -41,7 +41,7 @@ function ImportErrorSection({ title, errors }: ImportErrorSectionProps) {
 
   return (
     <div className="space-y-2">
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h4 className="text-[13px] font-medium text-muted-foreground">
         {title}
       </h4>
       <div className="space-y-2">
@@ -198,7 +198,7 @@ export function ImportEmpleadosButton() {
         onChange={handleFileChange}
       />
 
-      <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+      <div className="contents">
         <Button
           type="button"
           variant="outline"

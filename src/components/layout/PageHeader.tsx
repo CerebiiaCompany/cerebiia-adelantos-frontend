@@ -26,29 +26,28 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4",
+        "flex flex-wrap items-center justify-between gap-x-6 gap-y-4",
         className,
       )}
     >
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 flex-[1_1_18rem] items-center gap-3">
         <div
           className={cn(
-            "flex h-12 w-12 shrink-0 items-center justify-center rounded-full",
-            iconContainerClassName ??
-              "border border-primary/10 bg-primary/10",
+            "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl",
+            iconContainerClassName ?? "bg-brand-navy",
           )}
         >
           <Icon
             className={cn(
               "h-6 w-6 will-change-transform",
               iconAnimationClassName,
-              iconClassName ?? "text-primary",
+              iconClassName ?? "text-brand-lime",
             )}
             strokeWidth={2.25}
           />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-2xl font-bold leading-tight text-foreground">
+          <h1 className="font-display text-2xl sm:text-[26px] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
             {title}
           </h1>
           {description ? (
@@ -57,7 +56,7 @@ export function PageHeader({
         </div>
       </div>
       {actions ? (
-        <div className="w-full min-w-0 sm:w-auto sm:max-w-full sm:shrink-0 sm:self-center lg:shrink-0">
+        <div className="w-full min-w-0 max-w-full sm:w-auto">
           {actions}
         </div>
       ) : null}

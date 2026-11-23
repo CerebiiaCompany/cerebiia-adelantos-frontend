@@ -59,7 +59,7 @@ export default function Logros() {
           <Trophy className="h-10 w-10 text-amber-500" strokeWidth={2.25} />
         </div>
 
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="text-[13px] font-medium text-muted-foreground">
           Nivel actual
         </p>
         <div className="my-1">

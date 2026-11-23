@@ -58,12 +58,12 @@ function ShortcutLink({
     <Link
       to={shortcut.href}
       className={cn(
-        "group flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/30",
+        "group flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
         className,
       )}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50/60 p-2 transition-transform duration-200 group-hover:-translate-y-0.5">
-        <Icon className="h-4 w-4 text-indigo-600" strokeWidth={2.25} aria-hidden />
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-lime/30 p-2 transition-transform duration-200 group-hover:-translate-y-0.5">
+        <Icon className="h-4 w-4 text-primary" strokeWidth={2.25} aria-hidden />
       </span>
       <span className="whitespace-nowrap text-left text-xs font-medium leading-tight text-slate-700">
         {shortcut.label}
@@ -186,7 +186,7 @@ function MobileShortcutsCarousel({ shortcuts }: { shortcuts: RequestShortcut[] }
                 className={cn(
                   "h-1.5 rounded-full transition-all duration-300",
                   index === selectedIndex
-                    ? "w-4 bg-indigo-600"
+                    ? "w-4 bg-primary"
                     : "w-1.5 bg-slate-200",
                 )}
               />
@@ -206,8 +206,8 @@ export function RequestShortcutsBar({ className }: RequestShortcutsBarProps) {
         className,
       )}
     >
-      <span className="hidden shrink-0 font-semibold text-slate-800 md:inline">
-        Atajos de Solicitud
+      <span className="hidden shrink-0 font-display font-bold text-foreground md:inline">
+        Atajos
       </span>
 
       <MobileShortcutsCarousel shortcuts={REQUEST_SHORTCUTS} />

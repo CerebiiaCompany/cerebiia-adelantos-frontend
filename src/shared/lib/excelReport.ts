@@ -273,7 +273,7 @@ export async function buildBrandedExcelWorkbook(
   options: BrandedExcelReportOptions,
 ): Promise<ExcelJS.Workbook> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "AdeCerebiia";
+  workbook.creator = "ZÜPA";
   workbook.created = new Date();
   await appendBrandedSheet(
     workbook,
@@ -299,7 +299,7 @@ export async function buildBrandedExcelMultiSheetWorkbook(
   bannerDocument: ExcelBannerDocument = "liquidacion",
 ): Promise<ExcelJS.Workbook> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "AdeCerebiia";
+  workbook.creator = "ZÜPA";
   workbook.created = new Date();
   for (const sheet of sheets) {
     await appendBrandedSheet(workbook, sheet, brandDocument, bannerDocument);

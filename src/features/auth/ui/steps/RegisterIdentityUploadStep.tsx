@@ -308,7 +308,7 @@ export function RegisterIdentityUploadStep({
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       <div className="animate-stagger-up stagger-1 rounded-xl border border-border/80 bg-muted/20 px-4 py-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <p className="text-[13px] font-medium text-muted-foreground">
           Verificación de identidad
         </p>
         <p className="mt-2 text-sm leading-relaxed text-foreground">

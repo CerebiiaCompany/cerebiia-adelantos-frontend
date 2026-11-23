@@ -9,7 +9,7 @@
 const FALLBACK_WHATSAPP_SUPPORT_PHONE = "573202259770";
 
 const FALLBACK_WHATSAPP_SUPPORT_MESSAGE =
-  "Hola, necesito ayuda con AdeCerebiia.";
+  "Hola, necesito ayuda con ZÜPA.";
 
 function digitsOnly(value: string): string {
   return value.replace(/\D/g, "");

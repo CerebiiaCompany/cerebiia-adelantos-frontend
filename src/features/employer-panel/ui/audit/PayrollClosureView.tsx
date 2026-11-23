@@ -163,7 +163,7 @@ export function PayrollClosureView() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="relative overflow-hidden rounded-xl border border-border/80 bg-background p-5 shadow-sm sm:p-6">
-          <Calculator className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+          <Calculator className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 hidden" strokeWidth={1.25} aria-hidden />
           <div className="relative mb-4 flex items-start justify-between">
             <div>
               <p className="text-sm font-medium text-muted-foreground">
@@ -215,7 +215,7 @@ export function PayrollClosureView() {
         </div>
 
         <div className="relative overflow-hidden rounded-xl border border-border/80 bg-background p-5 shadow-sm sm:p-6">
-          <ArrowRightLeft className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+          <ArrowRightLeft className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 hidden" strokeWidth={1.25} aria-hidden />
           <div className="relative mb-4 flex items-start justify-between">
             <div>
               <p className="text-sm font-medium text-muted-foreground">
@@ -227,9 +227,9 @@ export function PayrollClosureView() {
                   : `Pendiente de pago a Cerebiia por capital adelantado + comisión`}
               </p>
             </div>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border border-[hsl(260_70%_50%)]/20 bg-[hsl(260_70%_50%)]/10">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border border-[hsl(250_50%_32%)]/20 bg-[hsl(250_50%_32%)]/10">
               <ArrowRightLeft
-                className="h-5 w-5 text-[hsl(260_70%_50%)]"
+                className="h-5 w-5 text-[hsl(250_50%_32%)]"
                 strokeWidth={2.25}
               />
             </div>
@@ -270,7 +270,7 @@ export function PayrollClosureView() {
           />
         </div>
 
-        <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-5 grid gap-3 sm:grid-cols-2 min-[1440px]:grid-cols-4">
           <div className="space-y-1.5">
             <Label htmlFor="payroll-filter-month">Mes</Label>
             <Select value={selectedMonth} onValueChange={handleMonthChange}>
@@ -324,7 +324,7 @@ export function PayrollClosureView() {
                 value={dateTo}
                 min={dateFrom || undefined}
                 onChange={(event) => setDateTo(event.target.value)}
-                className="h-10"
+                className="h-10 min-w-0 flex-1"
               />
               <Button
                 type="button"
@@ -381,10 +381,12 @@ export function PayrollClosureView() {
                     colSpan={8}
                     className="px-4 py-10 text-center text-sm text-muted-foreground"
                   >
-                    No hay adelantos registrados en {snapshot.monthLabel}
-                    {filtersActive ? " con los filtros de fecha aplicados" : ""}.
-                    Los totales se calcularán automáticamente cuando tus
-                    empleados soliciten adelantos.
+                    <p>
+                      No hay adelantos registrados en {snapshot.monthLabel}
+                      {filtersActive ? " con los filtros de fecha aplicados" : ""}.
+                      Los totales se calcularán automáticamente cuando tus
+                      empleados soliciten adelantos.
+                    </p>
                   </td>
                 </tr>
               ) : (

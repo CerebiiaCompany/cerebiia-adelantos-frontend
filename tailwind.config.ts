@@ -65,6 +65,11 @@ export default {
           DEFAULT: "hsl(var(--shell-surface))",
           border: "hsl(var(--shell-border))",
         },
+        brand: {
+          navy: "hsl(var(--brand-navy))",
+          lime: "hsl(var(--brand-lime))",
+          lavender: "hsl(var(--brand-lavender))",
+        },
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
         info: "hsl(var(--info))",

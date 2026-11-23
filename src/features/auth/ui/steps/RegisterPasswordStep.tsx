@@ -130,7 +130,7 @@ export function RegisterPasswordStep({
         />
 
         <div className="animate-stagger-up stagger-2 rounded-xl border border-border/80 bg-muted/10 px-4 py-3">
-          <p className="mb-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="mb-2 text-left text-[13px] font-medium text-muted-foreground">
             Requisitos de contraseña
           </p>
           <ul className="space-y-2">

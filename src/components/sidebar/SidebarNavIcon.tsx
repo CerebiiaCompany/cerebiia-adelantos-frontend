@@ -18,9 +18,7 @@ export function SidebarNavIcon({
       className={cn(
         "relative shrink-0 will-change-transform transition-all duration-300",
         isActive ? "h-5 w-5" : "h-[19px] w-[19px]",
-        isActive
-          ? cn("text-primary", `sidebar-icon-motion-${animation}`)
-          : "text-primary/75 group-hover:text-primary",
+        isActive ? cn("text-current", `sidebar-icon-motion-${animation}`) : "text-current",
       )}
       strokeWidth={isActive ? 2.35 : 2}
       aria-hidden="true"

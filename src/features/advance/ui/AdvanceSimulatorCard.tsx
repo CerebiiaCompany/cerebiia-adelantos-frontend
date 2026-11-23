@@ -233,7 +233,7 @@ export function AdvanceSimulatorCard({
 
             {cutoffDates.length > 0 ? (
               <div className="space-y-1.5 border-t border-border/60 pt-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <p className="text-[13px] font-medium text-muted-foreground">
                   Fechas de corte
                 </p>
                 {cutoffDates.map((date, index) => (

@@ -33,12 +33,12 @@ export function FirstFreeAdvanceBanner({
         aria-hidden
       />
 
-      <div className="relative flex flex-col gap-6 p-5 lg:flex-row lg:items-center lg:gap-10 lg:px-6 lg:py-5">
+      <div className="relative flex flex-col gap-6 p-5 2xl:flex-row 2xl:items-center 2xl:gap-10 2xl:px-6 2xl:py-5">
         <div className="flex min-w-0 flex-1 items-start gap-4 sm:items-center sm:gap-5">
           <WelcomeGift3D className="mx-auto shrink-0 sm:mx-0" />
 
           <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium uppercase tracking-wide text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700">
               <Sparkles className="h-3 w-3 text-amber-500" strokeWidth={2.25} />
               Recompensa de bienvenida
             </span>
@@ -64,7 +64,7 @@ export function FirstFreeAdvanceBanner({
           </div>
         </div>
 
-        <div className="flex w-full flex-col gap-5 border-t border-primary/10 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:w-auto lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+        <div className="flex w-full flex-col gap-5 border-t border-primary/10 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 2xl:w-auto 2xl:shrink-0 2xl:border-l 2xl:border-t-0 2xl:pl-10 2xl:pt-0">
           <Link
             to={`${ROUTES.employee.logros}#logro-primera_vez`}
             className="flex min-w-0 items-center gap-3.5 transition-opacity hover:opacity-90"

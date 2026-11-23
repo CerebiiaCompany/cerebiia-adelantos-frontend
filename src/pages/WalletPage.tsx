@@ -32,7 +32,7 @@ const allies = [
     name: "Restaurantes",
     desc: "Descuentos en restaurantes aliados",
     icon: Utensils,
-    iconColor: "text-[hsl(260_70%_50%)]",
+    iconColor: "text-[hsl(250_50%_32%)]",
     iconMotion: "wallet-icon-motion-utensils",
   },
   {

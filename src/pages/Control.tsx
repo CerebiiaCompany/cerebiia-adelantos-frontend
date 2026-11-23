@@ -73,7 +73,7 @@ export default function Control() {
         </div>
 
         <div className="group/control-stat glass-card flex min-h-[240px] flex-col items-center justify-center p-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
-          <span className="control-icon-shine mb-4 inline-flex text-[hsl(260_70%_50%)] control-icon-motion-banknote">
+          <span className="control-icon-shine mb-4 inline-flex text-[hsl(250_50%_32%)] control-icon-motion-banknote">
             <Banknote className="h-6 w-6" strokeWidth={2.25} />
           </span>
           <div className="flex w-full max-w-[220px] flex-col items-center gap-1">

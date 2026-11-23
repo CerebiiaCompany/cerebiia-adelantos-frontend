@@ -14,9 +14,14 @@ export function EmployerLayout() {
   useExcelBranding();
 
   return (
-    <SidebarProvider className="h-svh max-h-svh overflow-hidden">
+    <SidebarProvider
+      // Bajo 1200px el sidebar arranca en íconos para dejar espacio al contenido
+      // (si el usuario ya eligió, la cookie del sidebar manda).
+      defaultOpen={typeof window === "undefined" || window.innerWidth >= 1200}
+      className="h-svh max-h-svh overflow-hidden"
+    >
       <AppSidebar
-        brandSubtitle="Panel empresa"
+        brandSubtitle="Empresa"
         navItems={EMPLOYER_SIDEBAR_ITEMS}
         sectionLabel="Principal"
       />

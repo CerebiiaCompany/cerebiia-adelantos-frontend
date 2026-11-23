@@ -202,7 +202,7 @@ export function PayrollEmployeeAdvancesDialog({
         <DialogContent className="max-h-[92vh] max-w-5xl overflow-y-auto rounded-2xl p-6 sm:p-7">
           <DialogHeader className="space-y-3 text-left">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[hsl(260_70%_50%)] text-primary-foreground shadow-md shadow-primary/20">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[hsl(250_50%_32%)] text-primary-foreground shadow-md shadow-primary/20">
                 <Receipt className="h-6 w-6" />
               </div>
               <div>
@@ -245,7 +245,7 @@ export function PayrollEmployeeAdvancesDialog({
           {/* 4 Cards Superiores de Resumen */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div className="relative overflow-hidden rounded-xl border border-primary/20 bg-primary/[0.03] p-4 shadow-sm">
-              <Wallet className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+              <Wallet className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 hidden" strokeWidth={1.25} aria-hidden />
               <div className="relative flex items-center justify-between text-xs font-medium text-primary">
                 <span className="uppercase tracking-wider">Total a cobrar</span>
                 <Wallet className="h-4 w-4" />
@@ -259,7 +259,7 @@ export function PayrollEmployeeAdvancesDialog({
             </div>
 
             <div className="relative overflow-hidden rounded-xl border border-border/80 bg-background/80 p-4 shadow-sm">
-              <Coins className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+              <Coins className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 hidden" strokeWidth={1.25} aria-hidden />
               <div className="relative flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span className="uppercase tracking-wider">Total solicitado</span>
                 <Coins className="h-4 w-4 text-emerald-500" />
@@ -273,7 +273,7 @@ export function PayrollEmployeeAdvancesDialog({
             </div>
 
             <div className="relative overflow-hidden rounded-xl border border-border/80 bg-background/80 p-4 shadow-sm">
-              <Users className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+              <Users className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 hidden" strokeWidth={1.25} aria-hidden />
               <div className="relative flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span className="uppercase tracking-wider">Adelantos</span>
                 <Users className="h-4 w-4 text-blue-500" />
@@ -284,7 +284,7 @@ export function PayrollEmployeeAdvancesDialog({
             </div>
 
             <div className="relative overflow-hidden rounded-xl border border-border/80 bg-background/80 p-4 shadow-sm">
-              <Layers className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 text-primary/[0.04] dark:text-primary/[0.06]" strokeWidth={1.25} aria-hidden />
+              <Layers className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-16 w-16 sm:h-20 sm:w-20 hidden" strokeWidth={1.25} aria-hidden />
               <div className="relative flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span className="uppercase tracking-wider">Cuotas periodo</span>
                 <Layers className="h-4 w-4 text-purple-500" />
@@ -370,8 +370,10 @@ export function PayrollEmployeeAdvancesDialog({
                       colSpan={8}
                       className="px-4 py-10 text-center text-sm text-muted-foreground"
                     >
-                      No se encontraron cuotas o adelantos para los filtros
-                      aplicados.
+                      <p>
+                        No se encontraron cuotas o adelantos para los filtros
+                        aplicados.
+                      </p>
                     </td>
                   </tr>
                 ) : (
@@ -412,7 +414,7 @@ export function PayrollEmployeeAdvancesDialog({
                                 row.progressPct === 100
                                   ? "bg-emerald-500"
                                   : row.progressPct > 0
-                                    ? "bg-gradient-to-r from-primary to-[hsl(260_70%_50%)]"
+                                    ? "bg-gradient-to-r from-primary to-[hsl(250_50%_32%)]"
                                     : "bg-amber-500",
                               )}
                               style={{ width: `${Math.max(5, row.progressPct)}%` }}
@@ -501,7 +503,7 @@ export function PayrollEmployeeAdvancesDialog({
             <Button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="h-10 rounded-xl bg-gradient-to-r from-primary to-[hsl(260_70%_50%)] px-6 font-semibold text-primary-foreground shadow-md shadow-primary/20 hover:opacity-95"
+              className="h-10 rounded-xl bg-gradient-to-r from-primary to-[hsl(250_50%_32%)] px-6 font-semibold text-primary-foreground shadow-md shadow-primary/20 hover:opacity-95"
             >
               Cerrar
             </Button>

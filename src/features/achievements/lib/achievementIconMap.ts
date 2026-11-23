@@ -35,7 +35,7 @@ const DEFAULT_COLOR_MAP: Record<string, string> = {
   "piggy-bank": "#EC4899", // Rosa Neón
   piggybank: "#EC4899", // Rosa Neón
   flame: "#F97316", // Naranja Fuego
-  crown: "#9333EA", // Violeta Cerebiia
+  crown: "#9333EA", // Violeta
   clock: "#06B6D4", // Cian Océano
   timer: "#06B6D4", // Cian Océano
   shield: "#6366F1", // Índigo

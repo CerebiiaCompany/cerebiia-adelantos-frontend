@@ -1,4 +1,6 @@
 import { useMemo, useRef, type ReactNode } from "react";
+import { APP_NAME } from "@/shared/config/brand";
+import { ZupaLogo } from "@/components/brand/ZupaLogo";
 import { Download, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedCurrency } from "@/components/ui/animated-number";
@@ -202,15 +204,13 @@ export function AdvanceReceipt({
         <div className="border-b-2 border-primary bg-gradient-primary px-6 py-4 text-primary-foreground">
           <div className="flex items-center justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/30 bg-white/15 font-display text-lg font-bold">
-                A
-              </div>
+              <ZupaLogo variant="mark" size="md" className="rounded-md ring-1 ring-brand-lime/40" />
               <div className="min-w-0">
                 <p className="font-mono text-base font-bold leading-tight sm:text-lg">
                   {folio}
                 </p>
                 <p className="text-[11px] text-primary-foreground/80">
-                  Plataforma de adelantos de nómina · AdeCerebiia
+                  Plataforma de adelantos de nómina · {APP_NAME}
                 </p>
               </div>
             </div>
@@ -354,7 +354,7 @@ export function AdvanceReceipt({
                       Forma de cobro: Deducible en nómina junto con la cuota (no reduce la transferencia)
                     </p>
                   </td>
-                  <td className="px-4 py-2.5 text-right align-top font-medium text-xs tabular-nums text-[hsl(260_70%_50%)]">
+                  <td className="px-4 py-2.5 text-right align-top font-medium text-xs tabular-nums text-[hsl(250_50%_32%)]">
                     {transactionFee === 0 ? (
                       <span className="font-semibold text-emerald-600">Gratis</span>
                     ) : (
@@ -402,7 +402,7 @@ export function AdvanceReceipt({
           {/* Valor en letras */}
           <div className="mb-5 grid gap-2 sm:grid-cols-2">
             <div className="rounded-md border border-border bg-muted/30 px-4 py-3">
-              <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <p className="mb-1 text-xs font-medium text-muted-foreground">
                 Neto desembolsado en letras
               </p>
               <p className="text-xs leading-relaxed capitalize italic font-medium text-foreground">
@@ -410,7 +410,7 @@ export function AdvanceReceipt({
               </p>
             </div>
             <div className="rounded-md border border-border bg-muted/30 px-4 py-3">
-              <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <p className="mb-1 text-xs font-medium text-muted-foreground">
                 Total a devolver en nómina
               </p>
               <p className="text-xs leading-relaxed capitalize italic font-medium text-foreground">

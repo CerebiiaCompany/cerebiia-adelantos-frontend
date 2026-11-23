@@ -140,7 +140,7 @@ export function EmpleadosTable() {
                 {TABLE_COLUMNS.map((column) => (
                   <th
                     key={column.key}
-                    className="whitespace-nowrap px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                    className="whitespace-nowrap px-3 py-3 text-[13px] font-medium text-muted-foreground"
                   >
                     {column.label}
                   </th>

@@ -6,61 +6,66 @@
 
 @layer base {
   :root {
-    --background: 220 20% 98%;
-    --foreground: 220 20% 12%;
+    --background: 240 25% 98%;
+    --foreground: 243 40% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 12%;
+    --card-foreground: 243 40% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 12%;
+    --popover-foreground: 243 40% 12%;
 
-    --primary: 220 90% 55%;
+    --primary: 243 52% 14.7%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 20% 25%;
+    --secondary: 240 20% 96%;
+    --secondary-foreground: 243 30% 22%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 240 20% 96%;
+    --muted-foreground: 240 8% 45%;
 
-    --accent: 260 70% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 77.6 95.9% 61.8%;
+    --accent-foreground: 243 52% 14.7%;
 
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 14% 90%;
-    --input: 220 14% 90%;
-    --ring: 220 90% 55%;
+    --border: 240 16% 90%;
+    --input: 240 16% 90%;
+    --ring: 243 52% 14.7%;
 
     --radius: 0.75rem;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 220 10% 45%;
-    --sidebar-primary: 220 90% 55%;
+    --sidebar-foreground: 240 8% 45%;
+    --sidebar-primary: 243 52% 14.7%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 14% 96%;
-    --sidebar-accent-foreground: 220 20% 25%;
-    --sidebar-border: 220 14% 92%;
-    --sidebar-ring: 220 90% 55%;
+    --sidebar-accent: 240 20% 96%;
+    --sidebar-accent-foreground: 243 30% 22%;
+    --sidebar-border: 240 16% 92%;
+    --sidebar-ring: 243 52% 14.7%;
 
     --sidebar-width: 18rem;
     --sidebar-width-mobile: 18rem;
     --sidebar-width-icon: 4.125rem;
 
-    --shell-surface: 220 72% 95%;
-    --shell-border: 220 32% 91%;
+    --shell-surface: 245 45% 96%;
+    --shell-border: 245 25% 91%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(220 90% 55%), hsl(260 70% 55%));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(220 14% 97%));
-    --gradient-glow: linear-gradient(180deg, hsl(220 90% 55% / 0.12), transparent);
-    --shadow-glow: 0 0 40px hsl(220 90% 55% / 0.15);
-    --shadow-card: 0 4px 24px hsl(220 40% 50% / 0.08);
+    --gradient-primary: linear-gradient(135deg, hsl(243 52% 14.7%), hsl(250 50% 32%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(240 20% 97%));
+    --gradient-glow: linear-gradient(180deg, hsl(77.6 95.9% 61.8% / 0.18), transparent);
+    --shadow-glow: 0 0 40px hsl(78 97% 55% / 0.25);
+    --shadow-card: 0 4px 24px hsl(243 40% 30% / 0.08);
 
     --success: 155 65% 45%;
     --warning: 38 92% 50%;
     --info: 220 80% 55%;
+
+    /* Identidad ZÜPA */
+    --brand-navy: 243 52% 14.7%;
+    --brand-lime: 77.6 95.9% 61.8%;
+    --brand-lavender: 244 22% 76%;
   }
 }
 
@@ -89,23 +94,94 @@
   h6 {
     @apply font-display font-semibold tracking-tight;
   }
+
+  /* Tablas: encabezados en una línea; el ancho extra lo absorbe el scroll horizontal */
+  th {
+    white-space: nowrap;
+  }
+
+  /* Estado vacío/cargando (fila única con colspan): fijo en la zona visible
+     del scroll horizontal, para que no quede centrado fuera de pantalla. */
+  tbody > tr:only-child > td[colspan] > * {
+    position: sticky;
+    left: 1rem;
+    margin-left: 0 !important;
+    max-width: min(26rem, calc(100vw - 5rem));
+  }
 }
 
 @layer utilities {
   .glass-card {
-    @apply relative z-0 bg-white/70 backdrop-blur-xl border border-white/60 rounded-xl transition-transform duration-300 ease-out;
-    box-shadow: var(--shadow-card);
-    transform-origin: center;
+    @apply relative z-0 bg-card border border-border/70 rounded-xl;
   }
 
-  .glass-card:hover {
-    @apply z-10;
-    transform: scale(1.014);
-  }
 
   .glow-border {
-    @apply border border-primary/30;
-    box-shadow: var(--shadow-glow);
+    @apply border border-primary/25;
+  }
+
+  /* Banda principal de marca (dashboard empleado y empresa) */
+  .brand-hero {
+    @apply relative overflow-hidden rounded-3xl p-5 text-white sm:p-8;
+    background-color: hsl(var(--brand-navy));
+  }
+
+  .brand-hero-figure {
+    @apply font-display font-extrabold leading-none;
+    letter-spacing: -0.045em;
+  }
+
+  .brand-hero-stat {
+    @apply min-w-0 border-t pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0;
+    border-color: hsl(0 0% 100% / 0.1);
+  }
+
+  .brand-hero-cta {
+    @apply inline-flex h-12 items-center gap-2 rounded-xl px-6 text-sm font-bold transition-colors;
+    background-color: hsl(var(--brand-lime));
+    color: hsl(var(--brand-navy));
+  }
+
+  .brand-hero-cta:hover {
+    background-color: hsl(78 97% 70%);
+  }
+
+  .brand-hero-cta:focus-visible {
+    @apply outline-none ring-2 ring-white ring-offset-2;
+    --tw-ring-offset-color: hsl(var(--brand-navy));
+  }
+
+  /* Login / registro: panel de marca (desktop) */
+  .auth-brand-panel {
+    background-color: hsl(var(--brand-navy));
+  }
+
+  /* Guía de registro: versión completa solo si hay alto suficiente */
+  .auth-guide-full {
+    display: none;
+  }
+
+  @media (min-height: 861px) {
+    .auth-guide-full {
+      display: block;
+    }
+
+    .auth-guide-compact {
+      display: none;
+    }
+  }
+
+  /* Ventanas bajas: se esconde contenido secundario en vez de hacer scroll */
+  @media (max-height: 700px) {
+    .auth-short-hide-list {
+      display: none;
+    }
+  }
+
+  @media (max-height: 520px) {
+    .auth-short-hide-desc {
+      display: none;
+    }
   }
 
   .text-gradient {
@@ -117,17 +193,12 @@
     background-image: var(--gradient-primary);
   }
 
+  /* Sidebar en azul noche: la superficie de marca de ZÜPA */
   .app-sidebar-shell {
     position: relative;
     isolation: isolate;
-    background: linear-gradient(
-      180deg,
-      hsl(var(--shell-surface) / 0.72) 0%,
-      hsl(var(--background) / 0.94) 22%,
-      hsl(0 0% 100% / 0.9) 100%
-    );
-    backdrop-filter: blur(18px);
-    box-shadow: inset -1px 0 0 hsl(0 0% 100% / 0.75);
+    background: hsl(var(--brand-navy));
+    color: hsl(var(--brand-lavender));
   }
 
   .app-sidebar-desktop-gap,
@@ -171,7 +242,7 @@
     height: 100dvh;
     max-height: 100dvh;
     z-index: 210;
-    background: hsl(var(--background));
+    background: hsl(var(--brand-navy)) !important;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     opacity: 1;
@@ -198,20 +269,6 @@
     z-index: 200;
   }
 
-  .app-sidebar-shell::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 1px;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      hsl(var(--primary) / 0.14) 38%,
-      hsl(var(--accent) / 0.12) 62%,
-      transparent 100%
-    );
-    pointer-events: none;
-  }
 
   .app-tooltip-content {
     background: linear-gradient(160deg, #334155 0%, #2d3748 48%, #1e293b 100%);
@@ -237,95 +294,43 @@
 
   .app-sidebar-header-divider {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      hsl(var(--primary) / 0.18) 45%,
-      hsl(var(--accent) / 0.12) 55%,
-      transparent
-    );
+    background: hsl(0 0% 100% / 0.08);
   }
 
   .app-sidebar-section-label {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: hsl(var(--primary) / 0.72);
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: hsl(var(--brand-lavender) / 0.6);
   }
 
-  .app-sidebar-section-label::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      hsl(var(--primary) / 0.22),
-      transparent
-    );
-  }
 
   .app-sidebar-nav-link {
     position: relative;
     overflow: hidden;
-    border-radius: 0.625rem;
+    border-radius: 0.75rem;
+    color: hsl(var(--brand-lavender)) !important;
     transition:
-      color 0.25s ease,
-      background-color 0.25s ease,
-      transform 0.25s ease;
+      color 0.2s ease,
+      background-color 0.2s ease;
   }
 
-  .app-sidebar-nav-link::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 3px;
-    height: 58%;
-    border-radius: 0 3px 3px 0;
-    background-image: var(--gradient-primary);
-    opacity: 0;
-    transform: translateY(-50%) scaleY(0.35);
-    transition:
-      opacity 0.25s ease,
-      transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    pointer-events: none;
-  }
 
   .app-sidebar-nav-link:hover {
-    background: hsl(var(--primary) / 0.045);
-    color: hsl(var(--foreground));
+    background: hsl(0 0% 100% / 0.06);
+    color: hsl(0 0% 100%) !important;
   }
 
-  .app-sidebar-nav-link--active {
-    background: linear-gradient(
-      90deg,
-      hsl(var(--primary) / 0.11) 0%,
-      hsl(var(--primary) / 0.04) 55%,
-      transparent 100%
-    );
-    color: hsl(var(--primary));
-    font-weight: 600;
+  .app-sidebar-nav-link--active,
+  .app-sidebar-nav-link--active:hover {
+    background: hsl(var(--brand-lime));
+    color: hsl(var(--brand-navy)) !important;
+    font-weight: 700;
   }
 
-  .app-sidebar-nav-link--active::before {
-    opacity: 1;
-    transform: translateY(-50%) scaleY(1);
-    animation: sidebar-nav-indicator 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
 
-  .app-sidebar-nav-link--collapsed.app-sidebar-nav-link--active::before {
-    height: 42%;
-  }
 
-  .app-sidebar-nav-link--collapsed:hover {
-    transform: translateX(1px);
-  }
 
   .app-sidebar-brand-title {
     font-family: inherit;
@@ -362,25 +367,31 @@
   }
 
   .app-sidebar-footer {
-    border-top: 1px solid hsl(var(--primary) / 0.08);
-    background: linear-gradient(
-      180deg,
-      hsl(0 0% 100% / 0.55) 0%,
-      hsl(var(--shell-surface) / 0.45) 100%
-    );
-    backdrop-filter: blur(14px);
+    border-top: 1px solid hsl(0 0% 100% / 0.08);
+    background: hsl(var(--brand-navy));
+  }
+
+  .app-sidebar-role {
+    @apply inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none;
+    color: hsl(var(--brand-lime));
+    background-color: hsl(var(--brand-lime) / 0.12);
+  }
+
+  .app-sidebar-tagline {
+    @apply px-3.5 pb-2 text-[13px] font-medium italic;
+    color: hsl(var(--brand-lavender) / 0.65);
   }
 
   .app-sidebar-logout {
-    color: hsl(var(--destructive) / 0.88);
+    color: hsl(var(--brand-lavender));
     transition:
-      color 0.25s ease,
-      background-color 0.25s ease;
+      color 0.2s ease,
+      background-color 0.2s ease;
   }
 
   .app-sidebar-logout:hover:not(:disabled) {
-    background: hsl(var(--destructive) / 0.08);
-    color: hsl(var(--destructive));
+    background: hsl(350 80% 60% / 0.15);
+    color: hsl(350 90% 85%);
   }
 
   .animate-float {
@@ -414,9 +425,9 @@
   .animate-shimmer {
     background: linear-gradient(
       90deg,
-      hsl(220 90% 55% / 0) 0%,
-      hsl(220 90% 55% / 0.45) 50%,
-      hsl(260 70% 55% / 0) 100%
+      hsl(77.6 95.9% 61.8% / 0) 0%,
+      hsl(77.6 95.9% 61.8% / 0.55) 50%,
+      hsl(77.6 95.9% 61.8% / 0) 100%
     );
     background-size: 200% 100%;
     animation: shimmer 1.6s ease-in-out infinite;
@@ -591,7 +602,7 @@
   }
 
   .login-card:hover {
-    box-shadow: 0 8px 40px hsl(220 40% 50% / 0.14), var(--shadow-glow);
+    box-shadow: 0 8px 40px hsl(243 40% 30% / 0.14), var(--shadow-glow);
     transform: translateY(-2px);
   }
 
@@ -768,10 +779,8 @@
   }
 
   .login-type-tab-active {
-    @apply border-primary/35 bg-primary/[0.12] font-semibold text-primary;
-    box-shadow:
-      0 0 0 1px hsl(var(--primary) / 0.14),
-      0 4px 14px hsl(var(--primary) / 0.12);
+    @apply font-semibold text-white;
+    background-color: hsl(var(--brand-navy));
   }
 
   .login-type-tab:active:not(:disabled):not(.login-type-tab-active) {
@@ -827,8 +836,8 @@
     inset: 0;
     background: linear-gradient(
       135deg,
-      hsl(220 90% 48%) 0%,
-      hsl(260 70% 50%) 100%
+      hsl(243 52% 14.7%) 0%,
+      hsl(250 50% 32%) 100%
     );
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -924,10 +933,7 @@
     }
 
     .login-type-tab-active:hover {
-      @apply bg-primary/[0.16];
-      box-shadow:
-        0 0 0 1px hsl(var(--primary) / 0.18),
-        0 6px 16px hsl(var(--primary) / 0.16);
+      background-color: hsl(var(--brand-navy));
     }
 
     .auth-field-trigger {
@@ -1704,8 +1710,8 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px hsl(220 90% 55% / 0.15); }
-  50% { box-shadow: 0 0 40px hsl(220 90% 55% / 0.3); }
+  0%, 100% { box-shadow: 0 0 20px hsl(78 97% 55% / 0.25); }
+  50% { box-shadow: 0 0 40px hsl(78 97% 55% / 0.45); }
 }
 
 @keyframes level-badge-glow {
@@ -2089,13 +2095,13 @@
 @keyframes greeting-icon-sun-glow {
   0%, 100% {
     transform: scale(1);
-    filter: drop-shadow(0 0 1px hsl(220 90% 55% / 0.35));
+    filter: drop-shadow(0 0 1px hsl(78 97% 50% / 0.45));
     opacity: 1;
   }
   50% {
     transform: scale(1.08);
     filter:
-      drop-shadow(0 0 4px hsl(220 90% 55% / 0.55))
+      drop-shadow(0 0 4px hsl(78 97% 50% / 0.6))
       drop-shadow(0 0 10px hsl(45 95% 58% / 0.35));
     opacity: 1;
   }
@@ -2367,3 +2373,60 @@ dialog,
 }
 
 
+
+/* ─────────────────────────────────────────────────────────────
+   Scrollbars ZÜPA
+   Fina, sin carril visible; el pulgar toma el color de la marca.
+   - Superficies claras: azul noche translúcido.
+   - Sidebar (azul noche): lavanda que se enciende en lima al usarla.
+   Chrome/Edge/Safari usan ::-webkit-scrollbar; Firefox usa las
+   propiedades estándar (solo cuando no hay soporte webkit, porque en
+   Chrome ≥121 scrollbar-color anula los pseudo-elementos).
+   ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2.5px solid transparent;
+  border-radius: 9999px;
+  background-color: hsl(243 52% 14.7% / 0.22);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(243 52% 14.7% / 0.45);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: hsl(243 52% 14.7% / 0.6);
+}
+
+[data-sidebar="sidebar"] ::-webkit-scrollbar-thumb,
+[data-sidebar="sidebar"]::-webkit-scrollbar-thumb {
+  background-color: hsl(244 22% 76% / 0.34);
+}
+
+[data-sidebar="sidebar"] ::-webkit-scrollbar-thumb:hover,
+[data-sidebar="sidebar"]::-webkit-scrollbar-thumb:hover,
+[data-sidebar="sidebar"] ::-webkit-scrollbar-thumb:active {
+  background-color: hsl(77.6 95.9% 61.8% / 0.85);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(243 52% 14.7% / 0.3) transparent;
+  }
+
+  [data-sidebar="sidebar"],
+  [data-sidebar="sidebar"] * {
+    scrollbar-color: hsl(244 22% 76% / 0.3) transparent;
+  }
+}

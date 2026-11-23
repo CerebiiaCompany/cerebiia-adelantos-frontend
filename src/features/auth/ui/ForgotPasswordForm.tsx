@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { APP_NAME } from "@/shared/config/brand";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -84,7 +85,7 @@ export function ForgotPasswordForm() {
     <div className="animate-scale-in w-full max-w-[420px] lg:mx-auto">
       <div
         className={cn(
-          "login-card glass-card glow-border relative overflow-hidden p-8 sm:p-10",
+          "login-card relative overflow-hidden rounded-2xl border border-border/70 bg-card p-7 sm:p-9 [@media(max-height:760px)]:p-6 [@media(max-height:760px)]:sm:p-7",
           isPending && "pointer-events-none opacity-90",
         )}
       >
@@ -94,7 +95,7 @@ export function ForgotPasswordForm() {
           </div>
         )}
 
-        <div className="animate-stagger-up mb-8 space-y-2 text-left">
+        <div className="animate-stagger-up mb-8 space-y-2 text-left [@media(max-height:760px)]:mb-5">
           <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
             Recuperación de contraseña
           </h2>
@@ -120,7 +121,7 @@ export function ForgotPasswordForm() {
                     Solicitud enviada correctamente
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                    Si el correo está registrado en AdeCerebiia, recibirás un
+                    Si el correo está registrado en {APP_NAME}, recibirás un
                     enlace para restablecer tu contraseña en los próximos
                     minutos. Revisa tu bandeja de entrada y la carpeta de spam.
                   </p>
@@ -182,7 +183,7 @@ export function ForgotPasswordForm() {
                 )}
               />
 
-              <div className="animate-stagger-up stagger-2 rounded-xl border border-border/80 bg-muted/20 px-4 py-3.5">
+              <div className="animate-stagger-up stagger-2 rounded-xl border border-border/80 bg-muted/20 px-4 py-3.5 [@media(max-height:760px)]:py-3">
                 <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span>
@@ -192,7 +193,7 @@ export function ForgotPasswordForm() {
                 </p>
               </div>
 
-              <div className="animate-stagger-up stagger-3 rounded-xl border border-primary/15 bg-primary/5 px-4 py-3.5">
+              <div className="animate-stagger-up stagger-3 rounded-xl border border-primary/15 bg-primary/5 px-4 py-3.5 [@media(max-height:760px)]:hidden">
                 <p className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span>

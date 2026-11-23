@@ -2,8 +2,6 @@ import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { PrimaryActionButton } from "@/components/ui/primary-action-button";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { FirstFreeAdvanceBanner } from "@/features/dashboard/ui/FirstFreeAdvanceBanner";
 import { PayrollCalendarDialog } from "@/features/dashboard/ui/PayrollCalendarDialog";
 import { PayrollCalendarFab } from "@/features/dashboard/ui/PayrollCalendarFab";
@@ -42,8 +40,8 @@ import {
 import { formatChartAxisMoney } from "@/shared/lib/currency";
 
 const CHART_COLORS = {
-  ingresos: "hsl(220, 90%, 55%)",
-  adelantos: "hsl(260, 70%, 55%)",
+  ingresos: "hsl(243, 52%, 14.7%)",
+  adelantos: "hsl(78, 80%, 42%)",
 } as const;
 
 const formatCOP = (v: number) => `$${v.toLocaleString("es-CO")}`;
@@ -89,16 +87,94 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        icon={greeting.icon}
-        title={greeting.title}
-        description={greeting.description}
-        iconContainerClassName={greeting.iconContainerClassName}
-        iconClassName={greeting.iconClassName}
-        iconAnimationClassName={greeting.iconAnimationClassName}
-        className="lg:items-center"
-        actions={<RequestShortcutsBar />}
-      />
+      <section className="brand-hero" aria-labelledby="employee-greeting">
+        <div className="relative">
+          <div className="min-w-0">
+            <h1
+              id="employee-greeting"
+              className="font-display text-2xl font-extrabold leading-tight tracking-[-0.035em] sm:text-[32px]"
+            >
+              {greeting.title}
+            </h1>
+            <p className="mt-1.5 text-sm text-brand-lavender sm:text-base">
+              {greeting.description}
+            </p>
+          </div>
+        </div>
+
+        <div className="relative mt-8 grid gap-7 min-[1360px]:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] min-[1360px]:items-end">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-brand-lavender">
+              Disponible para adelanto
+            </p>
+            <div className="brand-hero-figure mt-2 text-[44px] text-brand-lime sm:text-6xl">
+              {isNominaLoading ? (
+                <span className="text-brand-lavender/60">—</span>
+              ) : (
+                <AnimatedCurrency value={availableAdvance} />
+              )}
+            </div>
+            <p className="mt-2 text-sm text-brand-lavender">
+              {isNominaLoading ? (
+                "Cargando tu nómina…"
+              ) : (
+                <>
+                  Tope de{" "}
+                  <AnimatedCurrency
+                    value={maxAdvanceLimit}
+                    className="inline font-semibold text-white"
+                    duration={700}
+                  />
+                  {advancePercentage ? (
+                    <span
+                      title={`Calculado como el ${advancePercentage}% del ingreso de salario acumulado según los días laborados este mes, no sobre el sueldo total mensual.`}
+                    >
+                      {" "}
+                      ({advancePercentage}% de lo laborado)
+                    </span>
+                  ) : null}
+                </>
+              )}
+            </p>
+            <button
+              type="button"
+              onClick={() => navigate(ROUTES.employee.adelanto)}
+              className="brand-hero-cta mt-6"
+            >
+              <Zap className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+              Solicitar adelanto
+            </button>
+          </div>
+
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-0">
+            <HeroStat
+              label="Salario acumulado"
+              value={<AnimatedCurrency value={accruedSalaryMonth} />}
+              sub={
+                diasLaboradosMes === 1
+                  ? "1 día laborado este mes"
+                  : `${diasLaboradosMes} días laborados este mes`
+              }
+            />
+            <HeroStat
+              label="Adelantado este mes"
+              value={<AnimatedCurrency value={totalAdvancedThisMonth} />}
+              sub="Se descuenta de tu próxima nómina"
+            />
+            <HeroStat
+              label="Próximo pago"
+              value={nextPaymentLabel}
+              sub={
+                daysUntilPayment === 1
+                  ? "Falta 1 día"
+                  : `Faltan ${daysUntilPayment} días`
+              }
+            />
+          </dl>
+        </div>
+      </section>
+
+      <RequestShortcutsBar />
 
       <PayrollCalendarFab
         onClick={() => setPayrollCalendarOpen(true)}
@@ -111,104 +187,6 @@ export default function Dashboard() {
       />
 
       {primeraCuotaGratisDisponible ? <FirstFreeAdvanceBanner /> : null}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          label="Disponible para adelanto"
-          value={
-            isNominaLoading ? (
-              <span className="font-display text-3xl font-bold text-muted-foreground">
-                —
-              </span>
-            ) : (
-              <AnimatedCurrency
-                value={availableAdvance}
-                className="font-display text-3xl font-bold text-gradient"
-              />
-            )
-          }
-          sub={
-            isNominaLoading ? (
-              <span className="text-muted-foreground">Cargando tu nómina…</span>
-            ) : (
-              <>
-                de{" "}
-                <AnimatedCurrency
-                  value={maxAdvanceLimit}
-                  className="inline font-medium text-foreground"
-                  duration={700}
-                />
-                {advancePercentage ? (
-                  <span
-                    className="text-muted-foreground"
-                    title={`Calculado como el ${advancePercentage}% del ingreso de salario acumulado según los días laborados este mes, no sobre el sueldo total mensual.`}
-                  >
-                    {" "}
-                    ({advancePercentage}% del salario laborado)
-                  </span>
-                ) : null}
-              </>
-            )
-          }
-          icon={<Zap className="h-5 w-5" strokeWidth={2.25} />}
-          iconMotion="zap"
-          accent
-        />
-        <StatCard
-          label="Ingreso de salario Acumulado"
-          value={
-            <AnimatedCurrency
-              value={accruedSalaryMonth}
-              className="font-display text-3xl font-bold text-foreground"
-            />
-          }
-          sub={
-            diasLaboradosMes > 0 ? (
-              <>
-                {diasLaboradosMes}{" "}
-                {diasLaboradosMes === 1 ? "día laborado" : "días laborados"}{" "}
-                este mes
-              </>
-            ) : (
-              "0 días laborados este mes"
-            )
-          }
-          icon={<TrendingUp className="h-5 w-5" strokeWidth={2.25} />}
-          iconMotion="trend-up"
-          trend="up"
-        />
-        <StatCard
-          label="Total adelantado"
-          value={
-            <AnimatedCurrency
-              value={totalAdvancedThisMonth}
-              className="font-display text-3xl font-bold text-foreground"
-            />
-          }
-          sub="este mes"
-          icon={<ArrowDownRight className="h-5 w-5" strokeWidth={2.25} />}
-          iconMotion="withdraw"
-          trend="neutral"
-        />
-        <StatCard
-          label="Próximo pago"
-          value={nextPaymentLabel}
-          valueClassName="text-2xl font-semibold tracking-tight"
-          sub={
-            <>
-              en{" "}
-              <AnimatedNumber
-                value={daysUntilPayment}
-                className="inline font-semibold"
-              />{" "}
-              días
-            </>
-          }
-          icon={<Calendar className="h-5 w-5" strokeWidth={2.25} />}
-          iconMotion="calendar"
-          iconMotionAlways
-        />
-      </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="glass-card p-5 lg:col-span-2">
@@ -399,27 +377,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="glass-card glow-border shine-hover flex flex-col items-center justify-between gap-4 p-6 sm:flex-row">
-        <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-primary">
-            <Zap className="h-6 w-6 text-primary-foreground" />
-          </div>
-          <div>
-            <h3 className="font-display font-semibold text-foreground">
-              ¿Necesitas dinero ahora?
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              Solicita un adelanto en segundos
-            </p>
-          </div>
-        </div>
-        <PrimaryActionButton
-          className="shrink-0 px-6 py-3 text-sm"
-          onClick={() => navigate(ROUTES.employee.adelanto)}
-        >
-          Solicitar adelanto
-        </PrimaryActionButton>
-      </div>
     </div>
   );
 }
@@ -443,127 +400,22 @@ function ChartLegendItem({
   );
 }
 
-function StatCard({
+function HeroStat({
   label,
   value,
   sub,
-  icon,
-  accent,
-  trend,
-  onIconClick,
-  iconAriaLabel,
-  iconMotion,
-  iconMotionAlways,
-  valueClassName,
 }: {
   label: string;
   value: ReactNode;
   sub: ReactNode;
-  icon: ReactNode;
-  accent?: boolean;
-  trend?: "up" | "neutral";
-  onIconClick?: () => void;
-  iconAriaLabel?: string;
-  iconMotion?: "zap" | "trend-up" | "withdraw" | "calendar";
-  iconMotionAlways?: boolean;
-  valueClassName?: string;
 }) {
-  const motionStyles: Record<
-    NonNullable<typeof iconMotion>,
-    { color: string; icon: string }
-  > = {
-    zap: {
-      color: "text-primary",
-      icon: "stat-card-icon-motion-zap",
-    },
-    "trend-up": {
-      color: "text-primary",
-      icon: "stat-card-icon-motion-trend-up",
-    },
-    withdraw: {
-      color: "text-[hsl(260_70%_50%)]",
-      icon: "stat-card-icon-motion-withdraw",
-    },
-    calendar: {
-      color: "text-primary",
-      icon: "stat-card-icon-motion-calendar",
-    },
-  };
-
-  const motionConfig = iconMotion ? motionStyles[iconMotion] : null;
-
-  const iconWrapperClass = cn(
-    "flex shrink-0 items-center justify-center transition-opacity duration-300",
-    motionConfig?.color ??
-      (accent ? "text-primary" : "text-muted-foreground"),
-    onIconClick &&
-      "cursor-pointer rounded-sm hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
-  );
-
-  const iconContent = (
-    <span
-      className={cn(
-        "inline-flex items-center justify-center",
-        motionConfig?.icon,
-        iconMotionAlways && motionConfig && "stat-card-icon-motion-always",
-      )}
-    >
-      {icon}
-    </span>
-  );
-
   return (
-    <div
-      className={cn(
-        "glass-card group/stat-card relative overflow-hidden rounded-xl p-5 md:p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md",
-        accent && "glow-border",
-      )}
-    >
-      <div
-        className="pointer-events-none absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-3 h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 text-primary/[0.04] dark:text-primary/[0.06] flex items-center justify-center [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[1.25]"
-        aria-hidden
-      >
-        {icon}
-      </div>
-
-      <div className="relative mb-3 flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {label}
-        </span>
-        {onIconClick ? (
-          <button
-            type="button"
-            onClick={onIconClick}
-            aria-label={iconAriaLabel ?? "Abrir detalle"}
-            className={cn(
-              iconWrapperClass,
-              "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/10 bg-primary/5",
-            )}
-          >
-            {iconContent}
-          </button>
-        ) : (
-          <div
-            className={cn(
-              iconWrapperClass,
-              "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/10 bg-primary/5",
-            )}
-          >
-            {iconContent}
-          </div>
-        )}
-      </div>
-      <div
-        className={cn(
-          "relative font-display text-2xl sm:text-3xl font-bold tracking-tight",
-          accent ? "text-gradient" : "text-foreground",
-          trend === "up" && "text-primary",
-          valueClassName,
-        )}
-      >
+    <div className="brand-hero-stat">
+      <dt className="text-[13px] font-medium text-brand-lavender">{label}</dt>
+      <dd className="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.03em]">
         {value}
-      </div>
-      <div className="relative mt-1 text-xs text-muted-foreground">{sub}</div>
+      </dd>
+      <dd className="mt-1 text-xs text-brand-lavender/80">{sub}</dd>
     </div>
   );
 }

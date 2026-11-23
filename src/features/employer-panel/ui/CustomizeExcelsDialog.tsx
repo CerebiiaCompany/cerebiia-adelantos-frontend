@@ -293,7 +293,7 @@ export function CustomizeExcelsButton() {
     setDraft({ ...DEFAULT_EXCEL_BRANDING });
     setPendingLogoFile(null);
     setRemoveLogo(Boolean(baselineLogoFileName));
-    toast.message("Borrador restaurado al estilo Cerebiia. Guarda para aplicar.");
+    toast.message("Borrador restaurado al estilo ZÜPA. Guarda para aplicar.");
   };
 
   return (
@@ -542,7 +542,7 @@ export function CustomizeExcelsButton() {
 
         <DialogFooter className="gap-2 sm:gap-2">
           <Button type="button" variant="ghost" onClick={handleReset}>
-            Restaurar Cerebiia
+            Restaurar ZÜPA
           </Button>
           <Button type="button" variant="outline" onClick={() => setOpen(false)}>
             <X className="mr-1.5 h-4 w-4" />

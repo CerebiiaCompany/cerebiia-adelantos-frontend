@@ -398,7 +398,7 @@ export function RegisterSelfieValidationStep({
       {showGalleryDivider && showGalleryUpload && (
         <div className="animate-stagger-up stagger-2 flex items-center gap-3 px-1">
           <div className="h-px flex-1 bg-border/80" />
-          <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             o sube desde galería
           </span>
           <div className="h-px flex-1 bg-border/80" />

@@ -3,8 +3,8 @@ import { AnimatedCurrency } from "@/components/ui/animated-number";
 import { useAnimatedNumber } from "@/hooks/useAnimatedNumber";
 
 const CHART_COLORS = {
-  primary: "hsl(220, 90%, 55%)",
-  accent: "hsl(260, 70%, 55%)",
+  primary: "hsl(243, 52%, 14.7%)",
+  accent: "hsl(78, 80%, 42%)",
 } as const;
 
 type ControlUsageDonutCardProps = {
@@ -51,7 +51,7 @@ export function ControlUsageDonutCard({
             strokeWidth="8"
             strokeDasharray={`${strokeDash} 264`}
             strokeLinecap="round"
-            className="transition-all duration-300 ease-out group-hover/control-stat:drop-shadow-[0_0_8px_hsl(260_70%_55%_/_0.35)]"
+            className="transition-all duration-300 ease-out group-hover/control-stat:drop-shadow-[0_0_8px_hsl(250_50%_32%_/_0.35)]"
           />
           <defs>
             <linearGradient

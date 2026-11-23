@@ -15,7 +15,7 @@ const typeStyles = {
 
 const iconColors = {
   success: "text-primary",
-  warning: "text-[hsl(260_70%_50%)]",
+  warning: "text-[hsl(250_50%_32%)]",
   info: "text-primary",
 };
 

@@ -26,7 +26,7 @@ export default function EmployerMisEmpleadosPage() {
         title="Mis empleados"
         description={`Listado de empleados vinculados a ${companyName}`}
         actions={
-          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end [&>*]:min-w-0">
             <CustomizeExcelsButton />
             <ImportEmpleadosButton />
             <CreateEmpleadoButton onClick={() => setCreateDialogOpen(true)} />

@@ -329,7 +329,7 @@ export function EmployerUnifiedAuditTable({
                       colSpan={7}
                       className="px-4 py-12 text-center text-sm text-muted-foreground"
                     >
-                      No hay eventos auditados para los filtros seleccionados.
+                      <p>No hay eventos auditados para los filtros seleccionados.</p>
                     </td>
                   </tr>
                 ) : (
@@ -563,7 +563,7 @@ function EmployerAuditRowItem({
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {record.amount && (
                       <div>
-                        <p className="text-[11px] uppercase font-semibold text-muted-foreground">
+                        <p className="text-xs font-medium text-muted-foreground">
                           Monto solicitado
                         </p>
                         <p className="font-semibold text-foreground">
@@ -573,7 +573,7 @@ function EmployerAuditRowItem({
                     )}
                     {record.netAmount && (
                       <div>
-                        <p className="text-[11px] uppercase font-semibold text-muted-foreground">
+                        <p className="text-xs font-medium text-muted-foreground">
                           Neto transferido
                         </p>
                         <p className="font-semibold text-foreground">
@@ -583,7 +583,7 @@ function EmployerAuditRowItem({
                     )}
                     {record.installments && (
                       <div>
-                        <p className="text-[11px] uppercase font-semibold text-muted-foreground">
+                        <p className="text-xs font-medium text-muted-foreground">
                           Cuotas
                         </p>
                         <p className="font-semibold text-foreground">
@@ -592,7 +592,7 @@ function EmployerAuditRowItem({
                       </div>
                     )}
                     <div>
-                      <p className="text-[11px] uppercase font-semibold text-muted-foreground">
+                      <p className="text-xs font-medium text-muted-foreground">
                         Fecha y hora
                       </p>
                       <p className="text-foreground">

@@ -20,8 +20,8 @@ export function ExportReportButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-gradient-to-r from-primary/10 to-[hsl(260_70%_50%)]/10 px-4 py-2.5 text-sm font-semibold text-primary shadow-sm transition-all duration-200",
-        "hover:border-primary/30 hover:shadow-md active:scale-[0.98]",
+        "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-primary/20 bg-brand-lime/25 px-4 py-2.5 text-sm font-semibold text-primary transition-colors duration-200",
+        "hover:bg-brand-lime/45 active:scale-[0.98]",
         "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-sm",
         className,
       )}

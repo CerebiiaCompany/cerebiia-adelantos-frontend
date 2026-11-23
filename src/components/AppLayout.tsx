@@ -10,7 +10,12 @@ export function AppLayout() {
   const location = useLocation();
 
   return (
-    <SidebarProvider className="h-svh max-h-svh overflow-hidden">
+    <SidebarProvider
+      // Bajo 1200px el sidebar arranca en íconos para dejar espacio al contenido
+      // (si el usuario ya eligió, la cookie del sidebar manda).
+      defaultOpen={typeof window === "undefined" || window.innerWidth >= 1200}
+      className="h-svh max-h-svh overflow-hidden"
+    >
       <AppSidebar />
       <SidebarInset className="relative min-w-0 h-svh max-h-svh flex flex-col overflow-hidden bg-background">
         <AppAnimatedBackground />

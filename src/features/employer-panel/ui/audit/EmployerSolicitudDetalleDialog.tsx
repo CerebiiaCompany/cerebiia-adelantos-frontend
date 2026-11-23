@@ -159,7 +159,7 @@ export function EmployerSolicitudDetalleDialog({
 function DetailItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <p className="text-xs font-medium text-muted-foreground">
         {label}
       </p>
       <p className="mt-0.5 font-medium capitalize text-foreground">{value}</p>

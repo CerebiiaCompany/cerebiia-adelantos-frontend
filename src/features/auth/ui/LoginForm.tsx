@@ -209,7 +209,7 @@ export function LoginForm() {
     <div className="animate-scale-in mx-auto w-full max-w-[420px]">
       <div
         className={cn(
-          "login-card glass-card glow-border relative overflow-hidden p-8 sm:p-10",
+          "login-card relative overflow-hidden rounded-2xl border border-border/70 bg-card p-7 sm:p-9 [@media(max-height:760px)]:p-6 [@media(max-height:760px)]:sm:p-7",
           isPending && "pointer-events-none opacity-90",
         )}
       >
@@ -219,7 +219,7 @@ export function LoginForm() {
           </div>
         )}
 
-        <div className="animate-stagger-up mb-6 space-y-2 text-left">
+        <div className="animate-stagger-up mb-6 space-y-1.5 text-left [@media(max-height:760px)]:mb-4">
           <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
             Bienvenido de nuevo
           </h2>
@@ -230,7 +230,7 @@ export function LoginForm() {
           </p>
         </div>
 
-        <div className="animate-stagger-up mb-6 grid grid-cols-2 gap-2 rounded-xl border border-border/80 bg-muted/30 p-1">
+        <div className="animate-stagger-up mb-6 grid grid-cols-2 gap-2 rounded-xl border border-border/80 bg-muted/30 p-1 [@media(max-height:760px)]:mb-4">
           <button
             type="button"
             disabled={isPending}
@@ -258,7 +258,7 @@ export function LoginForm() {
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
-            className="space-y-5"
+            className="space-y-5 [@media(max-height:760px)]:space-y-3.5"
             noValidate
           >
             <FormField
@@ -439,7 +439,7 @@ export function LoginForm() {
         </Form>
 
         {loginType === "empleado" ? (
-          <div className="animate-stagger-up stagger-5 mt-8 flex flex-col items-center gap-3 text-center">
+          <div className="animate-stagger-up stagger-5 mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center [@media(max-height:760px)]:mt-4">
             <p className="text-sm text-muted-foreground">¿Primera vez aquí?</p>
             <Button
               variant="outline"
@@ -451,7 +451,7 @@ export function LoginForm() {
             </Button>
           </div>
         ) : (
-          <div className="animate-stagger-up stagger-5 mt-8 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
+          <div className="animate-stagger-up stagger-5 mt-6 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground [@media(max-height:760px)]:mt-4">
             <Building2 className="h-4 w-4 text-primary" />
             Acceso exclusivo para cuentas de empresa
           </div>
