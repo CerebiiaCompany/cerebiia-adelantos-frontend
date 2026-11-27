@@ -309,7 +309,11 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
   });
 
   const adelantosQuery = useQuery({
-    queryKey: SOLICITUDES_ADELANTO_QUERY_KEY,
+    // Llave propia: Mis adelantos guarda en SOLICITUDES_ADELANTO_QUERY_KEY los
+    // registros ya mapeados; compartirla hacía que una consulta pisara a la otra
+    // (p. ej. desaparecía el motivo de rechazo). Al ser sub-llave, invalidar
+    // SOLICITUDES_ADELANTO_QUERY_KEY sigue refrescando ambas.
+    queryKey: [...SOLICITUDES_ADELANTO_QUERY_KEY, "notificaciones"],
     queryFn: () => adelantosEndpoints.listSolicitudes(),
     enabled: enabled && (appRole === "employee" || isEmpleado),
     staleTime: 10_000,

@@ -43,6 +43,7 @@ export const ADVANCE_STATUS_STYLES = {
 export const ADVANCE_HISTORY_STATUS_LABEL: Record<AdvanceHistoryStatus, string> =
   {
     aprobado: ADVANCE_STATUS_STYLES.aprobado.label,
+    pagado: ADVANCE_STATUS_STYLES.transferido.label,
     en_curso: ADVANCE_STATUS_STYLES.en_curso.label,
     no_aprobado: ADVANCE_STATUS_STYLES.no_aprobado.label,
   };
@@ -52,6 +53,7 @@ export const ADVANCE_HISTORY_STATUS_BADGE_CLASS: Record<
   string
 > = {
   aprobado: ADVANCE_STATUS_STYLES.aprobado.badgeClassName,
+  pagado: ADVANCE_STATUS_STYLES.transferido.badgeClassName,
   en_curso: ADVANCE_STATUS_STYLES.en_curso.badgeClassName,
   no_aprobado: ADVANCE_STATUS_STYLES.no_aprobado.badgeClassName,
 };

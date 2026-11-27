@@ -37,6 +37,8 @@ describe("buildReferenciaNominaExcelSheets", () => {
           nombre: "JUAN",
           apellido: "MASITA",
           solicitud_id: "sol-1",
+          // 19:57 UTC = 2:57 p. m. en Colombia
+          fecha_solicitud: "2026-09-10T19:57:00Z",
           cuota_numero: 1,
           total_cuotas: 1,
           fecha_corte: "2026-09-30",
@@ -100,6 +102,7 @@ describe("buildReferenciaNominaExcelSheets", () => {
       "1091352289",
       "JUAN",
       "MASITA",
+      expect.stringMatching(/^10 (de )?sept?\.? (de )?2026,? 2:57\s?p\.\s?m\.$/),
       "1 de 1",
       1,
       "2026-09-30",

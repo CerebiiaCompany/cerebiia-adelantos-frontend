@@ -63,15 +63,16 @@ export function enrichAdvanceHistoryRecords(
       record.status ??
       (record as unknown as { estado?: unknown }).estado ??
       (record as unknown as { estadoApi?: unknown }).estadoApi;
-    const status =
+    const status: AdvanceHistoryRecord["status"] =
       rawStatus === "aprobado" ||
+      rawStatus === "pagado" ||
       rawStatus === "no_aprobado" ||
       rawStatus === "en_curso"
         ? rawStatus
         : rawStatus === "rechazado"
           ? "no_aprobado"
-          : rawStatus === "pagado"
-            ? "aprobado"
+          : rawStatus === "transferido"
+            ? "pagado"
             : "en_curso";
 
     return {

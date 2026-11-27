@@ -27,7 +27,7 @@ import {
   monthKeyToReferenceDate,
   type RegisteredCompanyAdvance,
 } from "@/entities/employer-audit";
-import { formatCOP, formatDate } from "@/shared/lib";
+import { formatCOP, formatDate, formatDateTime } from "@/shared/lib";
 import { downloadBrandedExcelReport } from "@/shared/lib/excelReport";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -185,10 +185,10 @@ export function PayrollEmployeeAdvancesDialog({
           r.monthlyDeductionPending,
           r.feeAmount,
           r.isCuotaPaid ? "Pagada" : "Pendiente",
-          formatDate(r.requestedAt),
+          formatDateTime(r.requestedAt),
         ]),
         currencyColumnIndexes: [3, 4, 5],
-        columnWidths: [28, 16, 18, 22, 22, 16, 16, 20],
+        columnWidths: [28, 16, 18, 22, 22, 16, 16, 24],
       });
       toast.success("Excel de nómina exportado correctamente.");
     } catch {
@@ -392,7 +392,7 @@ export function PayrollEmployeeAdvancesDialog({
                               {row.employeeName}
                             </div>
                             <div className="text-[11px] text-muted-foreground">
-                              Solicitado el {formatDate(row.requestedAt)}
+                              Solicitado el {formatDateTime(row.requestedAt)}
                             </div>
                           </div>
                         </div>

@@ -170,6 +170,8 @@ export interface ReferenciaNominaDetalleDTO {
   nombre: string;
   apellido: string;
   solicitud_id: string;
+  /** Fecha y hora de creación de la solicitud (ISO). */
+  fecha_solicitud?: string | null;
   cuota_numero: number;
   total_cuotas: number;
   fecha_corte: string;

@@ -1,5 +1,6 @@
 import type { ReferenciaNominaDTO } from "@/shared/api/types";
 import type { BrandedExcelSheetOptions } from "./excelReport";
+import { formatDateTime } from "./dates";
 import { downloadBrandedExcelMultiSheetReport } from "./excelReport";
 
 function parseMoney(value: string | number | null | undefined): number {
@@ -45,6 +46,7 @@ export function buildReferenciaNominaExcelSheets(
     "Número Documento",
     "Nombre",
     "Apellido",
+    "Fecha Solicitud",
     "Cuota #",
     "Total Cuotas",
     "Fecha Corte",
@@ -100,6 +102,7 @@ export function buildReferenciaNominaExcelSheets(
         item.numero_documento,
         item.nombre,
         item.apellido,
+        formatDateTime(item.fecha_solicitud),
         `${item.cuota_numero} de ${item.total_cuotas}`,
         item.total_cuotas,
         item.fecha_corte,
@@ -108,8 +111,8 @@ export function buildReferenciaNominaExcelSheets(
         parseMoney(item.tarifa_cuota),
         item.estado_cuota,
       ]),
-      currencyColumnIndexes: [8, 9, 10],
-      columnWidths: [16, 16, 18, 18, 18, 12, 12, 16, 22, 18, 20, 16],
+      currencyColumnIndexes: [9, 10, 11],
+      columnWidths: [16, 16, 18, 18, 18, 22, 12, 12, 16, 22, 18, 20, 16],
     },
   ];
 }

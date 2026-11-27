@@ -1,5 +1,6 @@
-import { CheckCircle2, FileText } from "lucide-react";
-import type { ReactNode } from "react";
+import { AlertCircle, CheckCircle2, FileText } from "lucide-react";
+import { Fragment, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { AnimatedCurrency } from "@/components/ui/animated-number";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -11,6 +12,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { ROUTES } from "@/shared/config/routes";
+import { formatDateTime } from "@/shared/lib/dates";
 import type { AdvanceHistoryRecord } from "@/shared/config/advanceHistory";
 import {
   ADVANCE_HISTORY_STATUS_BADGE_CLASS,
@@ -32,9 +35,9 @@ type AdvanceHistoryTableProps = {
 };
 
 const TABLE_HEAD_CLASS =
-  "h-11 whitespace-nowrap bg-primary/[0.04] px-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground first:rounded-tl-xl last:rounded-tr-xl";
+  "h-11 whitespace-nowrap bg-primary/[0.04] px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground first:rounded-tl-xl last:rounded-tr-xl";
 
-const TABLE_CELL_CLASS = "px-4 py-3.5 align-middle";
+const TABLE_CELL_CLASS = "px-3 py-3.5 align-middle";
 
 function TableLink({
   children,
@@ -64,9 +67,12 @@ function TableLink({
 
 function DateCell({ record }: { record: AdvanceHistoryRecord }) {
   return (
-    <div className="min-w-[7.5rem]">
-      <p className="whitespace-nowrap font-medium text-foreground">
-        {formatAdvanceRequestDate(record.requestedAt)}
+    <div className="min-w-[8.5rem]">
+      <p
+        className="whitespace-nowrap font-medium text-foreground"
+        title="Fecha y hora de la solicitud"
+      >
+        {formatDateTime(record.requestedAt)}
       </p>
       <p className="mt-0.5 text-xs capitalize text-muted-foreground">
         {record.periodLabel || getPayrollPeriodLabel(record.requestedAt)}
@@ -112,18 +118,90 @@ function TransactionCostCell({ record }: { record: AdvanceHistoryRecord }) {
   );
 }
 
-function RejectionReasonCell({ record }: { record: AdvanceHistoryRecord }) {
-  if (record.status !== "no_aprobado" || !record.rejectionReason) {
-    return <span className="text-sm text-muted-foreground/60">—</span>;
-  }
+function hasRejectionNotice(record: AdvanceHistoryRecord): boolean {
+  return record.status === "no_aprobado" && Boolean(record.rejectionReason?.trim());
+}
+
+function StatusCell({ record }: { record: AdvanceHistoryRecord }) {
+  return (
+    <Badge
+      variant="outline"
+      className={cn(
+        "whitespace-nowrap font-medium",
+        ADVANCE_HISTORY_STATUS_BADGE_CLASS[record.status],
+      )}
+    >
+      {ADVANCE_HISTORY_STATUS_LABEL[record.status]}
+    </Badge>
+  );
+}
+
+/**
+ * Explicación de un rechazo, unida a la fila que explica: el motivo completo,
+ * la buena noticia (el valor volvió al cupo) y los pasos para resolverlo.
+ */
+function RejectionNotice({
+  reason,
+  amount,
+}: {
+  reason: string;
+  amount: number;
+}) {
+  const steps = [
+    "Revisa tu documento, banco, tipo y número de cuenta.",
+    "Si algún dato está mal, repórtalo para que lo corrijan.",
+    "Cuando esté corregido, vuelve a solicitar tu adelanto.",
+  ];
 
   return (
-    <p
-      className="max-w-[12rem] text-sm leading-snug text-foreground"
-      title={record.rejectionReason}
+    <section
+      aria-label="Por qué no se aprobó este adelanto"
+      className="overflow-hidden rounded-2xl border border-rose-200/80 bg-rose-50/80 dark:border-rose-500/20 dark:bg-rose-950/20"
     >
-      {record.rejectionReason}
-    </p>
+      <div className="grid gap-5 p-4 sm:p-5 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-8">
+        <div className="min-w-0 space-y-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300">
+              <AlertCircle className="h-4 w-4" aria-hidden />
+            </span>
+            <h3 className="font-display text-[15px] font-semibold text-foreground">
+              Este adelanto no se aprobó
+            </h3>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[hsl(var(--brand-lime)/0.28)] px-2.5 py-0.5 text-xs font-medium text-foreground ring-1 ring-inset ring-[hsl(var(--brand-lime)/0.75)]">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+              <AnimatedCurrency value={amount} className="inline" duration={0} />{" "}
+              volvió a tu cupo
+            </span>
+          </div>
+          <blockquote className="relative rounded-xl bg-white/80 px-4 py-3 text-[15px] leading-relaxed text-foreground shadow-[inset_0_0_0_1px_hsl(var(--border))] dark:bg-background/40">
+            <span className="mb-1 block text-xs font-medium text-muted-foreground">
+              Motivo
+            </span>
+            <p className="max-w-prose whitespace-pre-line break-words">{reason}</p>
+          </blockquote>
+        </div>
+
+        <div className="min-w-0 space-y-3 md:border-l md:border-rose-200/80 md:pl-8 dark:md:border-rose-500/20">
+          <p className="text-sm font-semibold text-foreground">Qué puedes hacer</p>
+          <ol className="space-y-2.5">
+            {steps.map((step, i) => (
+              <li key={step} className="flex gap-2.5 text-sm leading-snug text-foreground/85">
+                <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-semibold tabular-nums text-primary-foreground">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+          <Link
+            to={ROUTES.employee.soportes}
+            className="inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            Reportar un dato incorrecto
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -316,42 +394,39 @@ function EvidenceAction({
   );
 }
 
-function ReceiptAction({
-  record,
-  onViewReceipt,
-}: {
-  record: AdvanceHistoryRecord;
-  onViewReceipt: (record: AdvanceHistoryRecord) => void;
-}) {
-  const available = record.status !== "no_aprobado" && record.receiptStatus;
-
-  return (
-    <TableLink
-      disabled={!available}
-      onClick={() => onViewReceipt(record)}
-    >
-      {available ? "Ver recibo" : "No disponible"}
-    </TableLink>
-  );
-}
-
 function RowActions({
   record,
   onViewReceipt,
+  onViewEvidence,
   onCancel,
   cancellingId,
 }: {
   record: AdvanceHistoryRecord;
   onViewReceipt: (record: AdvanceHistoryRecord) => void;
+  onViewEvidence?: (record: AdvanceHistoryRecord) => void;
   onCancel?: (record: AdvanceHistoryRecord) => void;
   cancellingId?: string | null;
 }) {
   const isCancelling = cancellingId === record.id;
+  const hasReceipt = record.status !== "no_aprobado" && record.receiptStatus;
+  const hasEvidence = Boolean(record.paymentEvidenceUrl && onViewEvidence);
+  const canCancel = Boolean(record.canCancel && onCancel);
+
+  if (!hasReceipt && !hasEvidence && !canCancel) {
+    return <span className="text-sm text-muted-foreground/60">—</span>;
+  }
 
   return (
-    <div className="flex flex-col items-end gap-1.5">
-      <ReceiptAction record={record} onViewReceipt={onViewReceipt} />
-      {record.canCancel && onCancel ? (
+    <div className="flex flex-col items-end gap-1.5 whitespace-nowrap">
+      {hasReceipt ? (
+        <TableLink onClick={() => onViewReceipt(record)}>Ver recibo</TableLink>
+      ) : null}
+      {hasEvidence ? (
+        <TableLink onClick={() => onViewEvidence?.(record)}>
+          Ver evidencia
+        </TableLink>
+      ) : null}
+      {canCancel && onCancel ? (
         <button
           type="button"
           onClick={() => onCancel(record)}
@@ -398,22 +473,16 @@ export function AdvanceHistoryTable({
           <Table>
             <TableHeader>
               <TableRow className="border-none hover:bg-transparent">
-                <TableHead className={TABLE_HEAD_CLASS}>Fecha</TableHead>
+                <TableHead className={TABLE_HEAD_CLASS}>Fecha de solicitud</TableHead>
                 <TableHead className={cn(TABLE_HEAD_CLASS, "text-right")}>
                   Monto
                 </TableHead>
-                <TableHead className={cn(TABLE_HEAD_CLASS, "text-right")}>
-                  Monto recibido
-                </TableHead>
-                <TableHead className={TABLE_HEAD_CLASS}>Cuotas</TableHead>
                 <TableHead className={TABLE_HEAD_CLASS}>Cuenta destino</TableHead>
                 <TableHead className={cn(TABLE_HEAD_CLASS, "text-right")}>
                   Comisión
                 </TableHead>
                 <TableHead className={TABLE_HEAD_CLASS}>Estado</TableHead>
-                <TableHead className={TABLE_HEAD_CLASS}>Motivo</TableHead>
                 <TableHead className={TABLE_HEAD_CLASS}>Descuentos nómina</TableHead>
-                <TableHead className={TABLE_HEAD_CLASS}>Evidencia</TableHead>
                 <TableHead className={cn(TABLE_HEAD_CLASS, "text-right")}>
                   Acciones
                 </TableHead>
@@ -421,43 +490,28 @@ export function AdvanceHistoryTable({
             </TableHeader>
             <TableBody>
               {records.map((record, index) => (
+                <Fragment key={record.id}>
                 <TableRow
-                  key={record.id}
                   className={cn(
                     "border-primary/5 transition-colors hover:bg-primary/[0.03]",
                     index % 2 === 1 && "bg-primary/[0.015]",
+                    hasRejectionNotice(record) && "border-b-0",
                   )}
                 >
                   <TableCell className={TABLE_CELL_CLASS}>
                     <DateCell record={record} />
                   </TableCell>
-                  <TableCell
-                    className={cn(
-                      TABLE_CELL_CLASS,
-                      "whitespace-nowrap text-right font-semibold tabular-nums text-foreground",
-                    )}
-                  >
-                    <AnimatedCurrency value={record.amount} duration={500} />
-                  </TableCell>
                   <TableCell className={cn(TABLE_CELL_CLASS, "text-right")}>
-                    <div className="space-y-0.5">
+                    <div className="space-y-0.5 whitespace-nowrap">
                       <AnimatedCurrency
                         value={record.netAmount}
                         className="font-display text-base font-bold tabular-nums text-primary"
                         duration={500}
                       />
-                      <p className="text-[11px] text-muted-foreground">
-                        Completo
+                      <p className="text-xs text-muted-foreground">
+                        {formatAdvanceInstallmentsLabel(record.installments)}
                       </p>
                     </div>
-                  </TableCell>
-                  <TableCell
-                    className={cn(
-                      TABLE_CELL_CLASS,
-                      "whitespace-nowrap text-sm text-foreground",
-                    )}
-                  >
-                    {formatAdvanceInstallmentsLabel(record.installments)}
                   </TableCell>
                   <TableCell className={TABLE_CELL_CLASS}>
                     <BankingCell record={record} />
@@ -466,37 +520,37 @@ export function AdvanceHistoryTable({
                     <TransactionCostCell record={record} />
                   </TableCell>
                   <TableCell className={TABLE_CELL_CLASS}>
-                    <Badge
-                      variant="outline"
-                      className={cn(
-                        "whitespace-nowrap font-medium",
-                        ADVANCE_HISTORY_STATUS_BADGE_CLASS[record.status],
-                      )}
-                    >
-                      {ADVANCE_HISTORY_STATUS_LABEL[record.status]}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className={TABLE_CELL_CLASS}>
-                    <RejectionReasonCell record={record} />
+                    <StatusCell record={record} />
                   </TableCell>
                   <TableCell className={TABLE_CELL_CLASS}>
                     <PayrollDeductionCell record={record} />
-                  </TableCell>
-                  <TableCell className={TABLE_CELL_CLASS}>
-                    <EvidenceAction
-                      record={record}
-                      onViewEvidence={onViewEvidence}
-                    />
                   </TableCell>
                   <TableCell className={cn(TABLE_CELL_CLASS, "text-right")}>
                     <RowActions
                       record={record}
                       onViewReceipt={onViewReceipt}
+                      onViewEvidence={onViewEvidence}
                       onCancel={onCancel}
                       cancellingId={cancellingId}
                     />
                   </TableCell>
                 </TableRow>
+                {hasRejectionNotice(record) ? (
+                  <TableRow
+                    className={cn(
+                      "border-primary/5 hover:bg-transparent",
+                      index % 2 === 1 && "bg-primary/[0.015]",
+                    )}
+                  >
+                    <TableCell colSpan={7} className="px-3 pb-4 pt-0">
+                      <RejectionNotice
+                reason={record.rejectionReason ?? ""}
+                amount={record.amount}
+              />
+                    </TableCell>
+                  </TableRow>
+                ) : null}
+                </Fragment>
               ))}
             </TableBody>
           </Table>
@@ -519,13 +573,11 @@ export function AdvanceHistoryTable({
               </Badge>
             </div>
 
-            {record.status === "no_aprobado" && record.rejectionReason ? (
-              <div className="rounded-xl border border-destructive/15 bg-destructive/5 px-3 py-2.5 text-sm text-foreground">
-                <p className="text-xs font-semibold uppercase tracking-wide text-destructive">
-                  Motivo de rechazo
-                </p>
-                <p className="mt-1 leading-snug">{record.rejectionReason}</p>
-              </div>
+            {hasRejectionNotice(record) ? (
+              <RejectionNotice
+                reason={record.rejectionReason ?? ""}
+                amount={record.amount}
+              />
             ) : null}
 
             <div className="grid grid-cols-2 gap-3 rounded-xl border border-primary/10 bg-primary/[0.02] p-3">

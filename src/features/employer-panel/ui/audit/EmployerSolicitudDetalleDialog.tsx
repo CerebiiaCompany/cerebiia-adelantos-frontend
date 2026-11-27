@@ -10,7 +10,7 @@ import { SolicitudCuotasPlan } from "@/features/advance/ui/SolicitudCuotasPlan";
 import { useSolicitudDetalle } from "@/features/advance/model/useSolicitudDetalle";
 import { AdvancePaymentEvidenceDialog } from "@/features/advance/ui/AdvancePaymentEvidenceDialog";
 import { resolveSolicitudComprobanteUrl } from "@/shared/lib/comprobantePago";
-import { formatCOP, formatDate } from "@/shared/lib";
+import { formatCOP, formatDate, formatDateTime } from "@/shared/lib";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -82,8 +82,8 @@ export function EmployerSolicitudDetalleDialog({
                   value={data.solicitud.estado.replace("_", " ")}
                 />
                 <DetailItem
-                  label="Fecha"
-                  value={formatDate(data.solicitud.created_at)}
+                  label="Fecha de solicitud"
+                  value={formatDateTime(data.solicitud.created_at)}
                 />
                 <DetailItem
                   label="Monto solicitado"

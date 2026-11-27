@@ -1,6 +1,6 @@
 export type AdvanceReceiptStatus = "en_curso" | "aprobado" | "transferido";
 
-export type AdvanceHistoryStatus = "aprobado" | "en_curso" | "no_aprobado";
+export type AdvanceHistoryStatus = "aprobado" | "pagado" | "en_curso" | "no_aprobado";
 
 import type { EstadoSolicitud } from "@/shared/api/types/adelanto";
 

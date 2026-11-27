@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { getComprobanteFileKind } from "@/shared/lib/comprobantePago";
+import { formatDateTime } from "@/shared/lib/dates";
 import { toSafeDate } from "@/shared/utils/payrollPeriod";
 
 type AdvancePaymentEvidenceDialogProps = {
@@ -36,13 +37,7 @@ export function AdvancePaymentEvidenceDialog({
     const parts: string[] = [];
     const safeDate = toSafeDate(requestedAt);
     if (safeDate) {
-      parts.push(
-        safeDate.toLocaleDateString("es-CO", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        }),
-      );
+      parts.push(`Solicitado el ${formatDateTime(safeDate)}`);
     }
     if (amount && amount > 0) {
       parts.push(

@@ -174,11 +174,11 @@ export function AdvanceReceipt({
   );
   const statusConfig = ADVANCE_RECEIPT_STATUS_CONFIG[status];
   const concept = `Adelanto de nómina correspondiente al periodo ${periodLabel}`;
+  // Se deduce de la comisión cobrada y no del flag en vivo: tras crear la
+  // solicitud, `primeraCuotaGratisDisponible` pasa a false aunque esta sí aplicó.
   const isFirstCuotaGratisReceipt =
     transactionFee === 0 ||
-    (primeraCuotaGratisDisponible &&
-      transactionFee <
-        resolvedTarifaFijaPorCuota * Math.max(1, installments));
+    transactionFee < resolvedTarifaFijaPorCuota * Math.max(1, installments);
   const transactionFeeConcept = formatAdvanceTransactionFeeLabel(
     resolvedTarifaFijaPorCuota,
     {

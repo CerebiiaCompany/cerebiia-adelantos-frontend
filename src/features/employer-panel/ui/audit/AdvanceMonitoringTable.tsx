@@ -34,7 +34,7 @@ import {
   exceedsSalaryCap,
   type EmployerAdvanceAuditRecord,
 } from "@/entities/employer-audit";
-import { formatCOP, formatDate } from "@/shared/lib";
+import { formatCOP, formatDate, formatDateTime } from "@/shared/lib";
 import { cn } from "@/lib/utils";
 import { useEmployerAdvanceAudit } from "../../model/useEmployerAuditData";
 import { useEmployerConfig } from "../../model/useEmployerConfig";
@@ -614,8 +614,8 @@ export function AdvanceMonitoringTable() {
                             tone={getStatusTone(record.status)}
                           />
                         </td>
-                        <td className="px-4 py-3.5 text-muted-foreground">
-                          {formatDate(record.processedAt)}
+                        <td className="whitespace-nowrap px-4 py-3.5 text-muted-foreground">
+                          {formatDateTime(record.processedAt)}
                         </td>
                         <td className="px-4 py-3.5">
                           <button

@@ -12,7 +12,8 @@ function mapEstadoToHistoryStatus(
   estado: unknown,
 ): AdvanceHistoryRecord["status"] {
   if (estado === "rechazado" || estado === "no_aprobado") return "no_aprobado";
-  if (estado === "aprobado" || estado === "pagado") return "aprobado";
+  if (estado === "pagado" || estado === "transferido") return "pagado";
+  if (estado === "aprobado") return "aprobado";
   return "en_curso";
 }
 

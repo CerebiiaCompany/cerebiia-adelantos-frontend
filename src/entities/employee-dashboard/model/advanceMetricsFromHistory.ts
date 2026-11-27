@@ -88,11 +88,11 @@ export function resolveActivityStatus(
     return { status: "rechazado", statusLabel: "Rechazado" };
   }
 
-  if (
-    rawEstado === "aprobado" ||
-    rawEstado === "pagado" ||
-    rawStatus === "aprobado"
-  ) {
+  if (rawEstado === "pagado" || rawStatus === "pagado") {
+    return { status: "aprobado", statusLabel: "Pagado" };
+  }
+
+  if (rawEstado === "aprobado" || rawStatus === "aprobado") {
     return { status: "aprobado", statusLabel: "Aprobado" };
   }
 

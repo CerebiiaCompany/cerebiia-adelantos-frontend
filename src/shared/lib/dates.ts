@@ -7,6 +7,29 @@ export function formatDate(iso: string): string {
   }).format(new Date(iso));
 }
 
+const DATE_TIME_FORMAT = new Intl.DateTimeFormat("es-CO", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "America/Bogota",
+});
+
+/**
+ * Fecha y hora (hora de Colombia), p. ej. "27 nov 2026, 2:57 p. m.".
+ * Para la fecha de creación de una solicitud en tablas, detalles y exportes.
+ */
+export function formatDateTime(
+  value: string | number | Date | null | undefined,
+): string {
+  if (value === null || value === undefined || value === "") return "—";
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return DATE_TIME_FORMAT.format(date);
+}
+
 export function formatRelative(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
   const minutes = Math.floor(diff / 60_000);

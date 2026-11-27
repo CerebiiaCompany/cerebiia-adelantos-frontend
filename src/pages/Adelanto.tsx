@@ -42,6 +42,8 @@ export default function Adelanto() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [showReceipt, setShowReceipt] = useState(false);
+  /** Comisión que el backend cobró realmente a la solicitud recién creada. */
+  const [receiptFee, setReceiptFee] = useState<number | null>(null);
   const [payrollCalendarOpen, setPayrollCalendarOpen] = useState(false);
   const dashboard = useEmployeeDashboard();
   const profile = useProfileView();
@@ -105,11 +107,12 @@ export default function Adelanto() {
       <div className="mx-auto max-w-2xl py-2">
         <AdvanceReceipt
           amount={amount}
-          transactionFeeAmount={fee}
+          transactionFeeAmount={receiptFee ?? fee}
           tarifaFijaPorCuota={tarifaFijaPorCuota}
           installments={installments}
           onBack={() => {
             setShowReceipt(false);
+            setReceiptFee(null);
             setAmount(0);
           }}
         />
@@ -246,7 +249,15 @@ export default function Adelanto() {
           createSolicitud(
             { amount, numeroCuotas: installments },
             {
-              onSuccess: () => {
+              onSuccess: (solicitud) => {
+                // La promo de primera cuota gratis deja de estar disponible apenas
+                // se crea la solicitud; el recibo usa lo que cobró el backend.
+                const tarifaCobrada = Number.parseFloat(solicitud.tarifa_total);
+                setReceiptFee(
+                  Number.isFinite(tarifaCobrada)
+                    ? Math.round(tarifaCobrada)
+                    : fee,
+                );
                 setConfirmOpen(false);
                 setShowReceipt(true);
               },

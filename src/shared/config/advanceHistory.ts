@@ -17,7 +17,8 @@ const STATUS_TO_RECEIPT: Record<
   AdvanceReceiptStatus | null
 > = {
   en_curso: "en_curso",
-  aprobado: "transferido",
+  aprobado: "aprobado",
+  pagado: "transferido",
   no_aprobado: null,
 };
 
