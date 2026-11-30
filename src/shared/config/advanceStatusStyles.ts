@@ -23,6 +23,12 @@ export const ADVANCE_STATUS_STYLES = {
       "rounded-none border-emerald-100/90 bg-emerald-50/70 px-2.5 py-1 font-medium text-emerald-700/75 hover:bg-emerald-50/70",
     stampClassName: "border-emerald-300/90 text-emerald-700",
   },
+  pagado: {
+    label: "Pagado",
+    badgeClassName:
+      "rounded-none border-sky-100/90 bg-sky-50/70 px-2.5 py-1 font-medium text-sky-700/80 hover:bg-sky-50/70",
+    stampClassName: "border-sky-300/90 text-sky-700",
+  },
   transferido: {
     label: "Pagado",
     badgeClassName:
@@ -43,6 +49,7 @@ export const ADVANCE_STATUS_STYLES = {
 export const ADVANCE_HISTORY_STATUS_LABEL: Record<AdvanceHistoryStatus, string> =
   {
     aprobado: ADVANCE_STATUS_STYLES.aprobado.label,
+    pagado: ADVANCE_STATUS_STYLES.pagado.label,
     en_curso: ADVANCE_STATUS_STYLES.en_curso.label,
     no_aprobado: ADVANCE_STATUS_STYLES.no_aprobado.label,
   };
@@ -52,6 +59,7 @@ export const ADVANCE_HISTORY_STATUS_BADGE_CLASS: Record<
   string
 > = {
   aprobado: ADVANCE_STATUS_STYLES.aprobado.badgeClassName,
+  pagado: ADVANCE_STATUS_STYLES.pagado.badgeClassName,
   en_curso: ADVANCE_STATUS_STYLES.en_curso.badgeClassName,
   no_aprobado: ADVANCE_STATUS_STYLES.no_aprobado.badgeClassName,
 };

@@ -1,6 +1,15 @@
 export type AdvanceReceiptStatus = "en_curso" | "aprobado" | "transferido";
 
-export type AdvanceHistoryStatus = "aprobado" | "en_curso" | "no_aprobado";
+/**
+ * Estado visible del adelanto para el empleado.
+ * - aprobado: la solicitud fue aprobada, pero el dinero aún no se ha enviado.
+ * - pagado: Cerebiia ya transfirió el dinero al empleado.
+ */
+export type AdvanceHistoryStatus =
+  | "aprobado"
+  | "pagado"
+  | "en_curso"
+  | "no_aprobado";
 
 import type { EstadoSolicitud } from "@/shared/api/types/adelanto";
 

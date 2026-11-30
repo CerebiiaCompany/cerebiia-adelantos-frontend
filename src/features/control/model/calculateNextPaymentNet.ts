@@ -14,7 +14,7 @@ function monthKeyDiff(fromKey: string, toKey: string): number {
  * Solo aprobados/pagados — no en curso ni rechazados.
  */
 function isPayrollDeductible(status: AdvanceHistoryRecord["status"]): boolean {
-  return status === "aprobado";
+  return status === "aprobado" || status === "pagado";
 }
 
 /**

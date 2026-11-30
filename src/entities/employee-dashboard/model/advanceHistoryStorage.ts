@@ -68,14 +68,13 @@ export function deserializeAdvanceHistoryRecord(
     (record as { estadoApi?: unknown }).estadoApi;
   const status =
     rawStatus === "aprobado" ||
+    rawStatus === "pagado" ||
     rawStatus === "no_aprobado" ||
     rawStatus === "en_curso"
       ? rawStatus
       : rawStatus === "rechazado"
         ? "no_aprobado"
-        : rawStatus === "pagado"
-          ? "aprobado"
-          : "en_curso";
+        : "en_curso";
 
   return {
     ...(record as unknown as AdvanceHistoryRecord),

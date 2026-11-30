@@ -61,7 +61,7 @@ export default function WalletPage() {
     desc: string;
     amount: number;
     date: string;
-    status?: "solicitado" | "aprobado" | "rechazado";
+    status?: "solicitado" | "aprobado" | "pagado" | "rechazado";
     statusLabel?: string;
     rejectionReason?: string | null;
   }> = (dashboard.recentActivity || []).map((item) => ({
@@ -241,6 +241,8 @@ export default function WalletPage() {
                             "border-red-300 bg-red-100 text-red-700 dark:border-red-500/30 dark:bg-red-950/50 dark:text-red-300",
                           m.status === "aprobado" &&
                             "border-emerald-300 bg-emerald-100 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300",
+                          m.status === "pagado" &&
+                            "border-sky-300 bg-sky-100 text-sky-700 dark:border-sky-500/30 dark:bg-sky-950/50 dark:text-sky-300",
                         )}
                       >
                         {m.statusLabel || (
@@ -248,7 +250,9 @@ export default function WalletPage() {
                             ? "Solicitado"
                             : m.status === "rechazado"
                               ? "Rechazado"
-                              : "Aprobado"
+                              : m.status === "pagado"
+                                ? "Pagado"
+                                : "Aprobado"
                         )}
                       </Badge>
                     ) : null}

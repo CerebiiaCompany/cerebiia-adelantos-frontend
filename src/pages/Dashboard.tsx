@@ -340,6 +340,8 @@ export default function Dashboard() {
                             "border-red-300 bg-red-100 text-red-700 dark:border-red-500/30 dark:bg-red-950/50 dark:text-red-300",
                           item.status === "aprobado" &&
                             "border-emerald-300 bg-emerald-100 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300",
+                          item.status === "pagado" &&
+                            "border-sky-300 bg-sky-100 text-sky-700 dark:border-sky-500/30 dark:bg-sky-950/50 dark:text-sky-300",
                         )}
                       >
                         {item.statusLabel || (
@@ -347,7 +349,9 @@ export default function Dashboard() {
                             ? "Solicitado"
                             : item.status === "rechazado"
                               ? "Rechazado"
-                              : "Aprobado"
+                              : item.status === "pagado"
+                                ? "Pagado"
+                                : "Aprobado"
                         )}
                       </Badge>
                     ) : null}

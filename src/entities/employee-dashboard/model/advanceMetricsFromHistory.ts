@@ -3,6 +3,7 @@
 import type { AdvanceHistoryRecord } from "@/shared/config/advanceHistory.types";
 import type {
   DashboardActivityItem,
+  DashboardActivityStatus,
   EmployeeDashboardMetrics,
 } from "./types";
 
@@ -75,7 +76,7 @@ export function buildMonthlyAdvancesFromHistory(
 
 export function resolveActivityStatus(
   record: AdvanceHistoryRecord,
-): { status: "solicitado" | "aprobado" | "rechazado"; statusLabel: string } {
+): { status: DashboardActivityStatus; statusLabel: string } {
   const rawEstado = String(record.estadoApi || "").toLowerCase().trim();
   const rawStatus = String(record.status || "").toLowerCase().trim();
 
@@ -88,11 +89,11 @@ export function resolveActivityStatus(
     return { status: "rechazado", statusLabel: "Rechazado" };
   }
 
-  if (
-    rawEstado === "aprobado" ||
-    rawEstado === "pagado" ||
-    rawStatus === "aprobado"
-  ) {
+  if (rawEstado === "pagado" || rawStatus === "pagado") {
+    return { status: "pagado", statusLabel: "Pagado" };
+  }
+
+  if (rawEstado === "aprobado" || rawStatus === "aprobado") {
     return { status: "aprobado", statusLabel: "Aprobado" };
   }
 

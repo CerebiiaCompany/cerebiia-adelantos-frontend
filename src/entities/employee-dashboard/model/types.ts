@@ -7,7 +7,11 @@ import type {
 
 export type DashboardActivityType = "adelanto" | "ingreso";
 
-export type DashboardActivityStatus = "solicitado" | "aprobado" | "rechazado";
+export type DashboardActivityStatus =
+  | "solicitado"
+  | "aprobado"
+  | "pagado"
+  | "rechazado";
 
 export interface DashboardActivityItem {
   id?: string;
