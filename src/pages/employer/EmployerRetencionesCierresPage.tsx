@@ -1,6 +1,6 @@
 import { Receipt } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { PayrollClosureView } from "@/features/employer-panel";
+import { EstadoCuentaCerebiiaCard, PayrollClosureView } from "@/features/employer-panel";
 
 export default function EmployerRetencionesCierresPage() {
   return (
@@ -8,8 +8,9 @@ export default function EmployerRetencionesCierresPage() {
       <PageHeader
         icon={Receipt}
         title="Retenciones y cierres"
-        description="Consolidación mensual para Recursos Humanos. Total a descontar en nómina y monto de reembolso al proveedor del proyecto."
+        description="Consolidación mensual para Recursos Humanos. Total a descontar en nómina, estado de cuenta con Cerebiia y monto de reembolso al proveedor del proyecto."
       />
+      <EstadoCuentaCerebiiaCard />
       <PayrollClosureView />
     </div>
   );

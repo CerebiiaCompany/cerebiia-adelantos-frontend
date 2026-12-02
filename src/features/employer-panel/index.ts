@@ -32,6 +32,7 @@ export { AdvanceMonitoringTable } from "./ui/audit/AdvanceMonitoringTable";
 export { LoanInstallmentsTable } from "./ui/audit/LoanInstallmentsTable";
 export { MovementsLedgerTable } from "./ui/audit/MovementsLedgerTable";
 export { PayrollClosureView } from "./ui/audit/PayrollClosureView";
+export { EstadoCuentaCerebiiaCard } from "./ui/audit/EstadoCuentaCerebiiaCard";
 export { EmployerSolicitudDetalleDialog } from "./ui/audit/EmployerSolicitudDetalleDialog";
 export { ReportesDatosIncorrectosTable } from "./ui/ReportesDatosIncorrectosTable";
 export { useReportesDatoIncorrectoEmpresa } from "./model/useReportesDatoIncorrectoEmpresa";

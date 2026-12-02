@@ -5,7 +5,9 @@ import type { PaginatedResponse } from "../types/pagination";
 import type {
   CuentaCobroEmpresaDTO,
   CrearSolicitudAdelantoRequest,
+  DisponibilidadServicioDTO,
   EmpleadoMeDTO,
+  EstadoCuentaEmpresaDTO,
   HistorialSolicitudEmpresaDTO,
   HistorialSolicitudesEmpresaParams,
   MiSituacionFinancieraDTO,
@@ -110,6 +112,12 @@ export const adelantosEndpoints = {
   miTendenciaMensual: () =>
     http.get<TendenciaMensualDTO[]>("/adelantos/mi-tendencia-mensual/"),
   empleadoMe: () => http.get<EmpleadoMeDTO>("/empleados/me/"),
+  /** Empleado: ¿puede pedir adelantos hoy? (empresa suspendida o en mora). */
+  miDisponibilidad: () =>
+    http.get<DisponibilidadServicioDTO>("/adelantos/mi-disponibilidad/"),
+  /** Empresa: estado de cuenta con Cerebiia (periodos, vencimientos, pagos). */
+  getEstadoCuentaEmpresa: () =>
+    http.get<EstadoCuentaEmpresaDTO>("/adelantos/empresa/estado-cuenta/"),
   /**
    * Empresa: cuotas a descontar en nómina por periodo (fecha_corte).
    * Sin periodo → mes calendario actual.

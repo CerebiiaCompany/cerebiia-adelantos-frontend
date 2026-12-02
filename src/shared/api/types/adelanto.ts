@@ -241,3 +241,113 @@ export interface CuentaCobroEmpresaDTO {
   created_at?: string | null;
   updated_at?: string | null;
 }
+
+/** GET /adelantos/mi-disponibilidad/ — si el empleado puede pedir adelantos hoy. */
+export interface DisponibilidadServicioDTO {
+  puede_solicitar: boolean;
+  codigo: "activo" | "empresa_suspendida" | "empresa_en_mora";
+  mensaje: string | null;
+}
+
+export type EstadoCarteraEmpresa = "al_dia" | "por_vencer" | "en_gracia" | "en_mora";
+
+export type EstadoPeriodoCobro =
+  | "en_curso"
+  | "por_vencer"
+  | "en_gracia"
+  | "en_mora"
+  | "pagado"
+  | "pagado_tarde"
+  /** Anterior al inicio del control de cobro: se da por saldado. */
+  | "saldado_inicial";
+
+export interface PagoEmpresaCobroDTO {
+  id: string;
+  pago_fecha: string | null;
+  monto_recibido: string | null;
+  referencia: string | null;
+  cuotas: number;
+}
+
+export interface PeriodoCobroEmpresaDTO {
+  periodo: string;
+  estado: EstadoPeriodoCobro;
+  fecha_cierre: string;
+  fecha_vencimiento: string;
+  fecha_limite_gracia: string;
+  cuotas: number;
+  cuotas_pagadas: number;
+  empleados: number;
+  capital: string;
+  comision: string;
+  total: string;
+  monto_pagado: string;
+  pendiente: string;
+  ultimo_pago: string | null;
+  dias_para_vencer: number | null;
+  dias_mora: number;
+  /** Negativo = pagó antes del vencimiento; positivo = días de retraso. */
+  dias_pago_vs_vencimiento: number | null;
+  pagos: PagoEmpresaCobroDTO[];
+}
+
+export interface AlertaCobroEmpresaDTO {
+  periodo: string;
+  tipo: "por_vencer" | "vencido" | "en_mora";
+  monto_pendiente: string;
+  fecha_vencimiento: string;
+  fecha_limite_gracia: string;
+  dias: number;
+}
+
+/** GET /adelantos/empresa/estado-cuenta/ — lo que la empresa le debe a Cerebiia. */
+export interface EstadoCuentaEmpresaDTO {
+  empresa_id: string;
+  empresa_nombre: string;
+  estado_cartera: EstadoCarteraEmpresa;
+  dias_mora: number;
+  monto_vencido: string;
+  monto_por_cobrar: string;
+  periodo_impago_mas_antiguo: string | null;
+  vencimiento_impago_mas_antiguo: string | null;
+  ultimo_pago_en: string | null;
+  plazo_pago_dias: number;
+  dias_gracia_pago: number;
+  dia_liberacion: number;
+  liberacion_automatica: boolean;
+  limite_credito: string | null;
+  exposicion_credito: string;
+  credito_disponible: string | null;
+  proxima_liberacion: string | null;
+  liberacion_permitida: boolean;
+  adelantos_suspendidos: boolean;
+  comportamiento: {
+    periodos_pagados: number;
+    a_tiempo: number;
+    tarde: number;
+    promedio_dias_vs_vencimiento: string | null;
+    max_dias_retraso: number;
+  };
+  alertas: AlertaCobroEmpresaDTO[];
+  periodos: PeriodoCobroEmpresaDTO[];
+  /** Inicio del control de cobro (YYYY-MM-01); lo anterior se da por saldado. */
+  cobro_desde: string | null;
+  /** Pagos parciales acumulados que se suman al próximo pago. */
+  saldo_pendiente: string;
+  /** Lo pagado de más, que se descuenta del próximo pago. */
+  saldo_a_favor: string;
+  movimientos_saldo: MovimientoSaldoEmpresaDTO[];
+}
+
+/** Movimiento del saldo corriente de la empresa con Cerebiia. */
+export interface MovimientoSaldoEmpresaDTO {
+  id: string;
+  tipo: "diferencia_pago" | "abono" | "condonacion" | "devolucion";
+  etiqueta: string;
+  /** + la empresa debe más; - debe menos / saldo a favor. */
+  monto: string;
+  saldo_resultante: string;
+  fecha: string;
+  periodo: string | null;
+  referencia: string | null;
+}

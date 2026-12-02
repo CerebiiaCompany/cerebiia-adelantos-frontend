@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Clock, Zap } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Clock, PauseCircle, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedCurrency } from "@/components/ui/animated-number";
@@ -14,6 +15,10 @@ import { AdvanceDataSupportDialog } from "@/features/advance/ui/AdvanceDataSuppo
 import { useAdelantoConfig } from "@/features/advance/model/useAdelantoConfig";
 import { useCreateSolicitudAdelanto } from "@/features/advance/model/useCreateSolicitudAdelanto";
 import { useEmpleadoMe } from "@/features/advance/model/useEmpleadoMe";
+import {
+  DISPONIBILIDAD_SERVICIO_QUERY_KEY,
+  useDisponibilidadServicio,
+} from "@/features/advance/model/useDisponibilidadServicio";
 import { useEmployeeDashboard } from "@/features/dashboard";
 import { PayrollCalendarDialog } from "@/features/dashboard/ui/PayrollCalendarDialog";
 import { PayrollCalendarFab } from "@/features/dashboard/ui/PayrollCalendarFab";
@@ -46,6 +51,10 @@ export default function Adelanto() {
   const dashboard = useEmployeeDashboard();
   const profile = useProfileView();
   const { data: empleadoMe } = useEmpleadoMe();
+  const queryClient = useQueryClient();
+  const { data: disponibilidad } = useDisponibilidadServicio();
+  // Empresa suspendida o en mora con Cerebiia: no se pueden pedir adelantos.
+  const servicioPausado = disponibilidad ? !disponibilidad.puede_solicitar : false;
   const {
     data: adelantoConfig,
     solicitudActiva,
@@ -91,6 +100,7 @@ export default function Adelanto() {
   const hasAcceptedTerms =
     empleadoMe?.acepto_tratamiento_datos_y_terminos !== false;
   const canRequest =
+    !servicioPausado &&
     isAdvanceWindowOpen &&
     cumpleAntiguedadMinima &&
     hasAcceptedTerms &&
@@ -134,6 +144,19 @@ export default function Adelanto() {
         onOpenChange={setPayrollCalendarOpen}
       />
 
+      {servicioPausado ? (
+        <Alert className="border-amber-500/40 bg-amber-500/10 text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
+          <PauseCircle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+          <AlertTitle className="font-semibold text-amber-900 dark:text-amber-200">
+            Servicio de adelantos pausado
+          </AlertTitle>
+          <AlertDescription className="text-amber-800 dark:text-amber-300">
+            {disponibilidad?.mensaje ??
+              "Por ahora no puedes solicitar adelantos. Comunícate con el área de nómina de tu empresa."}
+          </AlertDescription>
+        </Alert>
+      ) : null}
+
       {!isAdvanceWindowOpen ? (
         <AdvanceWindowBlockedNotice
           onOpenCalendar={() => setPayrollCalendarOpen(true)}
@@ -165,13 +188,17 @@ export default function Adelanto() {
         total={total}
         installmentValue={installmentValue}
         primeraCuotaGratis={primeraCuotaGratisDisponible}
-        disabled={!isAdvanceWindowOpen || !cumpleAntiguedadMinima}
+        disabled={
+          servicioPausado || !isAdvanceWindowOpen || !cumpleAntiguedadMinima
+        }
       />
 
       <div
         className={cn(
           "transition-opacity duration-300",
-          (!isAdvanceWindowOpen || !cumpleAntiguedadMinima) &&
+          (servicioPausado ||
+            !isAdvanceWindowOpen ||
+            !cumpleAntiguedadMinima) &&
             "pointer-events-none opacity-50",
         )}
       >
@@ -186,7 +213,9 @@ export default function Adelanto() {
           canRequest && "animate-pulse-glow",
         )}
       >
-        {!isAdvanceWindowOpen ? (
+        {servicioPausado ? (
+          "Servicio de adelantos pausado"
+        ) : !isAdvanceWindowOpen ? (
           "No puedes adelantar hoy"
         ) : !cumpleAntiguedadMinima ? (
           "Antigüedad mínima no cumplida"
@@ -251,6 +280,13 @@ export default function Adelanto() {
                 setShowReceipt(true);
               },
               onError: (error) => {
+                // El backend volvió a validar y la empresa quedó en mora/suspendida:
+                // refrescar para mostrar el aviso y bloquear el botón.
+                if (error instanceof ApiError && error.status === 403) {
+                  void queryClient.invalidateQueries({
+                    queryKey: DISPONIBILIDAD_SERVICIO_QUERY_KEY,
+                  });
+                }
                 const message =
                   error instanceof ApiError
                     ? error.message
