@@ -33,6 +33,7 @@ import {
 } from "@/shared/validations/auth.schema";
 import { EMAIL_MAX_LENGTH } from "@/shared/validations/register.schema";
 import { ROUTES } from "@/shared/config/routes";
+import { env } from "@/shared/config/env";
 import { ApiError } from "@/shared/api";
 import type { RememberedCredentials } from "../model/rememberedCredentialsStorage";
 import type { PendingLoginCredentials } from "../model/pendingLoginCredentialsStorage";
@@ -439,6 +440,7 @@ export function LoginForm() {
         </Form>
 
         {loginType === "empleado" ? (
+          env.selfRegistrationEnabled ? (
           <div className="animate-stagger-up stagger-5 mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center [@media(max-height:760px)]:mt-4">
             <p className="text-sm text-muted-foreground">¿Primera vez aquí?</p>
             <Button
@@ -450,6 +452,7 @@ export function LoginForm() {
               <Link to={`${ROUTES.register}?activar=1`}>Activa tu cuenta</Link>
             </Button>
           </div>
+          ) : null
         ) : (
           <div className="animate-stagger-up stagger-5 mt-6 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground [@media(max-height:760px)]:mt-4">
             <Building2 className="h-4 w-4 text-primary" />

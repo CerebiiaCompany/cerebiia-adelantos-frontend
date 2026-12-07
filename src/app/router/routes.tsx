@@ -32,6 +32,7 @@ import { ModuleGuard } from "@/app/router/guards/ModuleGuard";
 import { PasswordChangeRequiredGuard } from "@/app/router/guards/PasswordChangeRequiredGuard";
 import { RoleGuard } from "@/app/router/guards/RoleGuard";
 import { ROUTES } from "@/shared/config/routes";
+import { env } from "@/shared/config/env";
 
 export function AppRouter() {
   return (
@@ -43,11 +44,20 @@ export function AppRouter() {
             path={ROUTES.forgotPassword}
             element={<ForgotPasswordPage />}
           />
-          <Route path={ROUTES.register} element={<RegisterPage />} />
-          <Route
-            path={ROUTES.registerValidation}
-            element={<RegisterValidationPendingPage />}
-          />
+          {env.selfRegistrationEnabled ? (
+            <>
+              <Route path={ROUTES.register} element={<RegisterPage />} />
+              <Route
+                path={ROUTES.registerValidation}
+                element={<RegisterValidationPendingPage />}
+              />
+            </>
+          ) : (
+            <Route
+              path={`${ROUTES.register}/*`}
+              element={<Navigate to={ROUTES.login} replace />}
+            />
+          )}
         </Route>
 
         <Route element={<AuthGuard />}>

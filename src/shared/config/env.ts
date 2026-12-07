@@ -22,4 +22,10 @@ export const env = {
   apiUrl: resolveApiUrl(),
   appEnv: (import.meta.env.VITE_APP_ENV as string | undefined) ?? "development",
   isApiConfigured: Boolean(resolveApiUrl()),
+  /**
+   * Auto-registro / activación de cuenta por el propio empleado (/registro).
+   * Desactivado por defecto: los empleados los crea la empresa o el admin.
+   */
+  selfRegistrationEnabled:
+    import.meta.env.VITE_ENABLE_SELF_REGISTRATION === "true",
 } as const;
