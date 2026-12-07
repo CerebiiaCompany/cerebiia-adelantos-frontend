@@ -24,6 +24,13 @@ function getRememberedIdentifier(values: LoginFormValues): string {
 
 async function authenticate(values: LoginFormValues) {
   if (!env.isApiConfigured) {
+    // En producción nunca se entra en modo demo: sin API configurada el login
+    // debe fallar, no abrir una sesión sin validar credenciales.
+    if (import.meta.env.PROD) {
+      throw new ApiError(503, "/login", {
+        detail: "El servicio no está disponible en este momento. Intenta más tarde.",
+      });
+    }
     if (values.loginType === "empresa") {
       throw new ApiError(403, "/auth/login/", {
         detail:
