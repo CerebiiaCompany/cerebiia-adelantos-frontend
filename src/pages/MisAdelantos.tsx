@@ -174,6 +174,11 @@ export default function MisAdelantos() {
                 status={selectedRecord.receiptStatus}
                 paymentMethod={selectedRecord.paymentMethod}
                 issuedAt={selectedRecord.requestedAt}
+                paidAt={
+                  detalle?.solicitud.id === selectedRecord.id
+                    ? detalle.solicitud.pagado_en
+                    : null
+                }
                 folio={selectedRecord.folio}
                 backLabel="Volver al historial"
                 onBack={() => setSelectedRecord(null)}

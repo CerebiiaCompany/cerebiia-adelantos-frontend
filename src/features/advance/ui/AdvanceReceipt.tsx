@@ -26,6 +26,10 @@ import {
   toSafeDate,
 } from "@/shared/utils/payrollPeriod";
 import { cn } from "@/lib/utils";
+import {
+  formatCutoffDate,
+  getDisbursementCutoff,
+} from "@/shared/config/disbursementSchedule";
 import { ADVANCE_RECEIPT_STATUS_CONFIG } from "@/shared/config/advanceStatusStyles";
 import type { AdvanceReceiptStatus } from "@/shared/config/advanceHistory.types";
 
@@ -62,6 +66,8 @@ type AdvanceReceiptProps = {
   installments?: number;
   paymentMethod?: string;
   issuedAt?: Date;
+  /** Fecha real de la transferencia; solo si ya se pagó. */
+  paidAt?: string | null;
   folio?: string;
   onBack?: () => void;
   backLabel?: string;
@@ -76,6 +82,7 @@ export function AdvanceReceipt({
   installments = 1,
   paymentMethod = "Transferencia bancaria",
   issuedAt: issuedAtProp,
+  paidAt,
   folio: folioProp,
   onBack,
   backLabel = "Volver a solicitar adelanto",
@@ -97,11 +104,6 @@ export function AdvanceReceipt({
     () => issuedAtProp ?? new Date(),
     [issuedAtProp],
   );
-  const disbursementAt = useMemo(() => {
-    const date = new Date(issuedAt);
-    date.setMinutes(date.getMinutes() + 15);
-    return date;
-  }, [issuedAt]);
 
   const folio = useMemo(
     () => folioProp ?? buildAdvanceReceiptFolio(issuedAt),
@@ -187,9 +189,13 @@ export function AdvanceReceipt({
     },
   );
   const disbursementLabel =
-    status === "en_curso"
-      ? "Pendiente de aprobación"
-      : formatDisbursementDate(disbursementAt);
+    status === "transferido"
+      ? paidAt
+        ? formatDisbursementDate(paidAt)
+        : "Transferido"
+      : `${formatCutoffDate(getDisbursementCutoff(issuedAt))}${
+          status === "en_curso" ? " (si se aprueba)" : ""
+        }`;
 
   if (!profile) return null;
 
@@ -423,7 +429,9 @@ export function AdvanceReceipt({
           <div className="grid gap-px overflow-hidden rounded-md border border-border bg-border text-sm sm:grid-cols-2">
             <MetaCell label="Vía de pago" value={paymentMethod} />
             <MetaCell
-              label="Fecha de dispersión"
+              label={
+                status === "transferido" ? "Fecha de envío" : "Envío previsto"
+              }
               value={disbursementLabel}
             />
           </div>

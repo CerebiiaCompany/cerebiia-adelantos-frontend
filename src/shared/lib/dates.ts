@@ -4,6 +4,8 @@ export function formatDate(iso: string): string {
     day: "2-digit",
     month: "short",
     year: "numeric",
+    // "2026-12-30" se interpreta en UTC: en Colombia saldría el día anterior.
+    timeZone: /^\d{4}-\d{2}-\d{2}$/.test(iso) ? "UTC" : undefined,
   }).format(new Date(iso));
 }
 

@@ -8,6 +8,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { useNow } from "@/hooks/useNow";
+import {
+  formatCutoffRelative,
+  getDisbursementCutoff,
+} from "@/shared/config/disbursementSchedule";
 import {
   buildInstallmentCutoffDates,
   formatDate,
@@ -64,6 +69,7 @@ export function AdvanceConfirmDialog({
   onConfirm,
   onReportIncorrectData,
 }: AdvanceConfirmDialogProps) {
+  const now = useNow();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="glow-border max-h-[92vh] max-w-lg overflow-y-auto border-primary/15 bg-white/95 p-0 shadow-lg backdrop-blur-xl sm:rounded-2xl [&>button]:text-muted-foreground [&>button]:hover:text-foreground">
@@ -136,6 +142,13 @@ export function AdvanceConfirmDialog({
               </div>
             </div>
 
+            <p className="rounded-xl border border-primary/15 px-4 py-3 text-center text-sm text-foreground">
+              Si se aprueba, te enviamos el dinero{" "}
+              <span className="font-semibold">
+                {formatCutoffRelative(getDisbursementCutoff(now), now)}
+              </span>
+            </p>
+
             <p className="text-center text-xs text-muted-foreground">
               Comisión a descontar por tu empresa en nómina{" "}
               {fee === 0 ? (
@@ -175,7 +188,7 @@ export function AdvanceConfirmDialog({
                 </dd>
               </div>
               <div className="mt-2 flex items-center justify-between gap-3 border-t border-border/50 pt-2">
-                <dt className="text-muted-foreground">Primer corte</dt>
+                <dt className="text-muted-foreground">Primer descuento en nómina</dt>
                 <dd className="text-right font-medium text-foreground">
                   {formatDate(
                     formatIsoDateLocal(

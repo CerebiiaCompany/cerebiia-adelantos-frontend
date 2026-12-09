@@ -17,6 +17,11 @@ import {
   Bell,
 } from "lucide-react";
 import type { NotificacionDTO } from "@/shared/api/types/notificacion";
+import {
+  formatCutoffDate,
+  getDisbursementCutoff,
+  TRANSFER_SCHEDULE_NOTE,
+} from "@/shared/config/disbursementSchedule";
 import { formatRelative } from "@/shared/lib/dates";
 import { normalizeNotificationHref } from "./normalizeNotificationHref";
 import type { AppNotification } from "./types";
@@ -54,13 +59,24 @@ const NOTIFICATION_ICONS: Record<string, LucideIcon> = {
   employer_cuotas_liberadas: Wallet,
 };
 
-function enrichNotificationDescription(description: string, kind: string): string {
+function enrichNotificationDescription(
+  description: string,
+  kind: string,
+  createdAt: string,
+): string {
   if (!description) return "";
 
+  if (kind === "advance_requested") {
+    const requestedAt = new Date(createdAt);
+    if (Number.isNaN(requestedAt.getTime())) return description;
+    const clean = description.trim().replace(/\.$/, "");
+    return `${clean}. Si se aprueba, el envío está previsto para el ${formatCutoffDate(getDisbursementCutoff(requestedAt))}`;
+  }
+
   if (kind === "advance_approved") {
-    if (!description.includes("24 horas")) {
+    if (!description.includes(TRANSFER_SCHEDULE_NOTE)) {
       const clean = description.trim().replace(/\.$/, "");
-      return `${clean}. La transferencia se realizará en un tiempo máximo de 24 horas.`;
+      return `${clean}. ${TRANSFER_SCHEDULE_NOTE}`;
     }
   }
 
@@ -105,6 +121,7 @@ export function mapNotificacionDtoToApp(
     description: enrichNotificationDescription(
       notification.description,
       notification.kind,
+      notification.created_at,
     ),
     time: formatRelative(notification.created_at),
     read: notification.leida,
