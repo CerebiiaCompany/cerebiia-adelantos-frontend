@@ -693,7 +693,7 @@ export function RegisterForm({
 
   if (!isReady || isHydrating) {
     return (
-      <div className="glass-card glow-border w-full max-w-[420px] overflow-hidden rounded-xl lg:mx-auto">
+      <div className="glass-card glow-border auth-card-flat w-full max-w-[420px] overflow-hidden rounded-xl lg:mx-auto">
         <div className="loading-bar">
           <div className="animate-shimmer h-full w-full" />
         </div>

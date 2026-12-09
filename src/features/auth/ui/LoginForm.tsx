@@ -44,7 +44,7 @@ type LoginType = LoginFormValues["loginType"];
 
 function LoginSkeleton() {
   return (
-    <div className="w-full max-w-[420px] animate-pulse space-y-6 p-8 sm:p-10">
+    <div className="w-full max-w-[420px] animate-pulse space-y-6 lg:p-10">
       <div className="space-y-3">
         <div className="h-7 w-48 rounded-lg bg-secondary" />
         <div className="h-4 w-full max-w-xs rounded-md bg-secondary/70" />
@@ -197,7 +197,7 @@ export function LoginForm() {
 
   if (!isReady) {
     return (
-      <div className="glass-card glow-border mx-auto w-full max-w-[420px] overflow-hidden rounded-xl">
+      <div className="glass-card glow-border auth-card-flat mx-auto w-full max-w-[420px] overflow-hidden rounded-xl">
         <div className="loading-bar">
           <div className="animate-shimmer h-full w-full" />
         </div>
@@ -210,7 +210,7 @@ export function LoginForm() {
     <div className="animate-scale-in mx-auto w-full max-w-[420px]">
       <div
         className={cn(
-          "login-card relative overflow-hidden rounded-2xl border border-border/70 bg-card p-7 sm:p-9 [@media(max-height:760px)]:p-6 [@media(max-height:760px)]:sm:p-7",
+          "login-card auth-card-flat relative overflow-hidden rounded-2xl border border-border/70 bg-card p-7 sm:p-9 [@media(max-height:760px)]:p-6 [@media(max-height:760px)]:sm:p-7",
           isPending && "pointer-events-none opacity-90",
         )}
       >
@@ -237,7 +237,7 @@ export function LoginForm() {
             disabled={isPending}
             onClick={() => handleLoginTypeChange("empleado")}
             className={cn(
-              "login-type-tab",
+              "login-type-tab max-lg:min-h-11",
               loginType === "empleado" && "login-type-tab-active",
             )}
           >
@@ -248,7 +248,7 @@ export function LoginForm() {
             disabled={isPending}
             onClick={() => handleLoginTypeChange("empresa")}
             className={cn(
-              "login-type-tab",
+              "login-type-tab max-lg:min-h-11",
               loginType === "empresa" && "login-type-tab-active",
             )}
           >
@@ -288,7 +288,7 @@ export function LoginForm() {
                           inputMode="numeric"
                           autoComplete="username"
                           disabled={isPending}
-                          className="h-11 rounded-xl border-border/80 bg-background/80 pl-10 transition-all duration-300 focus-visible:ring-primary/30 disabled:opacity-60"
+                          className="h-12 rounded-xl border-border/80 lg:h-11 bg-background/80 pl-10 transition-all duration-300 focus-visible:ring-primary/30 disabled:opacity-60"
                           {...field}
                         />
                       </div>
@@ -316,7 +316,7 @@ export function LoginForm() {
                           autoComplete="email"
                           maxLength={EMAIL_MAX_LENGTH}
                           disabled={isPending}
-                          className="h-11 rounded-xl border-border/80 bg-background/80 pl-10 transition-all duration-300 focus-visible:ring-primary/30 disabled:opacity-60"
+                          className="h-12 rounded-xl border-border/80 lg:h-11 bg-background/80 pl-10 transition-all duration-300 focus-visible:ring-primary/30 disabled:opacity-60"
                           {...field}
                         />
                       </div>
@@ -353,7 +353,7 @@ export function LoginForm() {
                         placeholder="••••••••"
                         autoComplete="current-password"
                         disabled={isPending}
-                        className="h-11 rounded-xl border-border/80 bg-background/80 pl-10 pr-11 transition-all duration-300 focus-visible:ring-primary/30 disabled:opacity-60"
+                        className="h-12 rounded-xl border-border/80 lg:h-11 bg-background/80 pl-10 pr-11 transition-all duration-300 focus-visible:ring-primary/30 disabled:opacity-60"
                         {...field}
                       />
                       <button
@@ -420,7 +420,7 @@ export function LoginForm() {
               type="submit"
               disabled={isPending}
               className={cn(
-                "btn-login animate-stagger-up stagger-4 h-11 w-full rounded-xl bg-gradient-primary text-base font-semibold text-primary-foreground shadow-md",
+                "btn-login animate-stagger-up stagger-4 h-12 w-full lg:h-11 rounded-xl bg-gradient-primary text-base font-semibold text-primary-foreground shadow-md",
                 isPending && "animate-pulse-glow",
               )}
             >

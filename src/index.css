@@ -601,9 +601,28 @@
     @apply transition-all duration-500 ease-out;
   }
 
-  .login-card:hover {
-    box-shadow: 0 8px 40px hsl(243 40% 30% / 0.14), var(--shadow-glow);
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    .login-card:hover {
+      box-shadow: 0 8px 40px hsl(243 40% 30% / 0.14), var(--shadow-glow);
+      transform: translateY(-2px);
+    }
+  }
+
+  /*
+   * Móvil/tablet: el formulario vive en la hoja blanca de AuthPageShell, así que
+   * la tarjeta se aplana (sin borde, sombra, fondo ni padding) para no anidar
+   * contenedores. En escritorio la tarjeta flota sobre el lienzo como siempre.
+   */
+  @media (max-width: 1023px) {
+    .auth-card-flat {
+      border-width: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
   }
 
   .login-field {

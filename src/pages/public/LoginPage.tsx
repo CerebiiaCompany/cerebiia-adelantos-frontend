@@ -8,6 +8,7 @@ import { AuthPageShell } from "@/features/auth/ui/AuthPageShell";
 export default function LoginPage() {
   return (
     <AuthPageShell
+      mobileHeadline={<AuthDefaultHeadline />}
       brandPanel={
         <AuthBrandPanel
           title={<AuthDefaultHeadline />}

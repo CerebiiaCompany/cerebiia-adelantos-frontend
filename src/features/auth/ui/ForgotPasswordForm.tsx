@@ -72,7 +72,7 @@ export function ForgotPasswordForm() {
 
   if (!isReady) {
     return (
-      <div className="glass-card glow-border w-full max-w-[420px] overflow-hidden rounded-xl lg:mx-auto">
+      <div className="glass-card glow-border auth-card-flat w-full max-w-[420px] overflow-hidden rounded-xl lg:mx-auto">
         <div className="loading-bar">
           <div className="animate-shimmer h-full w-full" />
         </div>
@@ -85,7 +85,7 @@ export function ForgotPasswordForm() {
     <div className="animate-scale-in w-full max-w-[420px] lg:mx-auto">
       <div
         className={cn(
-          "login-card relative overflow-hidden rounded-2xl border border-border/70 bg-card p-7 sm:p-9 [@media(max-height:760px)]:p-6 [@media(max-height:760px)]:sm:p-7",
+          "login-card auth-card-flat relative overflow-hidden rounded-2xl border border-border/70 bg-card p-7 sm:p-9 [@media(max-height:760px)]:p-6 [@media(max-height:760px)]:sm:p-7",
           isPending && "pointer-events-none opacity-90",
         )}
       >
