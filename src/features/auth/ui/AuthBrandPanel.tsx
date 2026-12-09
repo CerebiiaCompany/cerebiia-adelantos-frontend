@@ -8,8 +8,8 @@ import type { AuthBrandGuideStep } from "./registerBrandPanelContent";
 const highlights = [
   {
     icon: Zap,
-    title: "Adelantos al instante",
-    description: "Accede a tu nómina cuando más lo necesites.",
+    title: "Adelantos cada día hábil",
+    description: "Enviamos el dinero de lunes a sábado, en horarios fijos.",
   },
   {
     icon: Shield,

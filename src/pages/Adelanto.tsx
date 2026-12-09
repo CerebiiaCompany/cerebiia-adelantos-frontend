@@ -9,6 +9,7 @@ import { PrimaryActionButton } from "@/components/ui/primary-action-button";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { AdvanceSimulatorCard } from "@/features/advance/ui/AdvanceSimulatorCard";
 import { AdvanceFeaturesTimeline } from "@/features/advance/ui/AdvanceFeaturesTimeline";
+import { DisbursementCutoffNotice } from "@/features/advance/ui/DisbursementCutoffNotice";
 import { AdvanceWindowBlockedNotice } from "@/features/advance/ui/AdvanceWindowBlockedNotice";
 import { AdvanceReceipt } from "@/features/advance/ui/AdvanceReceipt";
 import { AdvanceConfirmDialog } from "@/features/advance/ui/AdvanceConfirmDialog";
@@ -204,6 +205,16 @@ export default function Adelanto() {
           </AlertDescription>
         </Alert>
       ) : null}
+
+      <DisbursementCutoffNotice
+        canRequestToday={
+          !servicioPausado &&
+          !bancoNoHabilitado &&
+          isAdvanceWindowOpen &&
+          cumpleAntiguedadMinima &&
+          !solicitudActiva
+        }
+      />
 
       <AdvanceSimulatorCard
         amount={amount}

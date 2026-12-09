@@ -1,5 +1,7 @@
 // ⚠️ AGNOSTIC — employee notification records (provisional hasta API)
 
+import { TRANSFER_SCHEDULE_NOTE } from "@/shared/config/disbursementSchedule";
+
 export type NotificationKind =
   | "advance_requested"
   | "advance_approved"
@@ -77,7 +79,7 @@ export function buildAdvanceApprovedNotification(
     id: `advance-approved:${solicitudId}`,
     kind: "advance_approved",
     title: "Adelanto aprobado",
-    description: `Tu adelanto de ${formattedAmount} fue aprobado. La transferencia se realizará en un tiempo máximo de 24 horas.`,
+    description: `Tu adelanto de ${formattedAmount} fue aprobado. ${TRANSFER_SCHEDULE_NOTE}`,
     createdAt,
     href,
   };

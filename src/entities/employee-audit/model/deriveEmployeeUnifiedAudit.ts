@@ -265,7 +265,8 @@ export function deriveEmployeeUnifiedAudit(params: {
       });
     }
 
-    // Evento 4: Liquidación de cuotas individuales y liberación de cupo
+    // Evento 4: pago de cuotas. No se afirma un efecto en el cupo: lo que paga la
+    // empresa es de un mes ya cerrado y el cupo del mes en curso no cambia.
     if (Array.isArray(solicitud.cuotas)) {
       solicitud.cuotas.forEach((cuota) => {
         const cEstado = String(cuota.estado || "").toLowerCase().trim();
@@ -282,29 +283,23 @@ export function deriveEmployeeUnifiedAudit(params: {
           const cuotaTimestamp =
             cuota.fecha_pago || cuota.fecha_corte || solicitud.created_at;
 
-          const cupoTarget = maxAdvanceLimit > 0 ? maxAdvanceLimit : (availableAdvance || cuotaMontoNum);
-          const cupoNuevo = availableAdvance > 0 ? availableAdvance : cupoTarget;
-          const cupoAnterior = Math.max(0, cupoNuevo - cuotaMontoNum);
-
           events.push({
             id: `cuota-liberada-${solicitud.id}-${cuota.numero}`,
             timestamp: cuotaTimestamp,
             eventType: "cuota_liberada",
             category: "cupo",
-            title: `Cuota #${cuota.numero} de ${cuotasCount} liquidada · Cupo liberado`,
-            description: `Se liquidó la cuota #${cuota.numero} por ${formatCOP(cuotaMontoNum)}. Tu saldo disponible para adelantos aumentó a ${formatCOP(cupoNuevo)} (+${formatCOP(cuotaMontoNum)}).`,
+            title: `Cuota #${cuota.numero} de ${cuotasCount} pagada por tu empresa`,
+            description: `Tu empresa pagó la cuota #${cuota.numero} por ${formatCOP(cuotaMontoNum)}. Tu cupo se renueva al empezar cada mes, no con este pago.`,
             actorNombre: "Nómina",
             actorTipo: "empresa",
             statusBadge: {
-              label: "Cupo liberado",
+              label: "Cuota pagada",
               tone: "info",
             },
             solicitudId: solicitud.id,
             amount: cuotaMontoNum,
             installments: cuotasCount,
             currentInstallment: cuota.numero,
-            cupoAnterior,
-            cupoNuevo,
           });
         }
       });

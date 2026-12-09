@@ -11,6 +11,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { useNow } from "@/hooks/useNow";
+import { describePendingDisbursement } from "@/shared/config/disbursementSchedule";
 import type { AdvanceHistoryRecord } from "@/shared/config/advanceHistory";
 import {
   ADVANCE_HISTORY_STATUS_BADGE_CLASS,
@@ -72,6 +74,24 @@ function DateCell({ record }: { record: AdvanceHistoryRecord }) {
         {record.periodLabel || getPayrollPeriodLabel(record.requestedAt)}
       </p>
     </div>
+  );
+}
+
+/** Cuándo llega el dinero de una solicitud que aún no se ha transferido. */
+function PendingDisbursementNote({
+  record,
+  className,
+}: {
+  record: AdvanceHistoryRecord;
+  className?: string;
+}) {
+  const now = useNow();
+  if (record.status !== "en_curso" && record.status !== "aprobado") return null;
+
+  return (
+    <p className={cn("text-xs leading-snug text-muted-foreground", className)}>
+      {describePendingDisbursement(record.requestedAt, now)}
+    </p>
   );
 }
 
@@ -475,6 +495,10 @@ export function AdvanceHistoryTable({
                     >
                       {ADVANCE_HISTORY_STATUS_LABEL[record.status]}
                     </Badge>
+                    <PendingDisbursementNote
+                      record={record}
+                      className="mt-1.5 w-40"
+                    />
                   </TableCell>
                   <TableCell className={TABLE_CELL_CLASS}>
                     <RejectionReasonCell record={record} />
@@ -518,6 +542,8 @@ export function AdvanceHistoryTable({
                 {ADVANCE_HISTORY_STATUS_LABEL[record.status]}
               </Badge>
             </div>
+
+            <PendingDisbursementNote record={record} className="text-sm" />
 
             {record.status === "no_aprobado" && record.rejectionReason ? (
               <div className="rounded-xl border border-destructive/15 bg-destructive/5 px-3 py-2.5 text-sm text-foreground">

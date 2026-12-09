@@ -71,7 +71,7 @@ describe("deriveEmployeeNotifications", () => {
     expect(notifications.find((n) => n.id === "advance-approved:s2")).toBeUndefined();
     
     const approvedNotification = notifications.find((n) => n.id === "advance-approved:s1");
-    expect(approvedNotification?.description).toContain("24 horas");
+    expect(approvedNotification?.description).toContain("12:00 m. y 4:00 p. m.");
 
     const paidNotification = notifications.find((n) => n.id === "advance-paid:s2");
     expect(paidNotification?.description).toContain("Revisa la evidencia");

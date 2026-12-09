@@ -193,17 +193,14 @@ export function mapSolicitudToHistoryRecord(
         Math.round((montoDescontado / safeAmount) * installments),
       );
       cuotasPendientes = Math.max(0, installments - cuotasPagadas);
-    } else if (rawEstado === "pagado") {
-      montoDescontado = safeAmount;
-      montoPendiente = 0;
-      cuotasPagadas = installments;
-      cuotasPendientes = 0;
     } else if (rawEstado === "rechazado" || rawEstado === "no_aprobado") {
       montoDescontado = 0;
       montoPendiente = 0;
       cuotasPagadas = 0;
       cuotasPendientes = 0;
     } else {
+      // "pagado" = el banco ya le transfirió al empleado, no que la deuda esté
+      // saldada: sin el detalle de cuotas se muestra todo como pendiente.
       montoDescontado = 0;
       montoPendiente = safeAmount;
       cuotasPagadas = 0;

@@ -507,31 +507,20 @@ function AuditRowItem({
                   <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
                     <tr>
                       <th className="px-3 py-2 font-medium">Concepto</th>
-                      <th className="px-3 py-2 font-medium">Antes de liberar</th>
-                      <th className="px-3 py-2 font-medium">Después de liberar</th>
+                      <th className="px-3 py-2 font-medium">Antes</th>
+                      <th className="px-3 py-2 font-medium">Después</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr className="border-t border-border/40">
                       <td className="px-3 py-2 font-medium text-foreground">
-                        Cupo disponible para adelantar
-                      </td>
-                      <td className="px-3 py-2 text-muted-foreground tabular-nums">
-                        {formatCOP(record.cupoAnterior ?? 0)}
-                      </td>
-                      <td className="px-3 py-2 font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
-                        {formatCOP(record.cupoNuevo ?? 0)}
-                      </td>
-                    </tr>
-                    <tr className="border-t border-border/40">
-                      <td className="px-3 py-2 font-medium text-foreground">
-                        Cuota liquidada por Super Admin
+                        Cuota pagada por tu empresa
                       </td>
                       <td className="px-3 py-2 text-muted-foreground">
                         Pendiente
                       </td>
                       <td className="px-3 py-2 text-foreground font-semibold tabular-nums">
-                        +{formatCOP(record.amount ?? 0)} (Cuota #{record.currentInstallment} de {record.installments})
+                        Pagada: {formatCOP(record.amount ?? 0)} (Cuota #{record.currentInstallment} de {record.installments})
                       </td>
                     </tr>
                   </tbody>

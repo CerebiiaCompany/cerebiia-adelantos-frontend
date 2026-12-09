@@ -15,6 +15,7 @@ import { empleadosEndpoints } from "@/shared/api/endpoints/empleados";
 import type { ListadoNotificacionesDTO } from "@/shared/api/types";
 import { env } from "@/shared/config/env";
 import { ROUTES } from "@/shared/config/routes";
+import { TRANSFER_SCHEDULE_NOTE } from "@/shared/config/disbursementSchedule";
 import {
   getSeenSoporteResponseIds,
   hasCompanySoporteReply,
@@ -401,7 +402,7 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
 
         const description =
           estado === "aprobado"
-            ? `Tu adelanto por $${Number(sol.monto_solicitado || 0).toLocaleString("es-CO")} ha sido aprobado. La transferencia se realizará en un tiempo máximo de 24 horas.`
+            ? `Tu adelanto por $${Number(sol.monto_solicitado || 0).toLocaleString("es-CO")} ha sido aprobado. ${TRANSFER_SCHEDULE_NOTE}`
             : estado === "pagado"
               ? `Se ha realizado el pago de tu adelanto por $${Number(sol.monto_solicitado || 0).toLocaleString("es-CO")}. Revisa la evidencia en el módulo Mis adelantos.`
               : `Tu adelanto ha sido rechazado${sol.motivo_rechazo ? `: ${sol.motivo_rechazo}` : "."}`;

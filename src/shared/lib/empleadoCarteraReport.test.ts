@@ -41,15 +41,42 @@ describe("montoRecibidoPorCuota", () => {
 });
 
 describe("resolveTotalADescontar", () => {
-  it("usa solo el capital (nunca suma comisiones)", () => {
-    expect(
-      resolveTotalADescontar({
-        cantidad_cuotas: 5,
-        total_capital: "600000.00",
-        total_tarifas: "40000.00",
-        total_a_descontar: "640000.00",
-      }),
-    ).toBe(600000);
+  const cartera = (montoNeto: string) =>
+    baseCartera({
+      cuotas_pendientes: [
+        {
+          cuota_id: "c1",
+          solicitud_id: "s1",
+          cuota_numero: 1,
+          cuota_monto: "200000.00",
+          tarifa_cuota: "8000.00",
+          fecha_corte: "2026-11-30",
+          monto_solicitud: "200000.00",
+          monto_neto: montoNeto,
+          tarifa_total: "8000.00",
+          numero_cuotas_total: 1,
+          pagado_en: "2026-11-05T10:00:00Z",
+        },
+      ],
+      totales: {
+        cantidad_cuotas: 1,
+        total_capital: "200000.00",
+        total_tarifas: "8000.00",
+        total_a_descontar: "208000.00",
+      },
+    });
+
+  it("suma la comisión cuando el empleado recibió el monto completo", () => {
+    expect(resolveTotalADescontar(cartera("200000.00"))).toBe(208000);
+    const detalle = buildCarteraDetalleSheet(cartera("200000.00"));
+    expect(detalle.rows[0][11]).toBe(208000);
+    expect(detalle.footerRows?.at(-1)?.[11]).toBe(208000);
+    const resumen = buildCarteraResumenAdelantosSheet(cartera("200000.00"));
+    expect(resumen.rows[0][10]).toBe(208000);
+  });
+
+  it("no la cobra dos veces si ya se restó al desembolsar (adelantos antiguos)", () => {
+    expect(resolveTotalADescontar(cartera("192000.00"))).toBe(200000);
   });
 });
 
@@ -106,7 +133,7 @@ describe("buildComposicionAdelantos", () => {
 });
 
 describe("buildCarteraDetalleSheet", () => {
-  it("descuenta solo el monto de cuota (sin sumar tarifa)", () => {
+  it("adelanto antiguo: descuenta solo el monto de cuota", () => {
     const sheet = buildCarteraDetalleSheet(
       baseCartera({
         cuotas_pendientes: [
@@ -157,7 +184,7 @@ describe("buildCarteraDetalleSheet", () => {
 });
 
 describe("buildCarteraResumenAdelantosSheet", () => {
-  it("no muestra tarifas pendientes y total = capital", () => {
+  it("adelanto antiguo: total = capital", () => {
     const sheet = buildCarteraResumenAdelantosSheet(
       baseCartera({
         cuotas_pendientes: [

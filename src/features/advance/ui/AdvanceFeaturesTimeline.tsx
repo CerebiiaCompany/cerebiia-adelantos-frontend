@@ -1,4 +1,4 @@
-import { Clock, Shield, Zap } from "lucide-react";
+import { CalendarCheck, Shield, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   AdvanceTimelineIconNode,
@@ -7,9 +7,9 @@ import {
 } from "./AdvanceTimelineParts";
 
 const FEATURES = [
-  { icon: Zap, title: "Instantáneo", desc: "Recibe en minutos" },
+  { icon: CalendarCheck, title: "Envíos programados", desc: "Dos cortes al día entre semana" },
   { icon: Shield, title: "Seguro", desc: "Datos encriptados" },
-  { icon: Clock, title: "Sin trámites", desc: "1 clic y listo" },
+  { icon: Zap, title: "Sin trámites", desc: "1 clic y listo" },
 ] as const;
 
 export function AdvanceFeaturesTimeline() {

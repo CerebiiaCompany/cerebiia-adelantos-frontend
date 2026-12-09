@@ -140,8 +140,8 @@ describe("deriveEmployeeUnifiedAudit (UX-04: Segmentación de auditoría de empl
     expect(cuotaLiberada).toBeDefined();
     expect(cuotaLiberada?.currentInstallment).toBe(1);
     expect(cuotaLiberada?.amount).toBe(100_000);
-    expect(cuotaLiberada?.cupoAnterior).toBe(500_000);
-    expect(cuotaLiberada?.cupoNuevo).toBe(600_000);
+    expect(cuotaLiberada?.statusBadge?.label).toBe("Cuota pagada");
+    expect(cuotaLiberada?.description).not.toContain("aumentó");
     expect(result.metrics.totalCuotasLiberadas).toBe(1);
   });
 

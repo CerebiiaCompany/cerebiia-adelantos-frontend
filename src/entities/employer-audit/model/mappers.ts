@@ -399,7 +399,15 @@ function computeMonthlyDeduction(
   grandTotal: number;
   installmentValue: number | null;
 } {
-  const feeThisMonth = feePerInstallmentAmount(advance, installmentOffset);
+  // El plan guardado manda: reparte los centavos y la comisión igual que la cuenta
+  // de cobro. Recalcular aquí dejaba diferencias de pesos en planes no exactos.
+  const cuota = advance.cuotas?.find((c) => c.numero === installmentOffset + 1);
+  const cuotaMonto = Number.parseFloat(String(cuota?.monto ?? ""));
+  const cuotaTarifa = Number.parseFloat(String(cuota?.tarifa_cuota ?? ""));
+
+  const feeThisMonth = Number.isFinite(cuotaTarifa)
+    ? cuotaTarifa
+    : feePerInstallmentAmount(advance, installmentOffset);
 
   if (advance.installments === 1) {
     return {
@@ -411,9 +419,9 @@ function computeMonthlyDeduction(
     };
   }
 
-  const installmentValue = Math.round(
-    advance.advancedAmount / advance.installments,
-  );
+  const installmentValue = Number.isFinite(cuotaMonto)
+    ? cuotaMonto
+    : Math.round(advance.advancedAmount / advance.installments);
 
   return {
     advancesTotal: 0,

@@ -42,7 +42,6 @@ const RESUMEN_HEADERS = [
   "Total a descontar",
 ] as const;
 
-/** Comisión es informativa (ya descontada al envío); no entra al total a descontar. */
 const RESUMEN_CURRENCY_COLUMNS = [5, 6, 7, 9, 10];
 
 function parseAmount(value: string | number | null | undefined): number {
@@ -51,11 +50,33 @@ function parseAmount(value: string | number | null | undefined): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** Total a descontar en nómina = solo capital de cuotas (nunca comisión). */
-export function resolveTotalADescontar(
-  totales: CarteraPendienteEmpleadoDTO["totales"],
+/**
+ * Comisión que falta cobrar por nómina en una cuota.
+ *
+ * El empleado recibe el monto completo y la comisión se descuenta en nómina.
+ * En los adelantos antiguos la comisión se restó al desembolsar (neto < monto):
+ * a esos no se les vuelve a cobrar.
+ */
+export function comisionPorDescontar(cuota: CarteraCuotaPendienteDTO): number {
+  const yaCobradaAlDesembolsar =
+    parseAmount(cuota.monto_neto) < parseAmount(cuota.monto_solicitud);
+  return yaCobradaAlDesembolsar ? 0 : parseAmount(cuota.tarifa_cuota);
+}
+
+function totalComisionesPorDescontar(
+  cuotas: CarteraCuotaPendienteDTO[],
 ): number {
-  return parseAmount(totales.total_capital);
+  return cuotas.reduce((sum, c) => sum + comisionPorDescontar(c), 0);
+}
+
+/** Total a descontar en nómina = capital de las cuotas + comisión pendiente. */
+export function resolveTotalADescontar(
+  cartera: Pick<CarteraPendienteEmpleadoDTO, "cuotas_pendientes" | "totales">,
+): number {
+  return (
+    parseAmount(cartera.totales.total_capital) +
+    totalComisionesPorDescontar(cartera.cuotas_pendientes)
+  );
 }
 
 function formatDateYmd(iso: string | null | undefined): string {
@@ -101,6 +122,7 @@ type AdelantoResumen = {
   neto: number;
   pagadoEn: string | null;
   capitalPendiente: number;
+  comisionPendiente: number;
 };
 
 /** Orden de aparición de adelantos + notación tipo cuenta de cobro `1+2+1`. */
@@ -128,11 +150,13 @@ export function buildComposicionAdelantos(
         neto: parseAmount(c.monto_neto),
         pagadoEn: c.pagado_en,
         capitalPendiente: 0,
+        comisionPendiente: 0,
       };
       map.set(sid, entry);
     }
     entry.cuotasPendientes += 1;
     entry.capitalPendiente += parseAmount(c.cuota_monto);
+    entry.comisionPendiente += comisionPorDescontar(c);
   }
 
   const porAdelanto = orden.map((id) => map.get(id)!);
@@ -156,11 +180,12 @@ function emptyDetalleRow(
 }
 
 function buildDetalleFooter(
-  totales: CarteraPendienteEmpleadoDTO["totales"],
+  cartera: CarteraPendienteEmpleadoDTO,
   composicion: string,
   cantidadAdelantos: number,
 ): BrandedExcelCellValue[][] {
-  const totalDescontar = resolveTotalADescontar(totales);
+  const { totales, cuotas_pendientes } = cartera;
+  const totalDescontar = resolveTotalADescontar(cartera);
   return [
     [
       "Composición adelantos (cuotas)",
@@ -191,12 +216,12 @@ function buildDetalleFooter(
       "",
     ],
     [
-      "Tarifas (ya descontadas al envío)",
+      "Comisiones por descontar",
       "",
       "",
       "",
       "",
-      parseAmount(totales.total_tarifas),
+      totalComisionesPorDescontar(cuotas_pendientes),
       "",
       "",
       "",
@@ -223,16 +248,16 @@ function buildDetalleFooter(
 
 /**
  * Hoja 1: detalle por cuota (estructura cuenta de cobro + monto recibido por cuota).
- * Total a descontar = solo monto cuota (la tarifa ya salió del neto al desembolsar).
+ * Total a descontar = monto cuota + comisión pendiente de esa cuota.
  */
 export function buildCarteraDetalleSheet(
   cartera: CarteraPendienteEmpleadoDTO,
 ): BrandedExcelSheetOptions {
-  const { empleado, cuotas_pendientes, totales } = cartera;
+  const { empleado, cuotas_pendientes } = cartera;
   const { composicion, cantidadAdelantos } =
     buildComposicionAdelantos(cuotas_pendientes);
   const footerRows = buildDetalleFooter(
-    totales,
+    cartera,
     composicion,
     cantidadAdelantos,
   );
@@ -271,7 +296,7 @@ export function buildCarteraDetalleSheet(
       parseAmount(c.monto_solicitud),
       neto,
       formatDateYmd(c.pagado_en),
-      monto,
+      monto + comisionPorDescontar(c),
     ];
   });
 
@@ -287,7 +312,7 @@ export function buildCarteraDetalleSheet(
 
 /**
  * Hoja 2: un renglón por adelanto.
- * Comisión solo informativa; total a descontar = capital pendiente de cuotas.
+ * Total a descontar = capital pendiente + comisión pendiente de sus cuotas.
  */
 export function buildCarteraResumenAdelantosSheet(
   cartera: CarteraPendienteEmpleadoDTO,
@@ -295,7 +320,7 @@ export function buildCarteraResumenAdelantosSheet(
   const { empleado, cuotas_pendientes, totales } = cartera;
   const { composicion, cantidadAdelantos, porAdelanto } =
     buildComposicionAdelantos(cuotas_pendientes);
-  const totalDescontar = resolveTotalADescontar(totales);
+  const totalDescontar = resolveTotalADescontar(cartera);
 
   if (!porAdelanto.length) {
     return {
@@ -347,7 +372,7 @@ export function buildCarteraResumenAdelantosSheet(
     a.neto,
     formatDateYmd(a.pagadoEn),
     a.capitalPendiente,
-    a.capitalPendiente,
+    a.capitalPendiente + a.comisionPendiente,
   ]);
 
   return {
