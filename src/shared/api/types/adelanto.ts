@@ -245,7 +245,7 @@ export interface CuentaCobroEmpresaDTO {
 /** GET /adelantos/mi-disponibilidad/ — si el empleado puede pedir adelantos hoy. */
 export interface DisponibilidadServicioDTO {
   puede_solicitar: boolean;
-  codigo: "activo" | "empresa_suspendida" | "empresa_en_mora";
+  codigo: "activo" | "empresa_suspendida" | "empresa_en_mora" | "empresa_sin_credito";
   mensaje: string | null;
 }
 
@@ -298,6 +298,8 @@ export interface AlertaCobroEmpresaDTO {
   fecha_vencimiento: string;
   fecha_limite_gracia: string;
   dias: number;
+  /** "saldo" = lo que faltó de un pago incompleto. */
+  concepto?: "periodo" | "saldo";
 }
 
 /** GET /adelantos/empresa/estado-cuenta/ — lo que la empresa le debe a Cerebiia. */
@@ -317,6 +319,8 @@ export interface EstadoCuentaEmpresaDTO {
   liberacion_automatica: boolean;
   limite_credito: string | null;
   exposicion_credito: string;
+  /** Todo lo que debe hoy, incluido el mes en curso y lo que está por enviarse. */
+  deuda_total: string;
   credito_disponible: string | null;
   proxima_liberacion: string | null;
   liberacion_permitida: boolean;

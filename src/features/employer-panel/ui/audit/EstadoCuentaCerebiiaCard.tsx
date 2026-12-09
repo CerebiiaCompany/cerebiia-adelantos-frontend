@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type {
+  AlertaCobroEmpresaDTO,
   EstadoCarteraEmpresa,
   EstadoPeriodoCobro,
   PeriodoCobroEmpresaDTO,
@@ -76,6 +77,12 @@ const PERIODO_CLASS: Record<EstadoPeriodoCobro, string> = {
 function fmtPeriodo(periodo: string): string {
   const [anio, mes] = periodo.split("-").map(Number);
   return `${MESES[mes - 1] ?? periodo} ${anio}`;
+}
+
+function nombreAlerta(a: AlertaCobroEmpresaDTO): string {
+  return a.concepto === "saldo"
+    ? "Saldo de un pago anterior"
+    : fmtPeriodo(a.periodo);
 }
 
 function fmtFecha(iso: string | null): string {
@@ -175,8 +182,8 @@ export function EstadoCuentaCerebiiaCard() {
               {data.alertas
                 .map((a) =>
                   a.tipo === "por_vencer"
-                    ? `${fmtPeriodo(a.periodo)}: ${formatCOP(Number(a.monto_pendiente))} vence el ${fmtFecha(a.fecha_vencimiento)}`
-                    : `${fmtPeriodo(a.periodo)}: ${formatCOP(Number(a.monto_pendiente))} vencido; paga antes del ${fmtFecha(a.fecha_limite_gracia)}`,
+                    ? `${nombreAlerta(a)}: ${formatCOP(Number(a.monto_pendiente))} vence el ${fmtFecha(a.fecha_vencimiento)}`
+                    : `${nombreAlerta(a)}: ${formatCOP(Number(a.monto_pendiente))} vencido; paga antes del ${fmtFecha(a.fecha_limite_gracia)}`,
                 )
                 .join(" · ")}
             </AlertDescription>
@@ -227,7 +234,7 @@ export function EstadoCuentaCerebiiaCard() {
 
         {data.limite_credito && (
           <p className="text-xs text-muted-foreground">
-            Cupo de crédito: {formatCOP(Number(data.exposicion_credito))} usados
+            Cupo de crédito: {formatCOP(Number(data.deuda_total))} usados
             de {formatCOP(Number(data.limite_credito))}
             {data.credito_disponible !== null &&
               ` (disponible ${formatCOP(Number(data.credito_disponible))})`}
@@ -242,7 +249,8 @@ export function EstadoCuentaCerebiiaCard() {
             </AlertTitle>
             <AlertDescription>
               Algún pago fue menor a lo cobrado. Este saldo se suma a tu próximo
-              pago mensual.
+              pago mensual; si no lo pagas a tiempo, se pausan los adelantos de
+              tus empleados.
             </AlertDescription>
           </Alert>
         )}
