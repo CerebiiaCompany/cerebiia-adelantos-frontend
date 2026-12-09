@@ -130,7 +130,7 @@ export function DeactivateEmpleadoButton({
   };
 
   const totalADescontar = cartera
-    ? resolveTotalADescontar(cartera.totales)
+    ? resolveTotalADescontar(cartera)
     : 0;
   const cantidadCuotas = cartera?.totales.cantidad_cuotas ?? 0;
 

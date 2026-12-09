@@ -167,6 +167,16 @@ describe("employer audit mappers", () => {
         isPaid: true,
         estadoApi: "pagado",
         pagadoEn: "2026-08-12T10:00:00-05:00",
+        cuotas: [
+          {
+            numero: 1,
+            monto: 400000,
+            tarifa_cuota: 8_000,
+            fecha_corte: "2026-08-31",
+            estado: "pagada",
+            fecha_pago: "2026-08-30",
+          },
+        ],
       },
       {
         ...sampleAdvances[0],
@@ -176,6 +186,24 @@ describe("employer audit mappers", () => {
         isPaid: true,
         estadoApi: "pagado",
         pagadoEn: "2026-08-15T10:00:00-05:00",
+        cuotas: [
+          {
+            numero: 1,
+            monto: 100000,
+            tarifa_cuota: 8_000,
+            fecha_corte: "2026-08-31",
+            estado: "pagada",
+            fecha_pago: "2026-08-30",
+          },
+          {
+            numero: 2,
+            monto: 100000,
+            tarifa_cuota: 8_000,
+            fecha_corte: "2026-09-30",
+            estado: "pendiente",
+            fecha_pago: null,
+          },
+        ],
       },
     ];
 
@@ -203,6 +231,39 @@ describe("employer audit mappers", () => {
     expect(singleLoan?.totalDiscountValue).toBe(0);
     expect(singleLoan?.pendingBalance).toBe(0);
     expect(singleLoan?.firstLiberationDate).toBe("2026-08-12T10:00:00-05:00");
+  });
+
+  it("desembolsado sin detalle de cuotas sigue debiendo todo", () => {
+    const [loan] = mapToLoanInstallmentRecords([
+      { ...sampleAdvances[0], installments: 1, advancedAmount: 400_000, estadoApi: "pagado" },
+    ]);
+    expect(loan.paidInstallments).toBe(0);
+    expect(loan.pendingBalance).toBe(400_000);
+    expect(loan.isFullyPaid).toBe(false);
+  });
+
+  it("el cierre usa el monto real de la cuota (la última absorbe el residuo)", () => {
+    const cuotas = [33_333, 33_333, 33_334].map((monto, i) => ({
+      numero: i + 1,
+      monto,
+      tarifa_cuota: i === 0 ? 0 : 8_000,
+      fecha_corte: `2026-0${6 + i}-30`,
+      estado: "pendiente",
+      fecha_pago: null,
+    }));
+    const closure = buildPayrollClosureSnapshot(
+      [
+        {
+          ...sampleAdvances[0],
+          installments: 3,
+          advancedAmount: 100_000,
+          requestedAt: "2026-06-10T10:00:00-05:00",
+          cuotas,
+        },
+      ],
+      new Date("2026-08-20T12:00:00-05:00"),
+    );
+    expect(closure.totalPayrollDeductions).toBe(41_334);
   });
 
   it("excluye rechazados del seguimiento de cuotas", () => {

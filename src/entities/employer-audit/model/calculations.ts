@@ -190,29 +190,15 @@ export function calcularEstadoSeguimiento(
     };
   }
 
-  // Fallback cuando no hay desglose individual de cuotas
-  const isPaid =
-    solicitudStatus === "pagado" ||
-    solicitudStatus === "procesado";
-  const cuotasPagadas = isPaid ? 1 : 0;
-  const isFullyPaid = cuotasPagadas >= safeTotalInstallments;
-  const pendingInstallments = Math.max(0, safeTotalInstallments - cuotasPagadas);
-  const saldoPorDescontar = isFullyPaid
-    ? 0
-    : Math.max(0, totalLoanAmount - installmentValue * cuotasPagadas);
-  const estadoCuotaMes: "al_dia" | "pendiente" | "completado" = isFullyPaid
-    ? "completado"
-    : isPaid
-      ? "al_dia"
-      : "pendiente";
-
+  // Sin desglose de cuotas no se sabe qué se ha cobrado. "pagado" en la solicitud
+  // significa que el empleado recibió el dinero, así que la deuda sigue pendiente.
   return {
-    cuotasPagadas,
+    cuotasPagadas: 0,
     totalCuotas: safeTotalInstallments,
-    pendingInstallments,
-    saldoPorDescontar,
+    pendingInstallments: safeTotalInstallments,
+    saldoPorDescontar: totalLoanAmount,
     installmentValue,
-    estadoCuotaMes,
-    isFullyPaid,
+    estadoCuotaMes: "pendiente",
+    isFullyPaid: false,
   };
 }

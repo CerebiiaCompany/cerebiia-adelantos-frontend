@@ -35,8 +35,6 @@ export interface EmployeeUnifiedAuditRecord {
   netAmount?: number;
   installments?: number;
   currentInstallment?: number;
-  cupoAnterior?: number;
-  cupoNuevo?: number;
   evidenceUrl?: string | null;
   rejectionReason?: string | null;
   profileChanges?: AuditoriaCambioItemDTO[];
