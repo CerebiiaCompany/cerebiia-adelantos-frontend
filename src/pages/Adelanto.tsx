@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Clock, PauseCircle, Zap } from "lucide-react";
+import { Clock, Landmark, PauseCircle, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedCurrency } from "@/components/ui/animated-number";
+import { Button } from "@/components/ui/button";
 import { PrimaryActionButton } from "@/components/ui/primary-action-button";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { AdvanceSimulatorCard } from "@/features/advance/ui/AdvanceSimulatorCard";
@@ -12,6 +13,8 @@ import { AdvanceWindowBlockedNotice } from "@/features/advance/ui/AdvanceWindowB
 import { AdvanceReceipt } from "@/features/advance/ui/AdvanceReceipt";
 import { AdvanceConfirmDialog } from "@/features/advance/ui/AdvanceConfirmDialog";
 import { AdvanceDataSupportDialog } from "@/features/advance/ui/AdvanceDataSupportDialog";
+import { CambiarCuentaBancariaDialog } from "@/features/advance/ui/CambiarCuentaBancariaDialog";
+import { useMiCuentaBancaria } from "@/features/advance/model/useMiCuentaBancaria";
 import { useAdelantoConfig } from "@/features/advance/model/useAdelantoConfig";
 import { useCreateSolicitudAdelanto } from "@/features/advance/model/useCreateSolicitudAdelanto";
 import { useEmpleadoMe } from "@/features/advance/model/useEmpleadoMe";
@@ -48,6 +51,10 @@ export default function Adelanto() {
   const [supportOpen, setSupportOpen] = useState(false);
   const [showReceipt, setShowReceipt] = useState(false);
   const [payrollCalendarOpen, setPayrollCalendarOpen] = useState(false);
+  const [cuentaDialogOpen, setCuentaDialogOpen] = useState(false);
+  const { data: miCuenta, refetch: refetchMiCuenta } = useMiCuentaBancaria();
+  // Banco deshabilitado para dispersión: no se puede pedir hasta cambiar la cuenta.
+  const bancoNoHabilitado = miCuenta?.banco_habilitado === false;
   const dashboard = useEmployeeDashboard();
   const profile = useProfileView();
   const { data: empleadoMe } = useEmpleadoMe();
@@ -101,6 +108,7 @@ export default function Adelanto() {
     empleadoMe?.acepto_tratamiento_datos_y_terminos !== false;
   const canRequest =
     !servicioPausado &&
+    !bancoNoHabilitado &&
     isAdvanceWindowOpen &&
     cumpleAntiguedadMinima &&
     hasAcceptedTerms &&
@@ -153,6 +161,28 @@ export default function Adelanto() {
           <AlertDescription className="text-amber-800 dark:text-amber-300">
             {disponibilidad?.mensaje ??
               "Por ahora no puedes solicitar adelantos. Comunícate con el área de nómina de tu empresa."}
+          </AlertDescription>
+        </Alert>
+      ) : null}
+
+      {bancoNoHabilitado ? (
+        <Alert className="border-amber-500/40 bg-amber-500/10 text-amber-950">
+          <Landmark className="h-4 w-4 text-amber-600" />
+          <AlertTitle className="font-semibold text-amber-900">
+            Actualiza tu cuenta bancaria
+          </AlertTitle>
+          <AlertDescription className="space-y-3 text-amber-800">
+            <p>
+              {miCuenta?.banco_nombre ?? "Tu banco"} ya no está habilitado para recibir
+              adelantos. Cambia tu banco y número de cuenta para poder solicitar.
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setCuentaDialogOpen(true)}
+            >
+              Cambiar cuenta bancaria
+            </Button>
           </AlertDescription>
         </Alert>
       ) : null}
@@ -215,6 +245,8 @@ export default function Adelanto() {
       >
         {servicioPausado ? (
           "Servicio de adelantos pausado"
+        ) : bancoNoHabilitado ? (
+          "Actualiza tu cuenta bancaria"
         ) : !isAdvanceWindowOpen ? (
           "No puedes adelantar hoy"
         ) : !cumpleAntiguedadMinima ? (
@@ -287,6 +319,16 @@ export default function Adelanto() {
                     queryKey: DISPONIBILIDAD_SERVICIO_QUERY_KEY,
                   });
                 }
+                // El banco se deshabilitó mientras tanto: al refrescar, el guard
+                // global de AppLayout abre el cambio de cuenta obligatorio.
+                if (
+                  error instanceof ApiError &&
+                  (error.body as Record<string, unknown> | null)?.codigo ===
+                    "banco_no_habilitado"
+                ) {
+                  setConfirmOpen(false);
+                  void refetchMiCuenta();
+                }
                 const message =
                   error instanceof ApiError
                     ? error.message
@@ -296,6 +338,12 @@ export default function Adelanto() {
             },
           );
         }}
+      />
+
+      <CambiarCuentaBancariaDialog
+        open={cuentaDialogOpen}
+        onOpenChange={setCuentaDialogOpen}
+        cuentaActual={miCuenta}
       />
 
       <AdvanceDataSupportDialog

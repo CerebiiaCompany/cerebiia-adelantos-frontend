@@ -16,9 +16,11 @@ import type {
   ActivarEmpleadoRequest,
   ActivarEmpleadoResponse,
   BancoDTO,
+  CambiarCuentaBancariaPropiaRequest,
   CarteraPendienteEmpleadoDTO,
   CreateEmpleadoRequest,
   CreateEmpleadoResponse,
+  CuentaBancariaPropiaDTO,
   EmpleadoDTO,
   ListadoAuditoriaCambioDTO,
   ListadoReporteDatoIncorrectoDTO,
@@ -52,6 +54,10 @@ export const empleadosEndpoints = {
   listBancos: async () =>
     normalizeBancosList(await http.get<unknown>("/empleados/bancos/")),
   me: () => http.get<EmpleadoMeDTO>("/empleados/me/"),
+  miCuentaBancaria: () =>
+    http.get<CuentaBancariaPropiaDTO>("/empleados/me/cuenta-bancaria/"),
+  cambiarMiCuentaBancaria: (data: CambiarCuentaBancariaPropiaRequest) =>
+    http.put<CuentaBancariaPropiaDTO>("/empleados/me/cuenta-bancaria/", data),
   updateMe: (data: UpdateEmpleadoMeRequest) =>
     http.patch<EmpleadoDTO>("/empleados/me/", data),
   listAuditoriaCambiosMe: (params?: { page?: number; page_size?: number }) => {

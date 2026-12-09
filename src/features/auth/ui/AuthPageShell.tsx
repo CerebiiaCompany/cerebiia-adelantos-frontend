@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { APP_NAME, APP_TAGLINE, COMPANY_NAME } from "@/shared/config/brand";
+import { APP_NAME, APP_TAGLINE } from "@/shared/config/brand";
 import { ZupaLogo } from "@/components/brand/ZupaLogo";
 
 import { AuthFormPanelBackground } from "@/features/auth/ui/AuthFormPanelBackground";
@@ -40,7 +40,7 @@ export function AuthPageShell({
             </div>
 
             <p className="animate-stagger-up stagger-6 mt-8 w-full shrink-0 text-center text-xs text-muted-foreground lg:hidden">
-              © {new Date().getFullYear()} {APP_NAME} · {COMPANY_NAME}
+              © {new Date().getFullYear()} {APP_NAME}
             </p>
           </div>
         </div>

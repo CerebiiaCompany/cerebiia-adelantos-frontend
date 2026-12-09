@@ -30,4 +30,10 @@ describe("normalizeBancosList", () => {
       normalizeBancosList([banco, { id: "x", codigo: "1" }, null]),
     ).toEqual([banco]);
   });
+
+  it("excluye bancos deshabilitados para dispersión", () => {
+    const habilitado = { id: "a", nombre: "Bancolombia", codigo: "007", habilitado: true };
+    const deshabilitado = { id: "b", nombre: "Nequi", codigo: "1507", habilitado: false };
+    expect(normalizeBancosList([habilitado, deshabilitado])).toEqual([habilitado]);
+  });
 });

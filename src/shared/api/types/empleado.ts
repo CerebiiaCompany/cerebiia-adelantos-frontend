@@ -17,6 +17,8 @@ export interface BancoDTO {
   id: string;
   nombre: string;
   codigo: string;
+  /** false = no se le puede enviar dinero (no seleccionable). */
+  habilitado?: boolean;
 }
 
 export interface EmpleadoDTO {
@@ -129,7 +131,8 @@ export type AuditoriaCambioActorTipo = "empleado" | "empresa" | "sistema";
 export type AuditoriaCambioAccion =
   | "confirmacion_activacion"
   | "actualizacion_propia"
-  | "actualizacion_empresa";
+  | "actualizacion_empresa"
+  | "cambio_cuenta_bancaria";
 
 export interface AuditoriaCambioCampoDTO {
   campo: string;
@@ -260,4 +263,22 @@ export interface CarteraPendienteEmpleadoDTO {
   generado_en: string;
   cuotas_pendientes: CarteraCuotaPendienteDTO[];
   totales: CarteraTotalesDTO;
+}
+
+/** GET /empleados/me/cuenta-bancaria/ — cuenta a la que se dispersan los adelantos. */
+export interface CuentaBancariaPropiaDTO {
+  banco_id: string;
+  banco_nombre: string;
+  /** false: el banco ya no recibe pagos; hay que cambiar la cuenta para pedir adelantos. */
+  banco_habilitado: boolean;
+  tipo_cuenta: string;
+  numero_cuenta: string;
+}
+
+/** PUT /empleados/me/cuenta-bancaria/ — requiere la contraseña actual (queda auditado). */
+export interface CambiarCuentaBancariaPropiaRequest {
+  banco_id: string;
+  tipo_cuenta: string;
+  numero_cuenta: string;
+  password: string;
 }

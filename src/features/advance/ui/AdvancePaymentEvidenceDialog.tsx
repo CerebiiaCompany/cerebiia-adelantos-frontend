@@ -73,7 +73,7 @@ export function AdvancePaymentEvidenceDialog({
             <DialogDescription>{subtitle}</DialogDescription>
           ) : (
             <DialogDescription>
-              Comprobante adjuntado por el equipo de Cerebiia al desembolsar tu
+              Comprobante adjuntado por el equipo de ZÜPA al desembolsar tu
               adelanto.
             </DialogDescription>
           )}

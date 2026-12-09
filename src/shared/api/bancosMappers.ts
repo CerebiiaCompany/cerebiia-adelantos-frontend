@@ -9,7 +9,9 @@ function isBancoDTO(value: unknown): value is BancoDTO {
   return (
     typeof candidate.id === "string" &&
     typeof candidate.nombre === "string" &&
-    candidate.nombre.trim().length > 0
+    candidate.nombre.trim().length > 0 &&
+    // Solo bancos habilitados para dispersión son seleccionables.
+    candidate.habilitado !== false
   );
 }
 

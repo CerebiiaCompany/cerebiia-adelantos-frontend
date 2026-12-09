@@ -18,6 +18,7 @@ const ACCION_LABELS: Record<string, string> = {
   confirmacion_activacion: "Confirmación en activación",
   actualizacion_propia: "Actualización del empleado",
   actualizacion_empresa: "Actualización por la empresa",
+  cambio_cuenta_bancaria: "Cambio de cuenta bancaria",
 };
 
 const ACTOR_LABELS: Record<string, string> = {

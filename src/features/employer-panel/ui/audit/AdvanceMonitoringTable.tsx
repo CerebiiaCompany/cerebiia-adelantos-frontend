@@ -657,7 +657,7 @@ export function AdvanceMonitoringTable() {
             {tarifaPorCuotaLabel
               ? `La comisión fija de ${tarifaPorCuotaLabel} por cuota se descuenta por nómina y se suma al valor retenido`
               : "La comisión configurada se descuenta por nómina y se suma al valor retenido"}
-            . La empresa retiene capital + comisión y luego liquida ambos valores con Cerebiia. Tope permitido:{" "}
+            . La empresa retiene capital + comisión y luego liquida ambos valores con ZÜPA. Tope permitido:{" "}
             {adelantoConfig
               ? `${adelantoConfig.porcentajeMaximoAdelanto}%`
               : "30%"}{" "}

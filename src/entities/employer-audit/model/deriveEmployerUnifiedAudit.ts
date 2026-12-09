@@ -150,7 +150,7 @@ export function deriveEmployerUnifiedAudit(params: {
         description: `Se efectuó la transferencia de ${formatCOP(netoNum)} a la cuenta de ${empName}. La comisión de ${formatCOP(tarifaTotalNum)} se descuenta por nómina a través de la empresa. Comprobante de pago disponible.`,
         employeeName: empName,
         employeeDocument: empDoc,
-        actorNombre: "Cerebiia / Pagos",
+        actorNombre: "ZÜPA / Pagos",
         actorTipo: "sistema",
         statusBadge: {
           label: "Pagado",

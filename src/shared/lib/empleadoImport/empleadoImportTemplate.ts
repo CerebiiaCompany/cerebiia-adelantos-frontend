@@ -695,7 +695,7 @@ export async function buildEmpleadoImportTemplateBuffer(
   workbook.creator = "ZÜPA";
   workbook.created = new Date();
   workbook.modified = new Date();
-  workbook.company = "Cerebiia";
+  workbook.company = "ZÜPA";
 
   await buildNominaWorksheet(workbook, options);
   buildListasWorksheet(workbook, options);

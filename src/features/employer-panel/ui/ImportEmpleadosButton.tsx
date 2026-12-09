@@ -133,13 +133,20 @@ export function ImportEmpleadosButton() {
     let bancos: string[] | undefined;
 
     if (env.apiUrl) {
+      // Con API, la plantilla solo ofrece bancos habilitados para dispersión: no
+      // caer al catálogo estático (podría incluir bancos deshabilitados).
       try {
         const catalog = await fetchBancosList();
-        if (catalog.length > 0) {
-          bancos = catalog.map((banco) => banco.nombre);
-        }
+        bancos = catalog.map((banco) => banco.nombre);
       } catch {
-        // Usa catálogo estático del seed si la API no responde.
+        toast.error(
+          "No pudimos cargar los bancos habilitados. Intenta de nuevo para descargar la plantilla.",
+        );
+        return;
+      }
+      if (bancos.length === 0) {
+        toast.error("No hay bancos habilitados para recibir pagos. Contacta a soporte.");
+        return;
       }
     }
 

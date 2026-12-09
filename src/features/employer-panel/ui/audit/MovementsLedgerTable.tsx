@@ -127,7 +127,7 @@ export function MovementsLedgerTable() {
 
     try {
       await downloadBrandedExcelReport({
-        filename: "historial-movimientos-cerebiia",
+        filename: "historial-movimientos-zupa",
         sheetName: "Movimientos",
         brandDocument: "reporte",
         bannerDocument: "movimientos",

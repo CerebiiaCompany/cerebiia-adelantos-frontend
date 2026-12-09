@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Shield, Wallet, Zap } from "lucide-react";
-import { APP_NAME, COMPANY_NAME } from "@/shared/config/brand";
+import { APP_NAME } from "@/shared/config/brand";
 import { AuthBrandGuideList } from "./AuthBrandGuideList";
 import type { AuthBrandGuideStep } from "./registerBrandPanelContent";
 
@@ -59,10 +59,25 @@ export function AuthBrandPanel({
           />
         </header>
 
-        <div className="flex min-h-0 flex-1 flex-col justify-center py-[clamp(1rem,4vh,2.5rem)]">
-          <div className="max-w-[34rem] space-y-[clamp(1.25rem,4vh,2.75rem)]">
+        {/* safe center + overflow-hidden: si el contenido no cabe, nunca se
+            pinta encima del logo ni del pie de página. */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden py-[clamp(1rem,4vh,2.5rem)] [justify-content:safe_center]">
+          <div
+            className={cn(
+              "space-y-[clamp(1.25rem,4vh,2.75rem)]",
+              showGuideSteps ? "max-w-[38rem]" : "max-w-[34rem]",
+            )}
+          >
             <div className="space-y-4">
-              <h1 className="animate-stagger-up stagger-1 font-display text-[clamp(2.75rem,min(8.5vh,5.5vw),6rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
+              <h1
+                className={cn(
+                  "animate-stagger-up stagger-1 font-display font-extrabold leading-[1.02] tracking-[-0.04em]",
+                  // Los títulos largos con guía de pasos usan una escala menor.
+                  showGuideSteps
+                    ? "text-[clamp(2rem,min(5.5vh,3.6vw),3.75rem)]"
+                    : "text-[clamp(2.75rem,min(8.5vh,5.5vw),6rem)]",
+                )}
+              >
                 {title}
               </h1>
               <p className="animate-stagger-up stagger-2 max-w-[28rem] text-base leading-relaxed xl:text-lg text-brand-lavender auth-short-hide-desc">
@@ -109,7 +124,7 @@ export function AuthBrandPanel({
 
         <footer className="shrink-0">
           <p className="text-xs text-brand-lavender/70 xl:text-sm">
-            © {new Date().getFullYear()} {APP_NAME} · {COMPANY_NAME}
+            © {new Date().getFullYear()} {APP_NAME}
           </p>
         </footer>
       </div>

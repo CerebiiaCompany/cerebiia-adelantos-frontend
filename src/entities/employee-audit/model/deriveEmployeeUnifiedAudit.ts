@@ -142,7 +142,10 @@ export function deriveEmployeeUnifiedAudit(params: {
         timestamp: item.created_at,
         eventType: "cambio_perfil",
         category: "perfil",
-        title: "Actualización de información personal o bancaria",
+        title:
+          accionStr === "cambio_cuenta_bancaria"
+            ? "Cambio de cuenta bancaria"
+            : "Actualización de información personal o bancaria",
         description: changesCount > 0
           ? `Se actualizaron ${changesCount} dato${changesCount === 1 ? "" : "s"} de tu perfil.`
           : "Actualizaste la información de tu cuenta.",
@@ -248,7 +251,7 @@ export function deriveEmployeeUnifiedAudit(params: {
         category: "solicitudes",
         title: `Transferencia completada · ${formatCOP(netoNum)}`,
         description: `Se transfirieron exitosamente ${formatCOP(netoNum)} a tu cuenta bancaria. Comprobante de pago disponible.`,
-        actorNombre: "Cerebiia Pagos",
+        actorNombre: "ZÜPA Pagos",
         actorTipo: "sistema",
         statusBadge: {
           label: "Transferido",

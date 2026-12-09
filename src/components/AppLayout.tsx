@@ -5,9 +5,12 @@ import { NotificationPopover } from "@/components/header/NotificationPopover";
 import { UserProfilePopover } from "@/components/header/UserProfilePopover";
 import { WhatsAppSupportFab } from "@/components/WhatsAppSupportFab";
 import { Outlet, useLocation } from "react-router-dom";
+import { CuentaBancariaObligatoriaGuard } from "@/features/advance/ui/CuentaBancariaObligatoriaGuard";
+import { useLogout } from "@/features/auth";
 
 export function AppLayout() {
   const location = useLocation();
+  const { mutate: logout } = useLogout();
 
   return (
     <SidebarProvider
@@ -32,6 +35,8 @@ export function AppLayout() {
           <Outlet />
         </div>
         <WhatsAppSupportFab />
+        {/* Banco no habilitado: cambio de cuenta obligatorio antes de usar la app. */}
+        <CuentaBancariaObligatoriaGuard onLogout={() => logout()} />
       </SidebarInset>
     </SidebarProvider>
   );

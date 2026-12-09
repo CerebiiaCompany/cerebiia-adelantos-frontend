@@ -168,6 +168,16 @@ export function CreateEmpleadoLaboralStep({
                   ))}
                 </FormModalSelectContent>
               </Select>
+              {field.value &&
+              !isLoading &&
+              !isError &&
+              !banks.some((option) => option.value === field.value) ? (
+                <p className="text-sm text-warning">
+                  El banco actual ya no está habilitado para recibir pagos. Selecciona otro
+                  banco y actualiza el número de cuenta para que el empleado pueda pedir
+                  adelantos.
+                </p>
+              ) : null}
               {isError ? (
                 <p className="text-sm text-destructive">
                   No se pudieron cargar los bancos.{" "}

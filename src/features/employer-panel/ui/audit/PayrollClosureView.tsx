@@ -223,8 +223,8 @@ export function PayrollClosureView() {
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {snapshot.isAllSettled
-                  ? `Reembolso liquidado — La empresa está a paz y salvo con Cerebiia`
-                  : `Pendiente de pago a Cerebiia por capital adelantado + comisión`}
+                  ? `Reembolso liquidado — La empresa está a paz y salvo con ZÜPA`
+                  : `Pendiente de pago a ZÜPA por capital adelantado + comisión`}
               </p>
             </div>
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border border-[hsl(250_50%_32%)]/20 bg-[hsl(250_50%_32%)]/10">

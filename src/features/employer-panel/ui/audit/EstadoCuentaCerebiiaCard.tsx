@@ -93,7 +93,7 @@ function fmtDiasVsVencimiento(dias: number | null): string {
     : `${dias} día(s) de retraso`;
 }
 
-/** Estado de cuenta de la empresa con Cerebiia (proveedor de los adelantos). */
+/** Estado de cuenta de la empresa con ZÜPA (proveedor de los adelantos). */
 export function EstadoCuentaCerebiiaCard() {
   const { data, isLoading, isError, refetch } = useEmpresaEstadoCuenta();
 
@@ -103,7 +103,7 @@ export function EstadoCuentaCerebiiaCard() {
   if (isError || !data) {
     return (
       <EmployerPanelUnavailableNotice
-        message="No pudimos cargar tu estado de cuenta con Cerebiia."
+        message="No pudimos cargar tu estado de cuenta con ZÜPA."
         onRetry={() => void refetch()}
       />
     );
@@ -119,7 +119,7 @@ export function EstadoCuentaCerebiiaCard() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Wallet className="size-5 text-primary" />
-            Estado de cuenta con Cerebiia
+            Estado de cuenta con ZÜPA
           </CardTitle>
           <span
             className={cn(
@@ -254,7 +254,7 @@ export function EstadoCuentaCerebiiaCard() {
         )}
         {data.cobro_desde && (
           <p className="text-xs text-muted-foreground">
-            El control de pagos con Cerebiia inicia en{" "}
+            El control de pagos con ZÜPA inicia en{" "}
             {fmtPeriodo(data.cobro_desde.slice(0, 7))}: los meses anteriores se
             consideran saldados.
           </p>
