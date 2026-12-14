@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { SupportLink } from "@/features/support";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/shared/config/routes";
 import { env } from "@/shared/config/env";
@@ -270,6 +271,11 @@ export function RegisterForm({
     acceptMandatorySensitiveTreatment: false,
     acceptAccessoryTreatment: false,
   });
+  /** Documento que ya escribió, para que soporte sepa de quién se trata. */
+  const documentoSoporte = [documentData.documentType, documentData.documentNumber]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
   const [profile, setProfile] = useState<UserProfileData | null>(null);
   const [basicInfo, setBasicInfo] =
     useState<BasicInfoFormValues>(EMPTY_BASIC_INFO);
@@ -918,6 +924,7 @@ export function RegisterForm({
             onSubmit={handleVerifyCode}
             onResend={() => solicitarCodigo(documentData, { irAlPaso: false })}
             onBack={() => goToStep("document")}
+            documentoSoporte={documentoSoporte}
           />
         )}
 
@@ -995,6 +1002,20 @@ export function RegisterForm({
               <Link to={ROUTES.login}>Ingresar</Link>
             </Button>
           </RegisterStepTransition>
+        )}
+
+        {/* El paso del código tiene su propio enlace ("¿Sigue sin llegar?"). */}
+        {step !== "verify-code" && (
+          <SupportLink
+            className="mt-6"
+            contexto={flowType === "activation" ? "activacion" : "registro"}
+            pregunta={
+              flowType === "activation"
+                ? "¿Problemas para activar tu cuenta?"
+                : "¿Problemas para registrarte?"
+            }
+            prefill={{ documento: documentoSoporte }}
+          />
         )}
       </RegisterCard>
     </div>

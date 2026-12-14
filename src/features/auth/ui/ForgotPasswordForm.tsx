@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { APP_NAME } from "@/shared/config/brand";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
+import { SupportLink } from "@/features/support";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowLeft,
@@ -254,6 +255,14 @@ export function ForgotPasswordForm() {
             </Button>
           </div>
         )}
+
+        {/* También tras enviar: si el correo de recuperación no llega. */}
+        <SupportLink
+          className="animate-stagger-up stagger-6 mt-4"
+          contexto="recuperar_contrasena"
+          pregunta={isSuccess ? "¿No te llegó el correo?" : "¿Problemas para recuperar tu contraseña?"}
+          titulo="Problemas para recuperar tu contraseña"
+        />
 
         {isPending && (
           <div

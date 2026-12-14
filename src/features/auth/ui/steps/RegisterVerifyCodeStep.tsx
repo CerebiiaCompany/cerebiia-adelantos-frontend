@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Loader2, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { cn } from "@/lib/utils";
+import { SupportLink } from "@/features/support";
 
 interface RegisterVerifyCodeStepProps {
   /** Correo enmascarado al que se envió el código (p. ej. ju*****@empresa.com). */
@@ -15,6 +16,8 @@ interface RegisterVerifyCodeStepProps {
   onSubmit: (codigo: string) => void;
   onResend: () => void;
   onBack: () => void;
+  /** Documento que escribió, para precargarlo si pide ayuda a soporte. */
+  documentoSoporte?: string;
 }
 
 const LONGITUD = 6;
@@ -42,6 +45,7 @@ export function RegisterVerifyCodeStep({
   onSubmit,
   onResend,
   onBack,
+  documentoSoporte,
 }: RegisterVerifyCodeStepProps) {
   const [codigo, setCodigo] = useState("");
   const segundos = useSegundosRestantes(reenviarDesde);
@@ -106,6 +110,17 @@ export function RegisterVerifyCodeStep({
               ? `Reenviar en ${segundos} s`
               : "Reenviar código"}
         </button>
+      </div>
+
+      <div className="animate-stagger-up stagger-3 rounded-xl border border-border bg-muted/30 px-4 py-3">
+        <SupportLink
+          contexto="activacion_codigo"
+          pregunta="¿Reenviaste y sigue sin llegar, o ese correo ya no es tuyo?"
+          label="Contacta a soporte"
+          titulo="¿No te llega el código?"
+          placeholder="Ej.: Pedí el código 2 veces y no me llega. Revisé spam. El correo que tiene mi empresa ya no lo uso."
+          prefill={{ documento: documentoSoporte }}
+        />
       </div>
 
       <div className="animate-stagger-up stagger-4 flex gap-3 pt-2">

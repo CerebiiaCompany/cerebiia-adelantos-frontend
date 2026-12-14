@@ -135,3 +135,9 @@ export type {
   RegisterUserRequest,
   RegisterUserResponse,
 } from "./register";
+
+export type {
+  ContextoIncidencia,
+  IncidenciaReportadaResponse,
+  ReportarIncidenciaRequest,
+} from "./soporte";

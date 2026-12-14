@@ -31,6 +31,7 @@ import {
 import { ProfilePasswordInput } from "@/components/header/profile/ProfilePasswordInput";
 import { cn } from "@/lib/utils";
 import { ApiError } from "@/shared/api";
+import { SupportLink } from "@/features/support";
 import type {
   CambiarCuentaBancariaPropiaRequest,
   CuentaBancariaPropiaDTO,
@@ -339,6 +340,14 @@ export function CambiarCuentaBancariaDialog({
                     </p>
                   ) : null}
                   <FormMessage />
+                  {codigoEnviadoA ? (
+                    <SupportLink
+                      className="text-left text-xs"
+                      contexto="cuenta_bancaria"
+                      pregunta="¿No te llega el código?"
+                      titulo="No me llega el código para cambiar mi cuenta"
+                    />
+                  ) : null}
                 </FormItem>
               )}
             />

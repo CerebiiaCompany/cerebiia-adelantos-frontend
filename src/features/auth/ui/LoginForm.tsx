@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
+import { SupportLink } from "@/features/support";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
@@ -459,6 +460,14 @@ export function LoginForm() {
             Acceso exclusivo para cuentas de empresa
           </div>
         )}
+
+        <SupportLink
+          className="animate-stagger-up stagger-6 mt-4"
+          contexto="login"
+          pregunta="¿Problemas para ingresar?"
+          titulo="Problemas para ingresar"
+          placeholder="Ej.: Escribo mi documento y contraseña y me dice que no son válidos."
+        />
 
         {isPending && (
           <div

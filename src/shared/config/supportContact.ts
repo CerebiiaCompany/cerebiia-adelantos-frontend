@@ -8,6 +8,14 @@
  */
 const FALLBACK_WHATSAPP_SUPPORT_PHONE = "573202259770";
 
+const FALLBACK_SUPPORT_EMAIL = "soporte@cerebiia.com";
+
+/** Correo de soporte que se muestra como alternativa (override: VITE_SUPPORT_EMAIL). */
+export function getSupportEmail(): string {
+  const fromEnv = (import.meta.env.VITE_SUPPORT_EMAIL as string | undefined)?.trim();
+  return fromEnv || FALLBACK_SUPPORT_EMAIL;
+}
+
 const FALLBACK_WHATSAPP_SUPPORT_MESSAGE =
   "Hola, necesito ayuda con ZÜPA.";
 
