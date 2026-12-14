@@ -245,7 +245,13 @@ export interface CuentaCobroEmpresaDTO {
 /** GET /adelantos/mi-disponibilidad/ — si el empleado puede pedir adelantos hoy. */
 export interface DisponibilidadServicioDTO {
   puede_solicitar: boolean;
-  codigo: "activo" | "empresa_suspendida" | "empresa_en_mora" | "empresa_sin_credito";
+  codigo:
+    | "activo"
+    | "empresa_suspendida"
+    | "empresa_en_mora"
+    | "empresa_sin_credito"
+    /** Hoy no es un día habilitado del mes (solo del 1 al 20). */
+    | "fuera_de_ventana";
   mensaje: string | null;
 }
 

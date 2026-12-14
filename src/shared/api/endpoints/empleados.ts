@@ -18,6 +18,7 @@ import type {
   BancoDTO,
   CambiarCuentaBancariaPropiaRequest,
   CarteraPendienteEmpleadoDTO,
+  CodigoEnviadoResponse,
   CreateEmpleadoRequest,
   CreateEmpleadoResponse,
   CuentaBancariaPropiaDTO,
@@ -29,6 +30,7 @@ import type {
   ResultadoCargaNominaDTO,
   UpdateEmpleadoMeRequest,
   UpdateEmpleadoRequest,
+  VerificarCodigoActivacionRequest,
   VerificarPreRegistroRequest,
   VerificarPreRegistroResponse,
 } from "../types/empleado";
@@ -49,6 +51,13 @@ export const empleadosEndpoints = {
     normalizeVerificarPreRegistroResponse(
       await http.post<unknown>("/empleados/verificar-pre-registro/", data),
     ),
+  enviarCodigoActivacion: (data: VerificarPreRegistroRequest) =>
+    http.post<CodigoEnviadoResponse>("/empleados/activacion/enviar-codigo/", data),
+  /** Con el código correcto devuelve los datos del pre-registro para confirmar. */
+  verificarCodigoActivacion: async (data: VerificarCodigoActivacionRequest) =>
+    normalizeVerificarPreRegistroResponse(
+      await http.post<unknown>("/empleados/activacion/verificar-codigo/", data),
+    ),
   activar: (data: ActivarEmpleadoRequest) =>
     http.post<ActivarEmpleadoResponse>("/empleados/activar/", data),
   listBancos: async () =>
@@ -56,6 +65,8 @@ export const empleadosEndpoints = {
   me: () => http.get<EmpleadoMeDTO>("/empleados/me/"),
   miCuentaBancaria: () =>
     http.get<CuentaBancariaPropiaDTO>("/empleados/me/cuenta-bancaria/"),
+  solicitarCodigoCambioCuenta: () =>
+    http.post<CodigoEnviadoResponse>("/empleados/me/cuenta-bancaria/codigo/", {}),
   cambiarMiCuentaBancaria: (data: CambiarCuentaBancariaPropiaRequest) =>
     http.put<CuentaBancariaPropiaDTO>("/empleados/me/cuenta-bancaria/", data),
   updateMe: (data: UpdateEmpleadoMeRequest) =>

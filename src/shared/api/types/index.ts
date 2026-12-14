@@ -30,6 +30,7 @@ export type {
   CarteraEmpleadoResumenDTO,
   CarteraPendienteEmpleadoDTO,
   CarteraTotalesDTO,
+  CodigoEnviadoResponse,
   CreateEmpleadoRequest,
   CreateEmpleadoResponse,
   CuentaBancariaPropiaDTO,
@@ -42,6 +43,7 @@ export type {
   TipoDocumento,
   UpdateEmpleadoMeRequest,
   UpdateEmpleadoRequest,
+  VerificarCodigoActivacionRequest,
   VerificarPreRegistroRequest,
   VerificarPreRegistroResponse,
 } from "./empleado";

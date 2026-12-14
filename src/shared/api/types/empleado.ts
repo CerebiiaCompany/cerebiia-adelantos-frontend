@@ -86,10 +86,23 @@ export interface VerificarPreRegistroResponse {
   numero_cuenta: string;
 }
 
+/** Respuesta al enviar un código de verificación al correo del empleado. */
+export interface CodigoEnviadoResponse {
+  email_enmascarado: string;
+  reenviar_en_segundos: number;
+  vence_en_segundos: number;
+}
+
+export interface VerificarCodigoActivacionRequest extends VerificarPreRegistroRequest {
+  codigo: string;
+}
+
 export interface ActivarEmpleadoRequest {
   documento: string;
   tipo_documento: string;
   password: string;
+  /** Código enviado al correo que registró la empresa (prueba de identidad). */
+  codigo: string;
   /** Aceptación de tratamiento de datos (obligatorias/sensibles) + T&C. */
   acepto_tratamiento_datos_y_terminos: boolean;
   nombre?: string;
@@ -281,4 +294,6 @@ export interface CambiarCuentaBancariaPropiaRequest {
   tipo_cuenta: string;
   numero_cuenta: string;
   password: string;
+  /** Código enviado al correo del empleado (POST me/cuenta-bancaria/codigo/). */
+  codigo: string;
 }

@@ -42,7 +42,14 @@ export function useBancosHabilitados(enabled = true) {
   });
 }
 
-/** Cambio de banco/cuenta confirmado con contraseña (queda en la auditoría). */
+/** Envía al correo del empleado el código que autoriza el cambio de cuenta. */
+export function useSolicitarCodigoCambioCuenta() {
+  return useMutation({
+    mutationFn: () => empleadosEndpoints.solicitarCodigoCambioCuenta(),
+  });
+}
+
+/** Cambio de banco/cuenta confirmado con contraseña y código (queda en la auditoría). */
 export function useCambiarMiCuentaBancaria() {
   const queryClient = useQueryClient();
   const empleadoId = useEmpleadoSessionId();

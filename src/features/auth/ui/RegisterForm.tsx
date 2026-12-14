@@ -3,13 +3,16 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/shared/config/routes";
 import { env } from "@/shared/config/env";
-import { mapTipoDocumentoFromApi, mapTipoDocumentoToApi } from "@/shared/api";
+import { toast } from "sonner";
+import { ApiError, mapTipoDocumentoFromApi, mapTipoDocumentoToApi } from "@/shared/api";
 import {
   joinNombreCompleto,
   splitNombreCompleto,
 } from "@/shared/api/verificarPreRegistroMappers";
 import type {
+  CodigoEnviadoResponse,
   UserProfileData,
+  VerificarPreRegistroResponse,
 } from "@/shared/api/types";
 import { PAYMENT_DAY_DEFAULT } from "@/shared/constants/colombia";
 import { loadColombianMajorCities } from "@/shared/constants/colombian-cities.loader";
@@ -35,6 +38,10 @@ import { useRegisterUser } from "../model/useRegisterUser";
 import { useVerifyDocument } from "../model/useVerifyDocument";
 import { useVerifyPreRegistro } from "../model/useVerifyPreRegistro";
 import { useActivateEmpleado } from "../model/useActivateEmpleado";
+import {
+  useEnviarCodigoActivacion,
+  useVerificarCodigoActivacion,
+} from "../model/useCodigoActivacion";
 import { RegisterCard } from "./RegisterCard";
 import {
   RegisterStepIndicator,
@@ -51,6 +58,7 @@ import { RegisterContactPhoneStep } from "./steps/RegisterContactPhoneStep";
 import { RegisterIdentityUploadStep } from "./steps/RegisterIdentityUploadStep";
 import { RegisterPasswordStep } from "./steps/RegisterPasswordStep";
 import { RegisterConfirmDataStep } from "./steps/RegisterConfirmDataStep";
+import { RegisterVerifyCodeStep } from "./steps/RegisterVerifyCodeStep";
 import { RegisterReviewStep } from "./steps/RegisterReviewStep";
 import { RegisterSelfieValidationStep } from "./steps/RegisterSelfieValidationStep";
 import { RegisterLaborCertificationStep } from "./steps/RegisterLaborCertificationStep";
@@ -84,6 +92,7 @@ const EXISTING_USER_STEP_ORDER: RegisterStepId[] = [
 
 const ACTIVATION_STEP_ORDER: RegisterStepId[] = [
   "document",
+  "verify-code",
   "confirm-data",
   "password",
 ];
@@ -177,6 +186,10 @@ const STEP_HEADERS: Record<
   review: {
     title: "Revisa tus datos",
     subtitle: "Confirma que tu información esté correcta antes de continuar",
+  },
+  "verify-code": {
+    title: "Revisa tu correo",
+    subtitle: "Confirma que eres tú con el código que te enviamos",
   },
   "confirm-data": {
     title: "Confirma tus datos",
@@ -273,7 +286,16 @@ export function RegisterForm({
   const [activationConfirm, setActivationConfirm] =
     useState<ActivationConfirmFormValues>(EMPTY_ACTIVATION_CONFIRM);
   const [activationBankName, setActivationBankName] = useState("");
+  // Código del correo: no se guarda en el borrador (vence y es de un solo uso).
+  const [activationCode, setActivationCode] = useState("");
+  const [codigoEnviado, setCodigoEnviado] = useState<CodigoEnviadoResponse | null>(null);
+  const [reenviarDesde, setReenviarDesde] = useState(0);
+  const [codigoError, setCodigoError] = useState<string | null>(null);
 
+  const { mutate: enviarCodigo, isPending: isSendingCode } =
+    useEnviarCodigoActivacion();
+  const { mutate: verificarCodigo, isPending: isVerifyingCode } =
+    useVerificarCodigoActivacion();
   const { mutate: verifyDocument, isPending: isVerifying } =
     useVerifyDocument();
   const { mutate: verifyPreRegistro, isPending: isVerifyingPreRegistro } =
@@ -333,6 +355,10 @@ export function RegisterForm({
     setLaborCertFile(EMPTY_LABOR_CERT_FILE);
     setActivationConfirm(EMPTY_ACTIVATION_CONFIRM);
     setActivationBankName("");
+    setActivationCode("");
+    setCodigoEnviado(null);
+    setReenviarDesde(0);
+    setCodigoError(null);
   }, []);
 
   const handleResetRegistration = useCallback(async () => {
@@ -360,7 +386,9 @@ export function RegisterForm({
       } else {
         const restored = await hydrateRegisterDraftState();
         if (!cancelled && restored) {
-          setStep(restored.step);
+          // La activación no se retoma a mitad: el código y los datos bancarios no
+          // se guardan en el borrador, así que se vuelve a verificar el documento.
+          setStep(restored.flowType === "activation" ? "document" : restored.step);
           setFlowType(restored.flowType);
           setVerificationStatus(
             restored.verificationStatus !== "idle" &&
@@ -440,6 +468,81 @@ export function RegisterForm({
     );
   }
 
+  function documentoApi(values: VerifyDocumentFormValues) {
+    return {
+      documento: values.documentNumber,
+      tipo_documento: mapTipoDocumentoToApi(values.documentType),
+    };
+  }
+
+  /** Envía el código al correo que registró la empresa. */
+  function solicitarCodigo(
+    values: VerifyDocumentFormValues,
+    { irAlPaso }: { irAlPaso: boolean },
+  ) {
+    setCodigoError(null);
+    enviarCodigo(documentoApi(values), {
+      onSuccess: (enviado) => {
+        setCodigoEnviado(enviado);
+        setReenviarDesde(Date.now() + enviado.reenviar_en_segundos * 1000);
+        if (irAlPaso) goToStep("verify-code");
+        else toast.success(`Te enviamos un nuevo código a ${enviado.email_enmascarado}`);
+      },
+      onError: (error) => {
+        // 429: ya hay un código reciente en el correo; se puede usar ese.
+        if (error instanceof ApiError && error.status === 429) {
+          setReenviarDesde(Date.now() + (error.retryAfterSeconds ?? 60) * 1000);
+          if (irAlPaso) goToStep("verify-code");
+          else toast.info(error.message);
+          return;
+        }
+        toast.error(
+          error instanceof ApiError
+            ? error.message
+            : "No pudimos enviar el código. Inténtalo de nuevo.",
+        );
+      },
+    });
+  }
+
+  function precargarActivacion(response: VerificarPreRegistroResponse) {
+    const { nombres, apellidos } = splitNombreCompleto(response.nombre);
+    setActivationConfirm({
+      nombres,
+      apellidos,
+      documentType: mapTipoDocumentoFromApi(
+        response.tipo_documento || mapTipoDocumentoToApi(documentData.documentType),
+      ),
+      documentNumber: response.documento || documentData.documentNumber,
+      phone: response.celular || "",
+      accountType: response.tipo_cuenta === "corriente" ? "corriente" : "ahorros",
+      bankId: response.banco_id || "",
+      accountNumber: response.numero_cuenta || "",
+    });
+    setActivationBankName(response.banco_nombre || "");
+  }
+
+  function handleVerifyCode(codigo: string) {
+    setCodigoError(null);
+    verificarCodigo(
+      { ...documentoApi(documentData), codigo },
+      {
+        onSuccess: (response) => {
+          setActivationCode(codigo);
+          precargarActivacion(response);
+          goToStep("confirm-data");
+        },
+        onError: (error) => {
+          setCodigoError(
+            error instanceof ApiError
+              ? error.message
+              : "No pudimos verificar el código. Inténtalo de nuevo.",
+          );
+        },
+      },
+    );
+  }
+
   function handleVerify(values: VerifyDocumentFormValues) {
     if (!values.acceptMandatorySensitiveTreatment) {
       return;
@@ -466,26 +569,7 @@ export function RegisterForm({
               setFlowType("activation");
               setVerificationStatus("verified-existing");
               setProfile(null);
-              const { nombres, apellidos } = splitNombreCompleto(response.nombre);
-              setActivationConfirm({
-                nombres,
-                apellidos,
-                documentType: mapTipoDocumentoFromApi(
-                  response.tipo_documento ||
-                    mapTipoDocumentoToApi(values.documentType),
-                ),
-                documentNumber:
-                  response.documento || values.documentNumber,
-                phone: response.celular || "",
-                accountType:
-                  response.tipo_cuenta === "corriente"
-                    ? "corriente"
-                    : "ahorros",
-                bankId: response.banco_id || "",
-                accountNumber: response.numero_cuenta || "",
-              });
-              setActivationBankName(response.banco_nombre || "");
-              goToStep("confirm-data");
+              solicitarCodigo(values, { irAlPaso: true });
               return;
             }
 
@@ -611,6 +695,7 @@ export function RegisterForm({
         documento: documentoOriginal,
         tipo_documento: tipoOriginal,
         password: values.password,
+        codigo: activationCode,
         acepto_tratamiento_datos_y_terminos:
           documentData.acceptMandatorySensitiveTreatment === true,
         nombre: nombreCompleto,
@@ -624,6 +709,19 @@ export function RegisterForm({
         ...(tipoConfirmado !== tipoOriginal
           ? { tipo_documento_actualizado: tipoConfirmado }
           : {}),
+      }, {
+        onError: (error) => {
+          // El código venció o ya no sirve: se pide otro sin perder lo confirmado.
+          const codigo =
+            error instanceof ApiError && error.body && typeof error.body === "object"
+              ? String((error.body as Record<string, unknown>).codigo ?? "")
+              : "";
+          if (codigo.startsWith("codigo_")) {
+            setActivationCode("");
+            setCodigoError(error.message);
+            goToStep("verify-code");
+          }
+        },
       });
       return;
     }
@@ -673,6 +771,7 @@ export function RegisterForm({
         return flowType === "activation"
           ? "confirm-data"
           : "labor-certification";
+      case "verify-code":
       case "confirm-data":
         return "document";
       default:
@@ -687,8 +786,14 @@ export function RegisterForm({
           subtitle: "Crea tu contraseña para acceder a la plataforma",
         }
       : STEP_HEADERS[step];
+  // En el paso del código, el propio formulario muestra el progreso del reenvío.
+  const isSendingCodeFromDocument = isSendingCode && step === "document";
   const isLoading =
-    isVerifying || isVerifyingPreRegistro || isRegistering || isActivating;
+    isVerifying ||
+    isVerifyingPreRegistro ||
+    isSendingCodeFromDocument ||
+    isRegistering ||
+    isActivating;
   const previousStep = getPreviousStep();
 
   if (!isReady || isHydrating) {
@@ -707,7 +812,9 @@ export function RegisterForm({
       <RegisterCard
         isLoading={isLoading}
         loadingMessage={
-          isVerifying || isVerifyingPreRegistro
+          isSendingCodeFromDocument
+            ? "Enviando código a tu correo..."
+            : isVerifying || isVerifyingPreRegistro
             ? "Consultando base de datos..."
             : isActivating
               ? "Activando cuenta..."
@@ -746,11 +853,13 @@ export function RegisterForm({
             defaultValues={documentData}
             verificationStatus={verificationStatus}
             flowType={flowType}
-            isVerifying={isVerifying || isVerifyingPreRegistro}
+            isVerifying={isVerifying || isVerifyingPreRegistro || isSendingCodeFromDocument}
             onVerify={handleVerify}
             onProceedNewUser={() => {
               if (flowType === "activation") {
-                goToStep("confirm-data");
+                // Sin código verificado no hay datos que confirmar.
+                if (codigoEnviado) goToStep("verify-code");
+                else solicitarCodigo(documentData, { irAlPaso: true });
                 return;
               }
               handleProceedNewUser();
@@ -796,6 +905,19 @@ export function RegisterForm({
             isSubmitting={false}
             onBack={() => goToStep("contact-phone")}
             onSubmit={handleIdentityUploadSubmit}
+          />
+        )}
+
+        {step === "verify-code" && flowType === "activation" && (
+          <RegisterVerifyCodeStep
+            emailEnmascarado={codigoEnviado?.email_enmascarado ?? ""}
+            reenviarDesde={reenviarDesde}
+            isSubmitting={isVerifyingCode}
+            isResending={isSendingCode}
+            errorMessage={codigoError}
+            onSubmit={handleVerifyCode}
+            onResend={() => solicitarCodigo(documentData, { irAlPaso: false })}
+            onBack={() => goToStep("document")}
           />
         )}
 

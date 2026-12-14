@@ -273,6 +273,39 @@ const REGISTER_BRAND_PANEL_BY_STEP: Record<
       { title: "Corrige lo necesario y continúa", icon: Pencil },
     ),
   },
+  "verify-code": {
+    title: (
+      <>
+        Confirma que
+        <br />
+        eres tú.
+      </>
+    ),
+    description: (
+      <>
+        Enviamos un código al correo que registró tu empresa. Así nadie más puede
+        activar tu cuenta ni recibir tus adelantos.
+      </>
+    ),
+    steps: [
+      {
+        title: "Revisa tu correo",
+        description: "También la carpeta de spam. El código vence en 10 minutos.",
+        icon: Mail,
+      },
+      {
+        title: "No lo compartas",
+        description: "Nadie de Cerebiia ni de tu empresa te lo va a pedir.",
+        icon: ShieldCheck,
+      },
+    ],
+    mobileTitle: "Revisa tu correo",
+    mobileSummary: "Ingresa el código que enviamos al correo registrado por tu empresa.",
+    compactSteps: compactSteps(
+      { title: "Busca el código en tu correo", icon: Mail },
+      { title: "No lo compartas con nadie", icon: ShieldCheck },
+    ),
+  },
   "confirm-data": {
     title: (
       <>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, ShieldCheck } from "lucide-react";
+import { Loader2, MailCheck, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,6 +44,7 @@ import {
 import {
   useBancosHabilitados,
   useCambiarMiCuentaBancaria,
+  useSolicitarCodigoCambioCuenta,
 } from "../model/useMiCuentaBancaria";
 
 export interface CambiarCuentaBancariaDialogProps {
@@ -61,7 +62,8 @@ export interface CambiarCuentaBancariaDialogProps {
 
 /**
  * El empleado cambia su banco, tipo y número de cuenta confirmando con su
- * contraseña. El backend audita el cambio y notifica a la empresa.
+ * contraseña y con un código que llega a su correo (quien conozca la contraseña
+ * igual necesita ese correo). El backend audita el cambio y notifica a la empresa.
  */
 export function CambiarCuentaBancariaDialog({
   open,
@@ -73,10 +75,47 @@ export function CambiarCuentaBancariaDialog({
   const [showPassword, setShowPassword] = useState(false);
   const bancos = useBancosHabilitados(open);
   const { mutate, isPending } = useCambiarMiCuentaBancaria();
+  const solicitarCodigo = useSolicitarCodigoCambioCuenta();
+  const [codigoEnviadoA, setCodigoEnviadoA] = useState<string | null>(null);
+  const [reenviarDesde, setReenviarDesde] = useState(0);
+  const [ahora, setAhora] = useState(() => Date.now());
+  const segundosReenvio = Math.max(0, Math.ceil((reenviarDesde - ahora) / 1000));
+
+  useEffect(() => {
+    if (reenviarDesde <= Date.now()) return;
+    const id = window.setInterval(() => setAhora(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [reenviarDesde]);
+
+  function pedirCodigo() {
+    solicitarCodigo.mutate(undefined, {
+      onSuccess: (enviado) => {
+        setCodigoEnviadoA(enviado.email_enmascarado);
+        setAhora(Date.now());
+        setReenviarDesde(Date.now() + enviado.reenviar_en_segundos * 1000);
+        form.clearErrors("codigo");
+      },
+      onError: (error) => {
+        if (error instanceof ApiError && error.status === 429) {
+          setAhora(Date.now());
+          setReenviarDesde(Date.now() + (error.retryAfterSeconds ?? 60) * 1000);
+        }
+        toast.error(
+          error instanceof ApiError ? error.message : "No pudimos enviar el código. Inténtalo de nuevo.",
+        );
+      },
+    });
+  }
 
   const form = useForm<CambiarCuentaBancariaFormInput, unknown, CambiarCuentaBancariaFormValues>({
     resolver: zodResolver(cambiarCuentaBancariaSchema),
-    defaultValues: { banco_id: "", tipo_cuenta: "ahorros", numero_cuenta: "", password: "" },
+    defaultValues: {
+      banco_id: "",
+      tipo_cuenta: "ahorros",
+      numero_cuenta: "",
+      password: "",
+      codigo: "",
+    },
   });
 
   useEffect(() => {
@@ -88,8 +127,10 @@ export function CambiarCuentaBancariaDialog({
       tipo_cuenta: cuentaActual?.tipo_cuenta === "corriente" ? "corriente" : "ahorros",
       numero_cuenta: "",
       password: "",
+      codigo: "",
     });
     setShowPassword(false);
+    setCodigoEnviadoA(null);
   }, [open, cuentaActual, form]);
 
   function onSubmit(values: CambiarCuentaBancariaFormValues) {
@@ -105,6 +146,10 @@ export function CambiarCuentaBancariaDialog({
         const body = error instanceof ApiError ? (error.body as Record<string, unknown>) : null;
         if (body?.codigo === "password_incorrecta") {
           form.setError("password", { message: "La contraseña no es correcta" });
+          return;
+        }
+        if (typeof body?.codigo === "string" && body.codigo.startsWith("codigo_")) {
+          form.setError("codigo", { message: error.message });
           return;
         }
         if (body?.codigo === "banco_no_habilitado") {
@@ -246,6 +291,53 @@ export function CambiarCuentaBancariaDialog({
                       disabled={isPending}
                     />
                   </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="codigo"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Código enviado a tu correo</FormLabel>
+                  <div className="flex gap-2">
+                    <FormControl>
+                      <Input
+                        {...field}
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        maxLength={6}
+                        placeholder="6 dígitos"
+                        className="rounded-xl tracking-widest"
+                        disabled={isPending}
+                      />
+                    </FormControl>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="shrink-0 rounded-xl"
+                      onClick={pedirCodigo}
+                      disabled={isPending || solicitarCodigo.isPending || segundosReenvio > 0}
+                    >
+                      {solicitarCodigo.isPending ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      ) : (
+                        <MailCheck className="mr-2 h-4 w-4" />
+                      )}
+                      {segundosReenvio > 0
+                        ? `Reenviar en ${segundosReenvio} s`
+                        : codigoEnviadoA
+                          ? "Reenviar"
+                          : "Enviar código"}
+                    </Button>
+                  </div>
+                  {codigoEnviadoA ? (
+                    <p className="text-xs text-muted-foreground">
+                      Lo enviamos a {codigoEnviadoA}. Vence en 10 minutos.
+                    </p>
+                  ) : null}
                   <FormMessage />
                 </FormItem>
               )}

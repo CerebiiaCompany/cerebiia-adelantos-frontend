@@ -62,7 +62,9 @@ export default function Adelanto() {
   const queryClient = useQueryClient();
   const { data: disponibilidad } = useDisponibilidadServicio();
   // Empresa suspendida o en mora con Cerebiia: no se pueden pedir adelantos.
-  const servicioPausado = disponibilidad ? !disponibilidad.puede_solicitar : false;
+  const fueraDeVentana = disponibilidad?.codigo === "fuera_de_ventana";
+  const servicioPausado =
+    disponibilidad?.puede_solicitar === false && !fueraDeVentana;
   const {
     data: adelantoConfig,
     solicitudActiva,
@@ -104,7 +106,9 @@ export default function Adelanto() {
   const fullName =
     empleadoMe?.nombre?.trim() || profile?.fullName || "Empleado";
   const advanceAvailability = useMemo(() => getAdvanceAvailabilityInfo(), []);
-  const isAdvanceWindowOpen = advanceAvailability.canRequestAdvance;
+  // El servidor manda: el reloj del celular puede estar mal.
+  const isAdvanceWindowOpen =
+    advanceAvailability.canRequestAdvance && !fueraDeVentana;
   const hasAcceptedTerms =
     empleadoMe?.acepto_tratamiento_datos_y_terminos !== false;
   const canRequest =
@@ -323,7 +327,8 @@ export default function Adelanto() {
                 setShowReceipt(true);
               },
               onError: (error) => {
-                // El backend volvió a validar y la empresa quedó en mora/suspendida:
+                // El backend volvió a validar y la empresa quedó en mora/suspendida,
+                // o ya pasó el último día habilitado del mes:
                 // refrescar para mostrar el aviso y bloquear el botón.
                 if (error instanceof ApiError && error.status === 403) {
                   void queryClient.invalidateQueries({

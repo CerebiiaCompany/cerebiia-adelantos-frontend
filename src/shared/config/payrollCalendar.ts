@@ -1,9 +1,10 @@
-import { isAdelantoDateWindowBypassed } from "./featureFlags";
-
 /** Días del mes en que se dispersa la nómina. */
 export const PAYMENT_DAYS_OF_MONTH = [1, 30] as const;
 
-/** Ventana mensual: adelantos del día 1 al 20 (inclusive). Del 21 al 1 no hay adelantos. */
+/**
+ * Ventana mensual: adelantos del día 1 al 20 (inclusive). Del 21 a fin de mes no hay.
+ * El backend aplica la misma regla (`ventana_adelantos.py`): cambiar las dos a la vez.
+ */
 export const ADVANCE_WINDOW_FIRST_DAY = 1;
 export const ADVANCE_WINDOW_LAST_DAY = 20;
 
@@ -117,7 +118,6 @@ export function getDaysUntilPayment(from: Date = new Date()): number {
 }
 
 export function canRequestAdvanceOnDate(date: Date): boolean {
-  if (isAdelantoDateWindowBypassed()) return true;
   return isAdvanceAvailableDay(date);
 }
 
@@ -146,15 +146,6 @@ export function getAdvanceAvailabilityInfo(
   date: Date = new Date(),
 ): AdvanceAvailabilityInfo {
   const dayStart = startOfDay(date);
-
-  if (isAdelantoDateWindowBypassed()) {
-    return {
-      canRequestAdvance: true,
-      headline: "Ventana de fechas desactivada (modo pruebas)",
-      detail:
-        "Puedes solicitar adelanto en cualquier fecha mientras se valida la integración con el backend.",
-    };
-  }
 
   if (canRequestAdvanceOnDate(dayStart)) {
     return {

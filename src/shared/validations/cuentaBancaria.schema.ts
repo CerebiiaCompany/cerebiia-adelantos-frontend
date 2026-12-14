@@ -17,6 +17,10 @@ export const cambiarCuentaBancariaSchema = z.object({
     .transform(normalizarNumeroCuenta)
     .pipe(z.string().regex(/^\d{6,20}$/, "El número de cuenta debe tener entre 6 y 20 dígitos")),
   password: z.string().min(1, "Ingresa tu contraseña para confirmar"),
+  codigo: z
+    .string()
+    .transform((v) => v.replace(/\D/g, ""))
+    .pipe(z.string().length(6, "Ingresa el código de 6 dígitos que enviamos a tu correo")),
 });
 
 export type CambiarCuentaBancariaFormInput = z.input<typeof cambiarCuentaBancariaSchema>;

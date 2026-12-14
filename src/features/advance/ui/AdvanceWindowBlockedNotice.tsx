@@ -1,5 +1,9 @@
 import { CalendarX2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  ADVANCE_WINDOW_FIRST_DAY,
+  ADVANCE_WINDOW_LAST_DAY,
+} from "@/shared/config/payrollCalendar";
 
 type AdvanceWindowBlockedNoticeProps = {
   onOpenCalendar?: () => void;
@@ -29,8 +33,9 @@ export function AdvanceWindowBlockedNotice({
           No puedes adelantar el día de hoy
         </p>
         <p className="text-sm leading-relaxed text-foreground/80">
-          Consulta el calendario para estar más informado sobre las fechas en
-          las que puedes solicitar tu adelanto.
+          Los adelantos se pueden solicitar del {ADVANCE_WINDOW_FIRST_DAY} al{" "}
+          {ADVANCE_WINDOW_LAST_DAY} de cada mes. Podrás pedir el tuyo a partir
+          del {ADVANCE_WINDOW_FIRST_DAY} del próximo mes.
         </p>
         {onOpenCalendar ? (
           <button
