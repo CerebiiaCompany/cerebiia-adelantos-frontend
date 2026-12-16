@@ -2,11 +2,11 @@
 
 /**
  * Número de la línea de soporte en WhatsApp (E.164 sin "+").
- * Colombia: 57 + 10 dígitos, p. ej. 573001234567
+ * Colombia: 57 + 10 dígitos, p. ej. 573154689544
  *
  * Override: VITE_WHATSAPP_SUPPORT_PHONE
  */
-const FALLBACK_WHATSAPP_SUPPORT_PHONE = "573202259770";
+const FALLBACK_WHATSAPP_SUPPORT_PHONE = "573154689544";
 
 const FALLBACK_SUPPORT_EMAIL = "soporte@cerebiia.com";
 
