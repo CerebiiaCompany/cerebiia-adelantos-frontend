@@ -1,12 +1,12 @@
 // ⚠️ AGNOSTIC — WhatsApp support contact (build-time env)
 
 /**
- * Número de la línea de soporte en WhatsApp (E.164 sin "+").
- * Colombia: 57 + 10 dígitos, p. ej. 573154689544
+ * Número de la línea de soporte en WhatsApp (E.164 sin "+"): +57 315 468 9544.
  *
- * Override: VITE_WHATSAPP_SUPPORT_PHONE
+ * Fijo en el código a propósito: no se puede sobrescribir por variable de entorno,
+ * para que ningún entorno (Vercel, .env) muestre otro número.
  */
-const FALLBACK_WHATSAPP_SUPPORT_PHONE = "573154689544";
+export const WHATSAPP_SUPPORT_PHONE = "573154689544";
 
 const FALLBACK_SUPPORT_EMAIL = "soporte@cerebiia.com";
 
@@ -24,11 +24,7 @@ function digitsOnly(value: string): string {
 }
 
 export function getWhatsAppSupportPhone(): string {
-  const fromEnv = (
-    import.meta.env.VITE_WHATSAPP_SUPPORT_PHONE as string | undefined
-  )?.trim();
-  const phone = digitsOnly(fromEnv || FALLBACK_WHATSAPP_SUPPORT_PHONE);
-  return phone;
+  return WHATSAPP_SUPPORT_PHONE;
 }
 
 export function getWhatsAppSupportMessage(): string {
