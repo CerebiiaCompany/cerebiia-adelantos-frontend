@@ -15,6 +15,7 @@ import type {
 import type {
   ActivarEmpleadoRequest,
   ActivarEmpleadoResponse,
+  AnunciosPendientesDTO,
   BancoDTO,
   CambiarCuentaBancariaPropiaRequest,
   CarteraPendienteEmpleadoDTO,
@@ -63,6 +64,11 @@ export const empleadosEndpoints = {
   listBancos: async () =>
     normalizeBancosList(await http.get<unknown>("/empleados/bancos/")),
   me: () => http.get<EmpleadoMeDTO>("/empleados/me/"),
+  /** Anuncios de una sola vez que el empleado aún no ha visto. */
+  anunciosPendientes: () =>
+    http.get<AnunciosPendientesDTO>("/empleados/me/anuncios/"),
+  marcarAnuncioVisto: (clave: string) =>
+    http.post<void>(`/empleados/me/anuncios/${clave}/visto/`, {}),
   miCuentaBancaria: () =>
     http.get<CuentaBancariaPropiaDTO>("/empleados/me/cuenta-bancaria/"),
   solicitarCodigoCambioCuenta: () =>

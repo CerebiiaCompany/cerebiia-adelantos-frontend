@@ -278,6 +278,11 @@ export interface CarteraPendienteEmpleadoDTO {
   totales: CarteraTotalesDTO;
 }
 
+/** GET /empleados/me/anuncios/ — claves de los anuncios que aún no ha visto. */
+export interface AnunciosPendientesDTO {
+  pendientes: string[];
+}
+
 /** GET /empleados/me/cuenta-bancaria/ — cuenta a la que se dispersan los adelantos. */
 export interface CuentaBancariaPropiaDTO {
   banco_id: string;

@@ -24,6 +24,7 @@ export type {
 export type {
   ActivarEmpleadoRequest,
   ActivarEmpleadoResponse,
+  AnunciosPendientesDTO,
   BancoDTO,
   CambiarCuentaBancariaPropiaRequest,
   CarteraCuotaPendienteDTO,

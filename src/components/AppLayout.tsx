@@ -6,11 +6,14 @@ import { UserProfilePopover } from "@/components/header/UserProfilePopover";
 import { SupportFab } from "@/features/support";
 import { Outlet, useLocation } from "react-router-dom";
 import { CuentaBancariaObligatoriaGuard } from "@/features/advance/ui/CuentaBancariaObligatoriaGuard";
+import { useMiCuentaBancaria } from "@/features/advance/model/useMiCuentaBancaria";
+import { AnuncioQuincenaDialog } from "@/features/anuncios";
 import { useLogout } from "@/features/auth";
 
 export function AppLayout() {
   const location = useLocation();
   const { mutate: logout } = useLogout();
+  const { data: cuenta } = useMiCuentaBancaria();
 
   return (
     <SidebarProvider
@@ -37,6 +40,7 @@ export function AppLayout() {
         <SupportFab contexto="app_empleado" />
         {/* Banco no habilitado: cambio de cuenta obligatorio antes de usar la app. */}
         <CuentaBancariaObligatoriaGuard onLogout={() => logout()} />
+        <AnuncioQuincenaDialog habilitado={cuenta?.banco_habilitado === true} />
       </SidebarInset>
     </SidebarProvider>
   );
